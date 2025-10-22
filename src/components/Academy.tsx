@@ -1,0 +1,88 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { TrendingUp, Target, BookOpen, Users } from "lucide-react";
+
+const features = [
+  {
+    icon: TrendingUp,
+    title: "Master Options Trading",
+    description: "Learn the most powerful financial derivatives that allow you to multiply your profits with controlled risk.",
+  },
+  {
+    icon: Target,
+    title: "Daily Signals",
+    description: "Our analysts share daily signals through Discord, identifying unusual volumes in the options chain.",
+  },
+  {
+    icon: BookOpen,
+    title: "Comprehensive Education",
+    description: "From basics to advanced strategies, we provide structured learning paths for all experience levels.",
+  },
+  {
+    icon: Users,
+    title: "Community Intelligence",
+    description: "Join a community that understands where institutions are positioning and what they know.",
+  },
+];
+
+const Academy = () => {
+  return (
+    <section id="academy" className="py-24 bg-gradient-to-b from-card/30 to-background">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16 animate-fade-in">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+            True Edge Academy
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Learn to Master Options Trading
+          </p>
+        </div>
+
+        <div className="max-w-4xl mx-auto mb-16">
+          <Card className="bg-gradient-card border-primary/30 shadow-glow">
+            <CardContent className="p-8 md:p-12">
+              <p className="text-lg text-foreground/90 leading-relaxed">
+                True Edge Academy is a place where you'll learn to master options trading — one of the most 
+                powerful financial derivatives that allows us to multiply our profits. Our analysts share daily 
+                signals through our Discord channel, identifying unusual volumes in the options chain.
+              </p>
+              <p className="text-lg text-foreground/90 leading-relaxed mt-4">
+                Joining our community gives you the <span className="text-primary font-semibold">real edge</span> — 
+                understanding where institutions are positioning themselves and what they know that others don't.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {features.map((feature, index) => (
+            <Card
+              key={index}
+              className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow group"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <CardContent className="p-8">
+                <div className="flex items-start space-x-4">
+                  <div className="flex-shrink-0">
+                    <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
+                      <feature.icon className="h-8 w-8 text-primary" />
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-display font-semibold text-foreground mb-3">
+                      {feature.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {feature.description}
+                    </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Academy;

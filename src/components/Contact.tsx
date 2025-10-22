@@ -1,0 +1,170 @@
+import { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Linkedin, Instagram, Twitter, Send } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+
+const Contact = () => {
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Basic validation
+    if (!formData.name || !formData.email) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in your name and email.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({
+      title: "Message Sent!",
+      description: "Thank you for your interest. We'll be in touch soon.",
+    });
+    
+    setFormData({ name: "", email: "", phone: "" });
+  };
+
+  return (
+    <section id="contact" className="py-24 bg-gradient-to-b from-card/30 to-background">
+      <div className="container mx-auto px-6">
+        <div className="text-center mb-16 animate-fade-in">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+            Contact Me
+          </h2>
+          <p className="text-xl text-muted-foreground">
+            Ready to gain the edge? Get in touch.
+          </p>
+        </div>
+
+        <div className="max-w-2xl mx-auto">
+          <Card className="bg-gradient-card border-primary/30 shadow-glow">
+            <CardContent className="p-8 md:p-12">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="name" className="text-foreground">
+                    Name *
+                  </Label>
+                  <Input
+                    id="name"
+                    type="text"
+                    placeholder="Your name"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    className="bg-background border-border focus:border-primary"
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="email" className="text-foreground">
+                    Email *
+                  </Label>
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="your.email@example.com"
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="bg-background border-border focus:border-primary"
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="phone" className="text-foreground">
+                    Phone Number
+                  </Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    placeholder="+1 (555) 000-0000"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="bg-background border-border focus:border-primary"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg group shadow-glow"
+                >
+                  Send Message
+                  <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </form>
+
+              <div className="mt-12 pt-8 border-t border-border">
+                <p className="text-center text-muted-foreground mb-6">
+                  Connect with me on social media
+                </p>
+                
+                <div className="flex justify-center gap-4">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
+                    asChild
+                  >
+                    <a
+                      href="https://www.linkedin.com/in/diego-l%C3%B3pez-galiacho-9a850526b/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                    >
+                      <Linkedin className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                    </a>
+                  </Button>
+                  
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
+                    asChild
+                  >
+                    <a
+                      href="https://www.instagram.com/tradingthedge?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                    >
+                      <Instagram className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                    </a>
+                  </Button>
+                  
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
+                    asChild
+                  >
+                    <a
+                      href="https://x.com/Diegofx_10"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="X (Twitter)"
+                    >
+                      <Twitter className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Contact;
