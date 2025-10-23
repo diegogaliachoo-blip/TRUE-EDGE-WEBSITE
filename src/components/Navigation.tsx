@@ -41,7 +41,7 @@ const Navigation = () => {
   return <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "opacity-0 -translate-y-full" : "opacity-100 translate-y-0"}`}>
       <div className="container mx-auto px-6 py-4">
         {/* Logo and Social Icons Row */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-4 px-0 mx-0 my-0">
           <div className="flex-1" /> {/* Spacer */}
           <img src={logo} alt="True-Edge Academy" className="h-16 w-auto brightness-0 invert" />
           <div className="flex-1 flex justify-end items-center gap-4">
