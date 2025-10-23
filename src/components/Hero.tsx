@@ -16,9 +16,8 @@ const Hero = () => {
       
       <div className="relative z-10 container mx-auto px-6 text-center">
         <div className="max-w-4xl mx-auto space-y-8 animate-fade-in-up">
-          <h1 className="text-5xl md:text-7xl font-display font-bold text-foreground leading-tight">
-            The Edge on Trading
-            <span className="block text-primary mt-2">is Assured</span>
+          <h1 className="text-5xl md:text-7xl font-serif font-bold text-foreground leading-tight">
+            TRUE EDGE ACADEMY
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">

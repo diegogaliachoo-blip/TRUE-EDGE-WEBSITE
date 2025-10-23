@@ -9,6 +9,11 @@ interface Candlestick {
   opacity: number;
 }
 
+interface ChartPoint {
+  x: number;
+  y: number;
+}
+
 const CandlestickBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -42,8 +47,50 @@ const CandlestickBackground = () => {
       });
     }
 
+    // Initialize line chart
+    const chartPoints: ChartPoint[] = [];
+    const pointCount = 60;
+    let time = 0;
+
+    for (let i = 0; i < pointCount; i++) {
+      chartPoints.push({
+        x: (canvas.width / (pointCount - 1)) * i,
+        y: canvas.height / 2 + Math.sin(i * 0.1) * 100,
+      });
+    }
+
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw line chart
+      time += 0.02;
+      
+      // Update chart points with smooth wave motion
+      for (let i = 0; i < chartPoints.length; i++) {
+        chartPoints[i].y = 
+          canvas.height / 2 + 
+          Math.sin(i * 0.05 + time) * 80 + 
+          Math.sin(i * 0.03 - time * 0.5) * 40;
+      }
+
+      // Draw the line chart
+      ctx.beginPath();
+      ctx.moveTo(chartPoints[0].x, chartPoints[0].y);
+      
+      for (let i = 1; i < chartPoints.length; i++) {
+        ctx.lineTo(chartPoints[i].x, chartPoints[i].y);
+      }
+      
+      ctx.strokeStyle = 'rgba(30, 144, 255, 0.2)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Fill area under the line chart
+      ctx.lineTo(canvas.width, canvas.height);
+      ctx.lineTo(0, canvas.height);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(30, 144, 255, 0.05)';
+      ctx.fill();
 
       candlesticks.forEach((candle) => {
         // Draw candlestick body
