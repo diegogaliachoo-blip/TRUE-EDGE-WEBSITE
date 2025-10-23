@@ -1,6 +1,7 @@
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Calendar, ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const insights = [
   {
@@ -48,6 +49,8 @@ const insights = [
 ];
 
 const Insights = () => {
+  const navigate = useNavigate();
+  
   return (
     <section id="insights" className="py-24 bg-gradient-to-b from-background to-card/30">
       <div className="container mx-auto px-6">
@@ -101,6 +104,7 @@ const Insights = () => {
               <CardFooter className="px-6 pb-6">
                 <Button
                   variant="ghost"
+                  onClick={() => navigate(`/article/${insight.id}`)}
                   className="text-primary hover:text-primary/80 hover:bg-primary/10 p-0 group/btn"
                 >
                   Read More
