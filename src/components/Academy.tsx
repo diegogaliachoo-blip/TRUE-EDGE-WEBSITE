@@ -1,38 +1,30 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { TrendingUp, Target, BookOpen, Users } from "lucide-react";
-
-const features = [
-  {
-    icon: TrendingUp,
-    title: "Master Options Trading",
-    description: "Learn the most powerful financial derivatives that allow you to multiply your profits with controlled risk.",
-  },
-  {
-    icon: Target,
-    title: "Daily Signals",
-    description: "Our analysts share daily signals through Discord, identifying unusual volumes in the options chain.",
-  },
-  {
-    icon: BookOpen,
-    title: "Comprehensive Education",
-    description: "From basics to advanced strategies, we provide structured learning paths for all experience levels.",
-  },
-  {
-    icon: Users,
-    title: "Community Intelligence",
-    description: "Join a community that understands where institutions are positioning and what they know.",
-  },
-];
-
+const features = [{
+  icon: TrendingUp,
+  title: "Master Options Trading",
+  description: "Learn the most powerful financial derivatives that allow you to multiply your profits with controlled risk."
+}, {
+  icon: Target,
+  title: "Daily Signals",
+  description: "Our analysts share daily signals through Discord, identifying unusual volumes in the options chain."
+}, {
+  icon: BookOpen,
+  title: "Comprehensive Education",
+  description: "From basics to advanced strategies, we provide structured learning paths for all experience levels."
+}, {
+  icon: Users,
+  title: "Community Intelligence",
+  description: "Join a community that understands where institutions are positioning and what they know."
+}];
 const Academy = () => {
-  return (
-    <section id="academy" className="py-24 bg-gradient-to-b from-card/30 to-background">
+  return <section id="academy" className="py-24 bg-gradient-to-b from-card/30 to-background">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4 py-0 px-[4px]">
             True Edge Academy
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed mx-[350px]">
             Learn to Master Options Trading
           </p>
         </div>
@@ -54,12 +46,9 @@ const Academy = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {features.map((feature, index) => (
-            <Card
-              key={index}
-              className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow group"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
+          {features.map((feature, index) => <Card key={index} className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow group" style={{
+          animationDelay: `${index * 0.1}s`
+        }}>
               <CardContent className="p-8">
                 <div className="flex items-start space-x-4">
                   <div className="flex-shrink-0">
@@ -77,12 +66,9 @@ const Academy = () => {
                   </div>
                 </div>
               </CardContent>
-            </Card>
-          ))}
+            </Card>)}
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Academy;
