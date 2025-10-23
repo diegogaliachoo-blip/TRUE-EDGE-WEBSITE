@@ -16,8 +16,7 @@ export default {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
         display: ['Playfair Display', 'serif'],
-        serif: ['Times New Roman', 'Times', 'serif'],
-        article: ['Times New Roman', 'Times', 'serif'],
+        serif: ['Times New Roman', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -61,12 +60,10 @@ export default {
       backgroundImage: {
         'gradient-hero': 'var(--gradient-hero)',
         'gradient-card': 'var(--gradient-card)',
-        'gradient-insights': 'var(--gradient-insights)',
       },
       boxShadow: {
         'glow': 'var(--shadow-glow)',
         'card': 'var(--shadow-card)',
-        'elegant': 'var(--shadow-elegant)',
       },
       transitionProperty: {
         'smooth': 'var(--transition-smooth)',
