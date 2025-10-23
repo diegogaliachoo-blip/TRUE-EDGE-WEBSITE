@@ -55,7 +55,7 @@ const Navigation = () => {
         </div>
 
         {/* Navigation Links Row - Centered */}
-        <div className="flex items-center justify-center mx-[333px] my-[3px]">
+        <div className={`flex items-center justify-center mx-[333px] my-[3px] transition-all duration-300 ${scrolled ? 'opacity-0 h-0 overflow-hidden' : 'opacity-100'}`}>
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map(link => <button key={link.name} onClick={() => scrollToSection(link.href)} className="text-muted-foreground hover:text-primary transition-colors relative group">
