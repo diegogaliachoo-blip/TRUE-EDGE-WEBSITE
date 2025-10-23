@@ -43,7 +43,7 @@ const CandlestickBackground = () => {
         height: 30 + Math.random() * 80,
         isGreen: Math.random() > 0.5,
         speed: 0.2 + Math.random() * 0.5,
-        opacity: 0.15 + Math.random() * 0.25,
+        opacity: 0.25 + Math.random() * 0.35,
       });
     }
 
@@ -81,7 +81,7 @@ const CandlestickBackground = () => {
         ctx.lineTo(chartPoints[i].x, chartPoints[i].y);
       }
       
-      ctx.strokeStyle = 'rgba(30, 144, 255, 0.2)';
+      ctx.strokeStyle = 'rgba(30, 144, 255, 0.35)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
@@ -89,7 +89,7 @@ const CandlestickBackground = () => {
       ctx.lineTo(canvas.width, canvas.height);
       ctx.lineTo(0, canvas.height);
       ctx.closePath();
-      ctx.fillStyle = 'rgba(30, 144, 255, 0.05)';
+      ctx.fillStyle = 'rgba(30, 144, 255, 0.12)';
       ctx.fill();
 
       candlesticks.forEach((candle) => {
@@ -142,7 +142,7 @@ const CandlestickBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full opacity-40"
+      className="absolute inset-0 w-full h-full opacity-50"
     />
   );
 };
