@@ -85,13 +85,6 @@ const CandlestickBackground = () => {
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // Fill area under the line chart
-      ctx.lineTo(canvas.width, canvas.height);
-      ctx.lineTo(0, canvas.height);
-      ctx.closePath();
-      ctx.fillStyle = 'rgba(30, 144, 255, 0.12)';
-      ctx.fill();
-
       candlesticks.forEach((candle) => {
         // Draw candlestick body
         ctx.fillStyle = candle.isGreen
