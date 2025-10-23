@@ -8,43 +8,51 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 210 50% 12%;
-    --foreground: 0 0% 98%;
+    /* Deep navy background - #0b1b3d */
+    --background: 218 59% 15%;
+    --foreground: 220 20% 93%;
 
-    --card: 216 33% 20%;
-    --card-foreground: 0 0% 98%;
+    /* Article card background */
+    --card: 218 59% 15%;
+    --card-foreground: 220 20% 93%;
 
-    --popover: 216 33% 16%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 218 59% 12%;
+    --popover-foreground: 220 20% 93%;
 
-    --primary: 210 100% 56%;
-    --primary-foreground: 0 0% 98%;
+    /* Accent navy - #1f3c88 */
+    --primary: 225 63% 33%;
+    --primary-foreground: 220 20% 93%;
 
-    --secondary: 216 33% 16%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 218 59% 20%;
+    --secondary-foreground: 220 20% 93%;
 
-    --muted: 216 33% 20%;
-    --muted-foreground: 0 0% 70%;
+    /* Muted text - #b0b8c1 */
+    --muted: 218 59% 20%;
+    --muted-foreground: 215 12% 72%;
 
-    --accent: 210 100% 56%;
-    --accent-foreground: 0 0% 98%;
+    /* Lighter navy highlight */
+    --accent: 225 63% 40%;
+    --accent-foreground: 220 20% 93%;
 
     --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 220 20% 93%;
 
     --success: 142 71% 45%;
-    --success-foreground: 0 0% 98%;
+    --success-foreground: 220 20% 93%;
 
-    --border: 216 33% 20%;
-    --input: 216 33% 20%;
-    --ring: 210 100% 56%;
+    --border: 218 40% 25%;
+    --input: 218 40% 25%;
+    --ring: 225 63% 40%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    --gradient-hero: linear-gradient(135deg, hsl(210, 50%, 12%) 0%, hsl(216, 33%, 20%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(216, 33%, 20%) 0%, hsl(216, 33%, 16%) 100%);
-    --shadow-glow: 0 0 40px hsl(210 100% 56% / 0.3);
-    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
+    /* Navy gradients for professional look */
+    --gradient-hero: linear-gradient(135deg, hsl(218, 59%, 15%) 0%, hsl(218, 50%, 18%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(218, 59%, 15%) 0%, hsl(218, 59%, 18%) 100%);
+    --gradient-insights: linear-gradient(180deg, hsl(218, 59%, 15%) 0%, hsl(220, 50%, 20%) 100%);
+    --shadow-glow: 0 0 40px hsl(225 63% 33% / 0.2);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.4);
+    --shadow-elegant: 0 10px 40px -15px hsl(225 63% 20% / 0.5);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 

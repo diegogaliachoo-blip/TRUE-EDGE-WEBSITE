@@ -49,13 +49,13 @@ const insights = [
 
 const Insights = () => {
   return (
-    <section id="insights" className="py-24 bg-gradient-to-b from-background to-card/30">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+    <section id="insights" className="py-24 bg-gradient-insights">
+      <div className="container mx-auto px-6 max-w-7xl">
+        <div className="text-center mb-20 animate-fade-in">
+          <h2 className="text-5xl md:text-6xl font-article font-bold text-foreground mb-6 tracking-tight">
             True Edge Insights
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Daily Market Analysis & Expert Trading Perspectives
           </p>
         </div>
@@ -64,47 +64,47 @@ const Insights = () => {
           {insights.map((insight, index) => (
             <Card
               key={insight.id}
-              className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow group overflow-hidden"
+              className="bg-card/80 backdrop-blur-sm border-border/50 hover:border-accent/60 transition-all duration-500 hover:shadow-elegant group overflow-hidden"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <CardHeader className="p-0">
-                <div className="relative overflow-hidden h-48">
+                <div className="relative overflow-hidden h-56">
                   <img
                     src={insight.image}
                     alt={insight.title}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent opacity-60" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-80" />
                 </div>
               </CardHeader>
               
-              <CardContent className="p-6">
-                <div className="flex items-center text-muted-foreground text-sm mb-3">
+              <CardContent className="p-8 space-y-5">
+                <div className="flex items-center text-muted-foreground text-sm tracking-wide uppercase">
                   <Calendar size={14} className="mr-2" />
                   {new Date(insight.date).toLocaleDateString('en-US', {
                     year: 'numeric',
-                    month: 'long',
+                    month: 'short',
                     day: 'numeric'
                   })}
                 </div>
                 
-                <h3 className="text-xl font-display font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
+                <h3 className="text-2xl font-article font-bold text-foreground mb-4 leading-tight group-hover:text-accent transition-colors duration-300">
                   {insight.title}
                 </h3>
                 
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-muted-foreground leading-relaxed text-base">
                   {insight.excerpt}
                 </p>
               </CardContent>
               
-              <CardFooter className="px-6 pb-6">
+              <CardFooter className="px-8 pb-8 pt-0">
                 <Button
                   variant="ghost"
-                  className="text-primary hover:text-primary/80 hover:bg-primary/10 p-0 group/btn"
+                  className="text-accent hover:text-accent/80 hover:bg-accent/10 p-0 font-medium group/btn transition-all duration-300"
                 >
-                  Read More
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                  Read Article
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-2 transition-transform duration-300" />
                 </Button>
               </CardFooter>
             </Card>
