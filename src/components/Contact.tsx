@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Linkedin, Instagram, Twitter, Send } from "lucide-react";
+import { Linkedin, Instagram, Twitter, Send, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const Contact = () => {
@@ -11,8 +12,10 @@ const Contact = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    phone: "",
+    message: "",
   });
+
+  const [newsletterEmail, setNewsletterEmail] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,7 +35,27 @@ const Contact = () => {
       description: "Thank you for your interest. We'll be in touch soon.",
     });
     
-    setFormData({ name: "", email: "", phone: "" });
+    setFormData({ name: "", email: "", message: "" });
+  };
+
+  const handleNewsletterSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!newsletterEmail) {
+      toast({
+        title: "Missing Email",
+        description: "Please enter your email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({
+      title: "Subscribed!",
+      description: "You've been added to our weekly newsletter.",
+    });
+    
+    setNewsletterEmail("");
   };
 
   return (
@@ -82,16 +105,16 @@ const Contact = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-foreground">
-                    Phone Number
+                  <Label htmlFor="message" className="text-foreground">
+                    Your Message
                   </Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    placeholder="+1 (555) 000-0000"
-                    value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="bg-background border-border focus:border-primary"
+                  <Textarea
+                    id="message"
+                    placeholder="Share your questions or doubts..."
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="bg-background border-border focus:border-primary min-h-[120px]"
+                    rows={4}
                   />
                 </div>
 
@@ -159,6 +182,44 @@ const Contact = () => {
                   </Button>
                 </div>
               </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-card border-primary/30 shadow-glow mt-8">
+            <CardContent className="p-8 md:p-12">
+              <div className="text-center mb-6">
+                <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-3">
+                  Subscribe to Our Newsletter
+                </h3>
+                <p className="text-muted-foreground">
+                  Get weekly insights including macro reports, the best opportunities in the options market, and a recap of last week's community highlights.
+                </p>
+              </div>
+
+              <form onSubmit={handleNewsletterSubmit} className="space-y-6">
+                <div className="space-y-2">
+                  <Label htmlFor="newsletter-email" className="text-foreground">
+                    Email Address *
+                  </Label>
+                  <Input
+                    id="newsletter-email"
+                    type="email"
+                    placeholder="your.email@example.com"
+                    value={newsletterEmail}
+                    onChange={(e) => setNewsletterEmail(e.target.value)}
+                    className="bg-background border-border focus:border-primary"
+                    required
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg group shadow-glow"
+                >
+                  Subscribe to Newsletter
+                  <Mail className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                </Button>
+              </form>
             </CardContent>
           </Card>
         </div>
