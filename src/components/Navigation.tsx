@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/true-edge-logo.png";
-import { removeBackground, loadImageFromUrl } from "@/utils/backgroundRemoval";
+import logo from "@/assets/te-logo.png";
+import { MessageCircle, Send } from "lucide-react";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -14,7 +14,6 @@ const navLinks = [
 const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [processedLogo, setProcessedLogo] = useState<string>(logo);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,22 +21,6 @@ const Navigation = () => {
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    const processLogo = async () => {
-      try {
-        const img = await loadImageFromUrl(logo);
-        const blob = await removeBackground(img);
-        const url = URL.createObjectURL(blob);
-        setProcessedLogo(url);
-      } catch (error) {
-        console.error('Failed to remove background from logo:', error);
-        // Keep using original logo on error
-      }
-    };
-    
-    processLogo();
   }, []);
 
   const scrollToSection = (href: string) => {
@@ -55,9 +38,28 @@ const Navigation = () => {
       }`}
     >
       <div className="container mx-auto px-6 py-4">
-        {/* Logo Row */}
-        <div className="flex items-center justify-center mb-4">
-          <img src={processedLogo} alt="True-Edge Academy" className="h-12 w-auto" />
+        {/* Logo and Social Icons Row */}
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex-1" /> {/* Spacer */}
+          <img src={logo} alt="True-Edge Academy" className="h-12 w-auto" />
+          <div className="flex-1 flex justify-end items-center gap-4">
+            <a 
+              href="https://discord.gg/your-discord" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <MessageCircle size={24} />
+            </a>
+            <a 
+              href="https://t.me/your-telegram" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-primary transition-colors"
+            >
+              <Send size={24} />
+            </a>
+          </div>
         </div>
 
         {/* Navigation Links Row - Centered */}
