@@ -39,7 +39,7 @@ const Navigation = () => {
     }
   };
   return <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "opacity-0 -translate-y-full" : "opacity-100 translate-y-0"}`}>
-      <div className="w-full px-6 py-4">
+      <div className="w-full px-[33px] py-[10px]">
         {/* Logo and Social Icons Row */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1" /> {/* Spacer */}
