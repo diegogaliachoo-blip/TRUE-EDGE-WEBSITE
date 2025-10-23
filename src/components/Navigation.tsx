@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Send } from "lucide-react";
 import logo from "@/assets/te-logo.png";
-import { MessageCircle, Send } from "lucide-react";
+import discordLogo from "@/assets/discord-logo.png";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -47,9 +47,9 @@ const Navigation = () => {
               href="https://discord.gg/your-discord" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
+              className="hover:opacity-80 transition-opacity"
             >
-              <MessageCircle size={24} />
+              <img src={discordLogo} alt="Discord" className="h-6 w-6" />
             </a>
             <a 
               href="https://t.me/your-telegram" 
