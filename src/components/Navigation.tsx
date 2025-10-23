@@ -37,12 +37,9 @@ const Navigation = () => {
       }`}
     >
       <div className="container mx-auto px-6 py-4">
-        {/* Logo and Title Row */}
+        {/* Logo Row */}
         <div className="flex items-center justify-center mb-4">
-          <img src={logo} alt="True-Edge Academy" className="h-12 w-auto mr-3" />
-          <span className="text-2xl font-serif font-bold text-foreground">
-            TRUE EDGE ACADEMY
-          </span>
+          <img src={logo} alt="True-Edge Academy" className="h-12 w-auto" />
         </div>
 
         {/* Navigation Links Row - Centered */}
