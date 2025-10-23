@@ -41,7 +41,7 @@ const Navigation = () => {
         {/* Logo and Social Icons Row */}
         <div className="flex items-center justify-between mb-4">
           <div className="flex-1" /> {/* Spacer */}
-          <img src={logo} alt="True-Edge Academy" className="h-12 w-auto" />
+          <img src={logo} alt="True-Edge Academy" className="h-12 w-auto brightness-0 invert" />
           <div className="flex-1 flex justify-end items-center gap-4">
             <a 
               href="https://discord.gg/your-discord" 
