@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Send } from "lucide-react";
-import logo from "@/assets/te-logo.png";
+import logo from "@/assets/te-logo-white.png";
 import discordLogo from "@/assets/discord-logo.png";
 
 const navLinks = [
