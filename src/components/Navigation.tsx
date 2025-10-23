@@ -38,7 +38,7 @@ const Navigation = () => {
       setMobileMenuOpen(false);
     }
   };
-  return <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-blue-950/80 backdrop-blur-md shadow-card" : "bg-transparent"}`}>
+  return <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-blue-950/20 backdrop-blur-sm" : "bg-transparent"}`}>
       <div className="container mx-auto px-6 py-4">
         {/* Logo and Social Icons Row */}
         <div className="flex items-center justify-between mb-4">
