@@ -70,7 +70,7 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="max-w-2xl mx-auto">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
           <Card className="bg-gradient-card border-primary/30 shadow-glow">
             <CardContent className="p-8 md:p-12">
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -185,7 +185,7 @@ const Contact = () => {
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-card border-primary/30 shadow-glow mt-8">
+          <Card className="bg-gradient-card border-primary/30 shadow-glow">
             <CardContent className="p-8 md:p-12">
               <div className="text-center mb-6">
                 <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-3">
