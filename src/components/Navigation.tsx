@@ -37,14 +37,16 @@ const Navigation = () => {
       }`}
     >
       <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <img src={logo} alt="True-Edge Academy" className="h-10 w-auto" />
-            <span className="text-xl font-display font-bold text-foreground">
-              True-Edge Academy
-            </span>
-          </div>
+        {/* Logo and Title Row */}
+        <div className="flex items-center justify-center mb-4">
+          <img src={logo} alt="True-Edge Academy" className="h-12 w-auto mr-3" />
+          <span className="text-2xl font-serif font-bold text-foreground">
+            TRUE EDGE ACADEMY
+          </span>
+        </div>
 
+        {/* Navigation Links Row - Centered */}
+        <div className="flex items-center justify-center">
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
