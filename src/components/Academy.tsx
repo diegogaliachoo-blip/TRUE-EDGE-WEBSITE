@@ -3,7 +3,7 @@ import { TrendingUp, Target, BookOpen, Users } from "lucide-react";
 const features = [{
   icon: TrendingUp,
   title: "Master Options Trading",
-  description: "Learn the most powerful financial derivatives that allow you to multiply your profits with controlled risk."
+  description: "We'll teach you how options truly work — breaking down every element from strike prices and expirations to volatility and the Greeks (Delta, Gamma, Theta, Vega, and Rho). You'll learn how these parameters interact and how to apply the right strategy for the right market — whether you're trading during bullish, bearish, or flat conditions. Our approach focuses on building the skill set to win consistently, adapting your tactics as the market environment evolves."
 }, {
   icon: Target,
   title: "Daily Signals",
