@@ -4,8 +4,9 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
 import work1 from "@/assets/work-1.png";
 import work2 from "@/assets/work-2.png";
-import work3 from "@/assets/work-3.png";
-import work4 from "@/assets/work-4.png";
+import work3 from "@/assets/work-5.png";
+import work4 from "@/assets/work-3.png";
+import work5 from "@/assets/work-4.png";
 
 const OurWork = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
@@ -33,25 +34,31 @@ const OurWork = () => {
       id: 1,
       alt: "Unusual Whales Trade Analysis",
       src: work1,
-      aspectRatio: "landscape"
+      centered: false
     },
     {
       id: 2,
       alt: "Dollar Tree Mobile Trading",
       src: work2,
-      aspectRatio: "portrait"
+      centered: false
     },
     {
       id: 3,
       alt: "CRML Options Analysis",
       src: work3,
-      aspectRatio: "landscape"
+      centered: false
     },
     {
       id: 4,
-      alt: "Critical Metals Stock Performance",
+      alt: "CRML Options Chart",
       src: work4,
-      aspectRatio: "wide"
+      centered: false
+    },
+    {
+      id: 5,
+      alt: "Critical Metals Stock Performance",
+      src: work5,
+      centered: true
     }
   ];
 
@@ -77,16 +84,14 @@ const OurWork = () => {
                   key={image.id}
                   className="flex-[0_0_100%] min-w-0 px-4"
                 >
-                  <div className="relative group overflow-hidden rounded-xl shadow-2xl flex items-center justify-center bg-background/50">
+                  <div className={`relative group overflow-hidden rounded-xl shadow-2xl ${image.centered ? 'flex items-center justify-center h-[500px] bg-background/50' : ''}`}>
                     <img
                       src={image.src}
                       alt={image.alt}
                       className={`transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl ${
-                        image.aspectRatio === "portrait" 
-                          ? "h-[600px] w-auto max-w-full" 
-                          : image.aspectRatio === "wide"
-                          ? "w-full max-w-2xl h-auto"
-                          : "w-full max-w-4xl h-auto"
+                        image.centered 
+                          ? "max-h-full w-auto object-contain" 
+                          : "w-full h-[500px] object-cover"
                       }`}
                     />
                   </div>
