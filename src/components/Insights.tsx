@@ -67,7 +67,8 @@ const Insights = () => {
           {insights.map((insight, index) => (
             <Card
               key={insight.id}
-              className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow group overflow-hidden"
+              onClick={() => navigate(`/article/${insight.id}`)}
+              className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow group overflow-hidden cursor-pointer"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <CardHeader className="p-0">
