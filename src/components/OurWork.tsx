@@ -147,7 +147,7 @@ const OurWork = () => {
               <div className="space-y-3 pt-6 border-t border-primary/10">
                 <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
                   <span className="text-yellow-500">💥</span>
-                  <span className="font-mono">CRML 30C | Feb 20, 2026</span>
+                  <span className="font-mono">CRML 10C | Feb 20, 2026</span>
                   <span className="text-muted-foreground">—</span>
                   <span className="text-primary">Unusual Institutional Positioning Before a Massive Rally</span>
                 </h4>
@@ -156,10 +156,7 @@ const OurWork = () => {
                     <span className="text-primary font-semibold">Flow Identified:</span> On October 2, our analysts identified a <span className="text-accent font-semibold">$233K institutional investment</span> in Critical Metals (CRML) — a long-term call position 30% out of the money, set to expire in February 2026. This unusually aggressive bet signaled early conviction on future upside momentum.
                   </p>
                   <p>
-                    <span className="text-primary font-semibold">Thesis:</span> JPMorgan's announcement of a <span className="text-accent font-semibold">$1.5 trillion investment program</span> aimed at sectors like critical minerals, robotics, and AI, sparked a wave of inflows across the space.
-                  </p>
-                  <p>
-                    <span className="text-primary font-semibold">Outcome:</span> Just days later, CRML triggered a 290% rally, driving our call premiums to an extraordinary <span className="text-green-500 font-semibold">+700% return</span>. CRML closed that session <span className="text-accent font-semibold">+55.4% higher at $23.28</span>, marking a new all-time high and confirming the institutional flow we tracked was ahead of the curve.
+                    <span className="text-primary font-semibold">Outcome:</span> On <span className="text-accent font-semibold">October 14th</span> the news were released and the unusual flow made sense. The stock closed at <span className="text-accent font-semibold">$29</span>. We closed our position the day before at a closing price of <span className="text-green-500 font-semibold">$23</span>, delivering an extraordinary <span className="text-green-500 font-semibold">+700% return</span> on our call premiums.
                   </p>
                   <p className="text-sm italic">
                     <span className="text-foreground">Key Lesson:</span> Following large, long-dated institutional flows can position you ahead of major market-moving catalysts.
