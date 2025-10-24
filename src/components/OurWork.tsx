@@ -2,6 +2,10 @@ import { useCallback, useEffect } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
+import work1 from "@/assets/work-1.png";
+import work2 from "@/assets/work-2.png";
+import work3 from "@/assets/work-3.png";
+import work4 from "@/assets/work-4.png";
 
 const OurWork = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
@@ -27,28 +31,27 @@ const OurWork = () => {
   const workImages = [
     {
       id: 1,
-      alt: "Trade Setup Example",
-      src: "/placeholder.svg"
+      alt: "Unusual Whales Trade Analysis",
+      src: work1,
+      aspectRatio: "landscape"
     },
     {
       id: 2,
-      alt: "Discord Analysis",
-      src: "/placeholder.svg"
+      alt: "Dollar Tree Mobile Trading",
+      src: work2,
+      aspectRatio: "portrait"
     },
     {
       id: 3,
-      alt: "Macro Briefing",
-      src: "/placeholder.svg"
+      alt: "CRML Options Analysis",
+      src: work3,
+      aspectRatio: "landscape"
     },
     {
       id: 4,
-      alt: "Technical Analysis",
-      src: "/placeholder.svg"
-    },
-    {
-      id: 5,
-      alt: "Market Insights",
-      src: "/placeholder.svg"
+      alt: "Critical Metals Stock Performance",
+      src: work4,
+      aspectRatio: "wide"
     }
   ];
 
@@ -74,11 +77,17 @@ const OurWork = () => {
                   key={image.id}
                   className="flex-[0_0_100%] min-w-0 px-4"
                 >
-                  <div className="relative group overflow-hidden rounded-xl shadow-2xl">
+                  <div className="relative group overflow-hidden rounded-xl shadow-2xl flex items-center justify-center bg-background/50">
                     <img
                       src={image.src}
                       alt={image.alt}
-                      className="w-full h-[500px] object-cover transition-all duration-500 group-hover:scale-105 group-hover:brightness-110"
+                      className={`transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl ${
+                        image.aspectRatio === "portrait" 
+                          ? "h-[600px] w-auto max-w-full" 
+                          : image.aspectRatio === "wide"
+                          ? "w-full max-w-2xl h-auto"
+                          : "w-full max-w-4xl h-auto"
+                      }`}
                     />
                   </div>
                 </div>
