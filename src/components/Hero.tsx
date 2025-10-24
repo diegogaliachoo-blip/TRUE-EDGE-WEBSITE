@@ -21,8 +21,7 @@ const Hero = () => {
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl leading-relaxed mx-[80px] my-[30px]">
-            The community where we locate the unusual flow and where the smart money is entering.
-            Master options trading with expert insights and daily signals.
+            Unlock the power of smart money. Learn how to trade options like a pro, read unusual options flow, and stay ahead of the market with real-time signals and insights from our expert analysts. Join a community built for traders who want the edge.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
