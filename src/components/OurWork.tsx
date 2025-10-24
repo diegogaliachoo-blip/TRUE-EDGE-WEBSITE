@@ -23,7 +23,7 @@ const OurWork = () => {
 
     const autoplay = setInterval(() => {
       emblaApi.scrollNext();
-    }, 5000);
+    }, 4000);
 
     return () => clearInterval(autoplay);
   }, [emblaApi]);
