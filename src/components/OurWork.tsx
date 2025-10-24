@@ -68,48 +68,106 @@ const OurWork = () => {
           </p>
         </div>
 
-        {/* Carousel */}
-        <div className="relative max-w-5xl mx-auto">
-          <div className="overflow-hidden rounded-xl" ref={emblaRef}>
-            <div className="flex">
-              {workImages.map((image) => (
-                <div
-                  key={image.id}
-                  className="flex-[0_0_100%] min-w-0 px-4"
-                >
-                  <div className={`relative group overflow-hidden rounded-xl shadow-2xl ${image.centered ? 'flex items-center justify-center h-[650px] bg-background/50' : ''}`}>
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      className={`transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl ${
-                        image.centered 
-                          ? "max-h-full w-auto object-contain" 
-                          : "w-full h-[650px] object-contain"
-                      }`}
-                    />
+        {/* Two-column Layout: Carousel + Trade Breakdown */}
+        <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto items-start">
+          {/* Left: Carousel */}
+          <div className="relative">
+            <div className="overflow-hidden rounded-xl" ref={emblaRef}>
+              <div className="flex">
+                {workImages.map((image) => (
+                  <div
+                    key={image.id}
+                    className="flex-[0_0_100%] min-w-0"
+                  >
+                    <div className={`relative group overflow-hidden rounded-xl shadow-2xl ${image.centered ? 'flex items-center justify-center h-[650px] bg-background/50' : ''}`}>
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        className={`transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl ${
+                          image.centered 
+                            ? "max-h-full w-auto object-contain" 
+                            : "w-full h-[650px] object-contain"
+                        }`}
+                      />
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
+
+            {/* Navigation Buttons */}
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={scrollPrev}
+              className="absolute left-4 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={scrollNext}
+              className="absolute right-4 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </Button>
           </div>
 
-          {/* Navigation Buttons */}
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={scrollPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20"
-          >
-            <ChevronLeft className="h-6 w-6" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={scrollNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20"
-          >
-            <ChevronRight className="h-6 w-6" />
-          </Button>
+          {/* Right: Trade Breakdown Panel */}
+          <div className="bg-card/50 backdrop-blur-sm rounded-xl p-8 border border-primary/10 shadow-xl">
+            <h3 className="text-3xl font-bold text-foreground mb-8">Trade Breakdown</h3>
+            
+            <div className="space-y-8">
+              {/* Trade Example 1 */}
+              <div className="space-y-3">
+                <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                  <span className="text-green-500">🟢</span>
+                  <span className="font-mono">TSLA 230C | Oct 25</span>
+                  <span className="text-muted-foreground">—</span>
+                  <span className="text-primary">Bullish Momentum Breakout</span>
+                </h4>
+                <div className="text-muted-foreground space-y-2 leading-relaxed">
+                  <p>
+                    <span className="text-primary font-semibold">Flow Identified:</span> Massive institutional call sweeps detected at 230 strike with <span className="text-accent font-semibold">3.2M premium</span> flowing in over 2 hours.
+                  </p>
+                  <p>
+                    <span className="text-primary font-semibold">Thesis:</span> Breaking above key resistance at $228 with strong volume, IV spike to <span className="text-accent font-semibold">62%</span> suggesting anticipation of explosive move.
+                  </p>
+                  <p>
+                    <span className="text-primary font-semibold">Outcome:</span> Position reached <span className="text-green-500 font-semibold">+180% gains</span> within 48 hours. Entry at $4.20, exit at $11.80. Risk-reward ratio of <span className="text-accent font-semibold">1:4.3</span>.
+                  </p>
+                  <p className="text-sm italic">
+                    <span className="text-foreground">Key Lesson:</span> Following institutional money with technical confirmation provides high-probability setups.
+                  </p>
+                </div>
+              </div>
+
+              {/* Trade Example 2 */}
+              <div className="space-y-3 pt-6 border-t border-primary/10">
+                <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                  <span className="text-red-500">🔴</span>
+                  <span className="font-mono">NVDA 440P | Oct 18</span>
+                  <span className="text-muted-foreground">—</span>
+                  <span className="text-primary">Reversal from Institutional Sell Flow</span>
+                </h4>
+                <div className="text-muted-foreground space-y-2 leading-relaxed">
+                  <p>
+                    <span className="text-primary font-semibold">Flow Identified:</span> Heavy put accumulation at <span className="text-accent font-semibold">440 strike</span>, with dark pool prints showing large block sells at $448.
+                  </p>
+                  <p>
+                    <span className="text-primary font-semibold">Thesis:</span> Divergence between price action and order flow. Smart money positioning for pullback after <span className="text-accent font-semibold">+28% rally</span> in 3 weeks.
+                  </p>
+                  <p>
+                    <span className="text-primary font-semibold">Outcome:</span> Stock dropped to $437 within 72 hours. Put position delivered <span className="text-green-500 font-semibold">+145% returns</span>. Entry at $6.50, exit at $15.90.
+                  </p>
+                  <p className="text-sm italic">
+                    <span className="text-foreground">Key Lesson:</span> Institutional sell flow combined with overbought conditions often signals profitable reversal plays.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
