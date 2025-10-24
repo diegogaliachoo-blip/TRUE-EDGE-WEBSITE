@@ -147,10 +147,7 @@ const OurWork = () => {
               <div className="space-y-3 pt-6 border-t border-primary/10">
                 <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
                   <span className="text-yellow-500">💥</span>
-                  <div className="flex flex-col">
-                    <span className="font-mono">CRML 10C</span>
-                    <span className="font-mono text-sm text-muted-foreground">Feb 20, 2026</span>
-                  </div>
+                  <span className="font-mono">CRML 10C | Feb 20, 2026</span>
                   <span className="text-muted-foreground">—</span>
                   <span className="text-primary">Unusual Institutional Positioning Before a Massive Rally</span>
                 </h4>
