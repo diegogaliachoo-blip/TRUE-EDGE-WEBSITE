@@ -84,14 +84,14 @@ const OurWork = () => {
                   key={image.id}
                   className="flex-[0_0_100%] min-w-0 px-4"
                 >
-                  <div className={`relative group overflow-hidden rounded-xl shadow-2xl ${image.centered ? 'flex items-center justify-center h-[500px] bg-background/50' : ''}`}>
+                  <div className={`relative group overflow-hidden rounded-xl shadow-2xl ${image.centered ? 'flex items-center justify-center h-[650px] bg-background/50' : ''}`}>
                     <img
                       src={image.src}
                       alt={image.alt}
                       className={`transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl ${
                         image.centered 
                           ? "max-h-full w-auto object-contain" 
-                          : "w-full h-[500px] object-cover"
+                          : "w-full h-[650px] object-contain"
                       }`}
                     />
                   </div>
