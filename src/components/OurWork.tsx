@@ -122,23 +122,23 @@ const OurWork = () => {
               {/* Trade Example 1 */}
               <div className="space-y-3">
                 <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
-                  <span className="text-green-500">🟢</span>
-                  <span className="font-mono">TSLA 230C | Oct 25</span>
+                  <span className="text-yellow-500">💥</span>
+                  <span className="font-mono">INBX 40C | Nov 10</span>
                   <span className="text-muted-foreground">—</span>
-                  <span className="text-primary">Bullish Momentum Breakout</span>
+                  <span className="text-primary">FDA Catalyst Ignites 900% Premium Surge</span>
                 </h4>
                 <div className="text-muted-foreground space-y-2 leading-relaxed">
                   <p>
-                    <span className="text-primary font-semibold">Flow Identified:</span> Massive institutional call sweeps detected at 230 strike with <span className="text-accent font-semibold">3.2M premium</span> flowing in over 2 hours.
+                    <span className="text-primary font-semibold">Flow Identified:</span> On November 10, our analysts detected a <span className="text-accent font-semibold">$323K</span> call order in Inhibrx Biosciences (INBX) at a $40 strike, while the stock traded near $27 — a day before the FDA resolution on the company's key therapy.
                   </p>
                   <p>
-                    <span className="text-primary font-semibold">Thesis:</span> Breaking above key resistance at $228 with strong volume, IV spike to <span className="text-accent font-semibold">62%</span> suggesting anticipation of explosive move.
+                    <span className="text-primary font-semibold">Outcome:</span> The following session, INBX soared nearly <span className="text-accent font-semibold">+100%</span>, closing at <span className="text-accent font-semibold">$57.29</span>, as Ozekibart, its experimental treatment for chondrosarcoma, delivered breakthrough trial results. Inhibrx reported that Ozekibart achieved a <span className="text-accent font-semibold">52%</span> reduction in the risk of disease progression or death, more than doubling median progression-free survival to <span className="text-accent font-semibold">5.52 months</span>, marking the first therapy to show a significant benefit in this rare cancer type.
                   </p>
                   <p>
-                    <span className="text-primary font-semibold">Outcome:</span> Position reached <span className="text-green-500 font-semibold">+180% gains</span> within 48 hours. Entry at $4.20, exit at $11.80. Risk-reward ratio of <span className="text-accent font-semibold">1:4.3</span>.
+                    As momentum exploded, the option premiums rallied over <span className="text-green-500 font-semibold">+900%</span>, validating our early read on the unusual flow. The FDA-positive outcome not only re-rated INBX's valuation but also opened the door to a multi-billion market opportunity in rare oncology treatments — a space now squarely in investors' focus.
                   </p>
                   <p className="text-sm italic">
-                    <span className="text-foreground">Key Lesson:</span> Following institutional money with technical confirmation provides high-probability setups.
+                    <span className="text-foreground">Key Lesson:</span> Following large call orders ahead of FDA catalysts can position you for explosive moves in biotech.
                   </p>
                 </div>
               </div>
