@@ -1,30 +1,22 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const PortfolioPerformance = () => {
   const data = [
-    {
-      name: 'INBX 40C (Nov 10)',
-      'Entry Premium': 11.10,
-      'Current Value': 20.00,
-      return: '+80.2%'
-    },
-    {
-      name: 'CRML 10C (Feb 2026)',
-      'Entry Premium': 1.10,
-      'Current Value': 8.00,
-      return: '+627.3%'
-    }
+    { week: 'Initial (Oct 1)', value: 2920 },
+    { week: 'Week 1', value: 4500 },
+    { week: 'Week 2', value: 7200 },
+    { week: 'Week 3', value: 11500 },
+    { week: 'Week 4', value: 14800 },
+    { week: 'Current', value: 17080 }
   ];
 
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
-      const data = payload[0].payload;
+      const value = payload[0].value;
       return (
         <div className="bg-card/90 backdrop-blur-sm border border-primary/20 rounded-lg p-4 shadow-xl">
-          <p className="text-foreground font-semibold mb-2">{data.name}</p>
-          <p className="text-primary">Entry Premium: ${data['Entry Premium']}</p>
-          <p className="text-success">Current Value: ${data['Current Value']}</p>
-          <p className="text-accent font-semibold mt-2">Return: {data.return}</p>
+          <p className="text-foreground font-semibold mb-2">{payload[0].payload.week}</p>
+          <p className="text-primary font-semibold">Portfolio Value: ${value.toLocaleString()}</p>
         </div>
       );
     }
@@ -38,61 +30,58 @@ const PortfolioPerformance = () => {
           {/* Header */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Portfolio Performance — Limited Risk Strategy
+              Portfolio Growth — October Trades
             </h2>
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto mb-6">
+              Our portfolio consisted of <strong>10 CRML Feb 2026 30C calls</strong> purchased at $1.80 
+              and <strong>1 INBX Nov 10 40C call</strong> at $11.10, for a total risk (premium) of <strong>$2,920</strong>.
+            </p>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              These examples illustrate how option trades can generate high returns while the{' '}
-              <span className="text-primary font-semibold">maximum risk is limited to the cost of the premium.</span>
+              As of today, this portfolio has appreciated to <strong className="text-primary">$17,080</strong>, 
+              reflecting a <strong className="text-success">+485% return</strong>. 
+              This demonstrates how defined-risk option strategies can yield exponential gains — 
+              <span className="text-primary font-semibold"> the only exposure was the premium cost, while upside remained uncapped.</span>
             </p>
           </div>
 
           {/* Chart Section */}
           <div className="bg-card/50 backdrop-blur-sm rounded-xl p-8 border border-primary/10 shadow-xl">
             <h3 className="text-2xl font-bold text-foreground mb-6 text-center">
-              Return Performance of Option Trades
+              Defined-Risk Portfolio Growth: $2,920 → $17,080 (+485%)
             </h3>
             
             <ResponsiveContainer width="100%" height={400}>
-              <BarChart
+              <LineChart
                 data={data}
-                margin={{ top: 20, right: 30, left: 20, bottom: 80 }}
+                margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
                 <XAxis 
-                  dataKey="name" 
+                  dataKey="week" 
                   stroke="hsl(var(--muted-foreground))"
-                  angle={-15}
-                  textAnchor="end"
-                  height={100}
                   tick={{ fill: 'hsl(var(--muted-foreground))' }}
                 />
                 <YAxis 
                   stroke="hsl(var(--muted-foreground))"
                   tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                  label={{ value: 'Value ($)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--foreground))' }}
+                  label={{ value: 'Portfolio Value ($)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--foreground))' }}
+                  domain={[0, 18000]}
                 />
                 <Tooltip content={<CustomTooltip />} />
-                <Legend 
-                  wrapperStyle={{ paddingTop: '20px' }}
-                  iconType="rect"
+                <Line 
+                  type="monotone"
+                  dataKey="value" 
+                  stroke="hsl(var(--primary))" 
+                  strokeWidth={3}
+                  dot={{ fill: 'hsl(var(--primary))', r: 5 }}
+                  activeDot={{ r: 7 }}
+                  fill="hsl(var(--primary) / 0.1)"
                 />
-                <Bar 
-                  dataKey="Entry Premium" 
-                  fill="hsl(var(--primary))" 
-                  radius={[8, 8, 0, 0]}
-                  opacity={0.8}
-                />
-                <Bar 
-                  dataKey="Current Value" 
-                  fill="hsl(var(--success))" 
-                  radius={[8, 8, 0, 0]}
-                  opacity={0.8}
-                />
-              </BarChart>
+              </LineChart>
             </ResponsiveContainer>
 
             <p className="text-muted-foreground text-sm text-center mt-8 italic">
-              *Each trade's downside is strictly limited to the premium paid — the cost shown in blue.
+              *The downside risk was strictly limited to the initial premium of $2,920 — while upside potential remained unlimited.
             </p>
           </div>
         </div>
