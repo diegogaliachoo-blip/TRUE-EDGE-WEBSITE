@@ -2,12 +2,12 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 
 const PortfolioPerformance = () => {
   const data = [
-    { week: 'Initial (Oct 1)', value: 10000 },
-    { week: 'Week 1', value: 11200 },
-    { week: 'Week 2', value: 13500 },
-    { week: 'Week 3', value: 15200 },
-    { week: 'Week 4', value: 16400 },
-    { week: 'Current', value: 17080 }
+    { week: 'Oct 2', value: 10000 },
+    { week: 'Oct 7', value: 11200 },
+    { week: 'Oct 12', value: 13500 },
+    { week: 'Oct 17', value: 15200 },
+    { week: 'Oct 20', value: 16400 },
+    { week: 'October 24, 2025', value: 17080 }
   ];
 
   const CustomTooltip = ({ active, payload }: any) => {
@@ -53,7 +53,7 @@ const PortfolioPerformance = () => {
             <ResponsiveContainer width="100%" height={400}>
               <LineChart
                 data={data}
-                margin={{ top: 20, right: 30, left: 60, bottom: 20 }}
+                margin={{ top: 20, right: 30, left: 80, bottom: 20 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
                 <XAxis 
@@ -64,8 +64,9 @@ const PortfolioPerformance = () => {
                 <YAxis 
                   stroke="hsl(var(--muted-foreground))"
                   tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                  label={{ value: 'Portfolio Value ($)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--foreground))', offset: 10 }}
-                  domain={[9000, 18000]}
+                  label={{ value: 'Portfolio Value ($)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--foreground))', dx: -30 }}
+                  domain={[10000, 17080]}
+                  ticks={[10000, 17080]}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Line 
@@ -73,7 +74,7 @@ const PortfolioPerformance = () => {
                   dataKey="value" 
                   stroke="hsl(var(--primary))" 
                   strokeWidth={3}
-                  dot={{ fill: 'hsl(var(--primary))', r: 5 }}
+                  dot={false}
                   activeDot={{ r: 7 }}
                   fill="hsl(var(--primary) / 0.1)"
                 />
