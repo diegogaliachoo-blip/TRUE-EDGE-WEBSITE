@@ -2,8 +2,8 @@ import { useCallback, useEffect } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
-import work1 from "@/assets/work-1.png";
-import work2 from "@/assets/work-2.png";
+import inbxOptions from "@/assets/inbx-options.png";
+import inbxStock from "@/assets/inbx-stock.png";
 import work4 from "@/assets/work-3.png";
 import work5 from "@/assets/work-4.png";
 
@@ -31,14 +31,14 @@ const OurWork = () => {
   const workImages = [
     {
       id: 1,
-      alt: "Unusual Whales Trade Analysis",
-      src: work1,
+      alt: "INBX Options Flow Analysis",
+      src: inbxOptions,
       centered: false
     },
     {
       id: 2,
-      alt: "Dollar Tree Mobile Trading",
-      src: work2,
+      alt: "Inhibrx Biosciences Stock Performance",
+      src: inbxStock,
       centered: false
     },
     {
