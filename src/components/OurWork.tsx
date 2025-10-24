@@ -129,13 +129,10 @@ const OurWork = () => {
                 </h4>
                 <div className="text-muted-foreground space-y-2 leading-relaxed">
                   <p>
-                    <span className="text-primary font-semibold">Flow Identified:</span> On November 10, our analysts detected a <span className="text-accent font-semibold">$323K</span> call order in Inhibrx Biosciences (INBX) at a $40 strike, while the stock traded near $27 — a day before the FDA resolution on the company's key therapy.
+                    <span className="text-primary font-semibold">Flow Identified:</span> On November 10, our analysts detected a <span className="text-accent font-semibold">$323K</span> call order in Inhibrx Biosciences (INBX) at the $40 strike while the stock traded near $27 — a day before the FDA resolution on the company's key therapy was set to be decided.
                   </p>
                   <p>
-                    <span className="text-primary font-semibold">Outcome:</span> The following session, INBX soared nearly <span className="text-accent font-semibold">+100%</span>, closing at <span className="text-accent font-semibold">$57.29</span>, as Ozekibart, its experimental treatment for chondrosarcoma, delivered breakthrough trial results. Inhibrx reported that Ozekibart achieved a <span className="text-accent font-semibold">52%</span> reduction in the risk of disease progression or death, more than doubling median progression-free survival to <span className="text-accent font-semibold">5.52 months</span>, marking the first therapy to show a significant benefit in this rare cancer type.
-                  </p>
-                  <p>
-                    As momentum exploded, the option premiums rallied over <span className="text-green-500 font-semibold">+900%</span>, validating our early read on the unusual flow. The FDA-positive outcome not only re-rated INBX's valuation but also opened the door to a multi-billion market opportunity in rare oncology treatments — a space now squarely in investors' focus.
+                    <span className="text-primary font-semibold">Outcome:</span> The following day, INBX soared nearly <span className="text-accent font-semibold">+100%</span>, closing at <span className="text-accent font-semibold">$57.29</span> after positive FDA trial results for Ozekibart. The option premiums rallied over <span className="text-green-500 font-semibold">+900%</span> as the breakthrough therapy showed significant benefits in treating chondrosarcoma.
                   </p>
                   <p className="text-sm italic">
                     <span className="text-foreground">Key Lesson:</span> Following large call orders ahead of FDA catalysts can position you for explosive moves in biotech.
