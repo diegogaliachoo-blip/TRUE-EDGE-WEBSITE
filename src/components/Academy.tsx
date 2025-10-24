@@ -7,7 +7,7 @@ const features = [{
 }, {
   icon: Target,
   title: "Daily Signals",
-  description: "Our analysts share daily signals through Discord, identifying unusual volumes in the options chain."
+  description: "Gain access to daily trade ideas and insights shared directly by our analysts. We identify unusual options flow and institutional positioning so you can trade with clarity and conviction. Each signal includes a precise entry point, stop-loss level, and a full trade thesis explaining the reasoning behind the setup — so you don't just follow trades, you understand them."
 }, {
   icon: BookOpen,
   title: "Read Unusual Flow",
