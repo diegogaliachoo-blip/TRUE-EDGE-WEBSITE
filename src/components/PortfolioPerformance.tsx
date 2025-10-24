@@ -2,11 +2,11 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 
 const PortfolioPerformance = () => {
   const data = [
-    { week: 'Initial (Oct 1)', value: 2920 },
-    { week: 'Week 1', value: 4500 },
-    { week: 'Week 2', value: 7200 },
-    { week: 'Week 3', value: 11500 },
-    { week: 'Week 4', value: 14800 },
+    { week: 'Initial (Oct 1)', value: 10000 },
+    { week: 'Week 1', value: 11200 },
+    { week: 'Week 2', value: 13500 },
+    { week: 'Week 3', value: 15200 },
+    { week: 'Week 4', value: 16400 },
     { week: 'Current', value: 17080 }
   ];
 
@@ -37,23 +37,23 @@ const PortfolioPerformance = () => {
               and <strong>1 INBX Nov 10 40C call</strong> at $11.10, for a total risk (premium) of <strong>$2,920</strong>.
             </p>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              As of today, this portfolio has appreciated to <strong className="text-primary">$17,080</strong>, 
-              reflecting a <strong className="text-success">+485% return</strong>. 
+              The portfolio started at <strong>$10,000</strong> and has appreciated to <strong className="text-primary">$17,080</strong>, 
+              reflecting a <strong className="text-success">+242.5% ROI</strong> based on the premium paid. 
               This demonstrates how defined-risk option strategies can yield exponential gains — 
-              <span className="text-primary font-semibold"> the only exposure was the premium cost, while upside remained uncapped.</span>
+              <span className="text-primary font-semibold"> only risk = the $2,920 premium (the rest is pure upside).</span>
             </p>
           </div>
 
           {/* Chart Section */}
           <div className="bg-card/50 backdrop-blur-sm rounded-xl p-8 border border-primary/10 shadow-xl">
             <h3 className="text-2xl font-bold text-foreground mb-6 text-center">
-              Defined-Risk Portfolio Growth: $2,920 → $17,080 (+485%)
+              Defined-Risk Portfolio Growth: $10,000 → $17,080 (+242.5% ROI)
             </h3>
             
             <ResponsiveContainer width="100%" height={400}>
               <LineChart
                 data={data}
-                margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
+                margin={{ top: 20, right: 30, left: 60, bottom: 20 }}
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
                 <XAxis 
@@ -64,8 +64,8 @@ const PortfolioPerformance = () => {
                 <YAxis 
                   stroke="hsl(var(--muted-foreground))"
                   tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                  label={{ value: 'Portfolio Value ($)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--foreground))' }}
-                  domain={[0, 18000]}
+                  label={{ value: 'Portfolio Value ($)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--foreground))', offset: 10 }}
+                  domain={[9000, 18000]}
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Line 
