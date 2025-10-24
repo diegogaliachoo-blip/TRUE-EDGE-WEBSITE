@@ -1,5 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { TrendingUp, Target, BookOpen, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { TrendingUp, Target, BookOpen, Users, ArrowRight, Sparkles } from "lucide-react";
 const features = [{
   icon: TrendingUp,
   title: "Master Options Trading",
@@ -18,6 +20,16 @@ const features = [{
   description: "Join a community built around institutional insight and macro awareness. We understand that the market is driven by macro context, which is why we provide weekly macro briefings, live webinars, and an in-depth newsletter to keep our members informed and ahead of the curve. Stay connected, educated, and prepared — no matter what the market brings."
 }];
 const Academy = () => {
+  const scrollToContact = () => {
+    const element = document.querySelector("#contact");
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  };
+  
   return <section id="academy" className="py-24 bg-gradient-to-b from-card/30 to-background">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16 animate-fade-in">
@@ -67,6 +79,18 @@ const Academy = () => {
                 </div>
               </CardContent>
             </Card>)}
+        </div>
+
+        <div className="flex flex-col gap-6 justify-center items-center pt-16">
+          <Badge className="bg-primary/20 text-primary border-primary/50 px-6 py-3 text-base md:text-lg animate-pulse">
+            <Sparkles className="w-5 h-5 mr-2" />
+            50% OFF Inauguration Special - Limited Time Only!
+          </Badge>
+          
+          <Button onClick={scrollToContact} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg group shadow-glow animate-glow">
+            Join Now
+            <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+          </Button>
         </div>
       </div>
     </section>;
