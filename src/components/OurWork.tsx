@@ -4,7 +4,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
 import work1 from "@/assets/work-1.png";
 import work2 from "@/assets/work-2.png";
-import work3 from "@/assets/work-5.png";
 import work4 from "@/assets/work-3.png";
 import work5 from "@/assets/work-4.png";
 
@@ -40,12 +39,6 @@ const OurWork = () => {
       id: 2,
       alt: "Dollar Tree Mobile Trading",
       src: work2,
-      centered: false
-    },
-    {
-      id: 3,
-      alt: "CRML Options Analysis",
-      src: work3,
       centered: false
     },
     {
