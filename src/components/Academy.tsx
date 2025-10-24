@@ -15,7 +15,7 @@ const features = [{
 }, {
   icon: Users,
   title: "Community Intelligence",
-  description: "Join a community that understands where institutions are positioning and what they know."
+  description: "Join a community built around institutional insight and macro awareness. We understand that the market is driven by macro context, which is why we provide weekly macro briefings, live webinars, and an in-depth newsletter to keep our members informed and ahead of the curve. Stay connected, educated, and prepared — no matter what the market brings."
 }];
 const Academy = () => {
   return <section id="academy" className="py-24 bg-gradient-to-b from-card/30 to-background">
