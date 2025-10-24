@@ -10,8 +10,8 @@ const features = [{
   description: "Our analysts share daily signals through Discord, identifying unusual volumes in the options chain."
 }, {
   icon: BookOpen,
-  title: "Comprehensive Education",
-  description: "From basics to advanced strategies, we provide structured learning paths for all experience levels."
+  title: "Read Unusual Flow",
+  description: "We'll provide you with the parameters, filters, and frameworks to spot the most profitable trades for your portfolio. Learn how to adapt your strategies to different market contexts — earnings days, flat markets, and momentum-driven sessions — so you can stay ahead in every condition."
 }, {
   icon: Users,
   title: "Community Intelligence",
