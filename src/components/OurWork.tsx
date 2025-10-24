@@ -53,7 +53,7 @@ const OurWork = () => {
   ];
 
   return (
-    <section id="our-work" className="py-20 bg-[#0A1929]">
+    <section id="our-work" className="py-20 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-12">
