@@ -83,7 +83,7 @@ const Navigation = () => {
       </nav>
 
       {/* Sticky Logo when scrolled */}
-      <div className={`fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border transition-all duration-300 ${scrolled ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"}`}>
+      <div className={`fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm transition-all duration-300 ${scrolled ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"}`}>
         <div className="w-full px-6 py-3 flex justify-center">
           <img src={logo} alt="True-Edge Academy" className="h-10 w-auto brightness-0 invert" />
         </div>
