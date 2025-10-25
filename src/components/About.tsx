@@ -29,18 +29,22 @@ const About = () => {
                   
                   <div className="space-y-4 text-foreground/90 leading-relaxed">
                     <p>
-                      As a seasoned financial analyst and options trader, I've dedicated my career to understanding 
-                      the intricate patterns of institutional money flow and market dynamics.
+                      I started my journey studying finance at the Complutense University of Madrid, where my passion 
+                      for markets turned into a real obsession to understand how money moves. Later, I made the decision 
+                      to move to Silicon Valley to continue my studies and take my career to the next level.
                     </p>
                     
                     <p>
-                      My expertise lies in identifying unusual options activity and translating complex market 
-                      signals into actionable trading strategies. Through True Edge Academy, I share these insights 
-                      with a community of dedicated traders who seek to gain the same edge that institutions possess.
+                      After experimenting with different strategies in forex and crypto, I discovered where my true edge 
+                      was in long-term equity investing, grounded in value principles and enhanced through technical analysis. 
+                      Over time, I refined an approach that blends short-term and mid-term trading with options strategies, 
+                      allowing me to find opportunities and stay profitable in any market condition.
                     </p>
                     
                     <p>
-                      Join me on this journey to master options trading and discover where the smart money is really flowing.
+                      Through True Edge Academy, my goal is to help my students find their own edge, mastering options trading, 
+                      understanding unusual volume activity, and learning how to build a consistent, high-probability trading 
+                      framework. Because with the right knowledge and mindset, every market can become an opportunity.
                     </p>
                   </div>
                   
