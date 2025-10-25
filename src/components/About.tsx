@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Linkedin, Instagram, Twitter } from "lucide-react";
+import diegoProfile from "@/assets/diego-profile.png";
 
 const About = () => {
   return (
@@ -17,8 +18,8 @@ const About = () => {
             <CardContent className="p-0">
               <div className="grid md:grid-cols-5 gap-0">
                 <div className="md:col-span-2 bg-muted/30 flex items-center justify-center p-8">
-                  <div className="w-48 h-48 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 border-2 border-primary/50 flex items-center justify-center">
-                    <div className="text-6xl font-display font-bold text-primary">TE</div>
+                  <div className="w-48 h-48 rounded-full overflow-hidden border-2 border-primary/50">
+                    <img src={diegoProfile} alt="Diego López Galiacho" className="w-full h-full object-cover" />
                   </div>
                 </div>
                 
