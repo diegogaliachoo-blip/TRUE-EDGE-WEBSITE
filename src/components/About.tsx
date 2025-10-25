@@ -13,9 +13,9 @@ const About = () => {
           </h2>
         </div>
 
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 items-stretch">
           {/* About Me Card */}
-          <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
+          <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden h-full">
             <CardContent className="p-0">
               <div className="grid md:grid-cols-5 gap-0">
                 <div className="md:col-span-2 bg-muted/30 flex items-center justify-center p-8">
@@ -105,13 +105,13 @@ const About = () => {
           </Card>
 
           {/* Accreditations & Credentials Card */}
-          <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
-            <CardContent className="p-8 md:p-12">
+          <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden h-full flex flex-col">
+            <CardContent className="p-8 md:p-12 flex-1 flex flex-col">
               <h3 className="text-2xl font-display font-semibold text-foreground mb-8">
                 Accreditations & Credentials
               </h3>
               
-              <div className="space-y-4">
+              <div className="space-y-4 flex-1 flex flex-col justify-center">
                 <div className="group p-4 rounded-lg border border-primary/20 bg-muted/20 hover:bg-primary/5 hover:border-primary/40 transition-all duration-300 cursor-default">
                   <div className="flex items-start gap-3">
                     <Award className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
