@@ -34,6 +34,7 @@ const PortfolioPerformance = () => {
             </h2>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto mb-6">
               Our portfolio consisted of <strong>10 CRML Feb 2026 calls</strong> purchased at $1.80 
+              (based on anticipated Trump administration investment in critical metals) 
               and <strong>1 INBX Nov 10 call</strong> at $11.10, for a total risk (premium) of <strong>$2,920</strong>.
             </p>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
