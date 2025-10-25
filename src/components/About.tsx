@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Linkedin, Instagram, Twitter } from "lucide-react";
+import { Linkedin, Instagram, Twitter, Award, GraduationCap, TrendingUp } from "lucide-react";
 import diegoProfile from "@/assets/diego-profile.png";
 
 const About = () => {
@@ -13,7 +13,8 @@ const About = () => {
           </h2>
         </div>
 
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8">
+          {/* About Me Card */}
           <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
             <CardContent className="p-0">
               <div className="grid md:grid-cols-5 gap-0">
@@ -97,6 +98,69 @@ const About = () => {
                         <Twitter className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
                       </a>
                     </Button>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Accreditations & Credentials Card */}
+          <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
+            <CardContent className="p-8 md:p-12">
+              <h3 className="text-2xl font-display font-semibold text-foreground mb-8">
+                Accreditations & Credentials
+              </h3>
+              
+              <div className="space-y-4">
+                <div className="group p-4 rounded-lg border border-primary/20 bg-muted/20 hover:bg-primary/5 hover:border-primary/40 transition-all duration-300 cursor-default">
+                  <div className="flex items-start gap-3">
+                    <Award className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="text-foreground/90 leading-relaxed">
+                        <span className="font-semibold">Introduction to Portfolio Construction with Python</span>
+                        <br />
+                        <span className="text-sm text-foreground/70">Edhec Business School</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="group p-4 rounded-lg border border-primary/20 bg-muted/20 hover:bg-primary/5 hover:border-primary/40 transition-all duration-300 cursor-default">
+                  <div className="flex items-start gap-3">
+                    <GraduationCap className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="text-foreground/90 leading-relaxed">
+                        <span className="font-semibold">B.B.A.</span>
+                        <br />
+                        <span className="text-sm text-foreground/70">Complutense University of Madrid</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="group p-4 rounded-lg border border-primary/20 bg-muted/20 hover:bg-primary/5 hover:border-primary/40 transition-all duration-300 cursor-default">
+                  <div className="flex items-start gap-3">
+                    <GraduationCap className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="text-foreground/90 leading-relaxed">
+                        <span className="font-semibold">Exchange Program</span>
+                        <br />
+                        <span className="text-sm text-foreground/70">Menlo College, Silicon Valley (2025)</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="group p-4 rounded-lg border border-primary/20 bg-muted/20 hover:bg-primary/5 hover:border-primary/40 transition-all duration-300 cursor-default">
+                  <div className="flex items-start gap-3">
+                    <TrendingUp className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                    <div>
+                      <p className="text-foreground/90 leading-relaxed">
+                        <span className="font-semibold">Funded Trader</span>
+                        <br />
+                        <span className="text-sm text-foreground/70">FundedNext</span>
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
