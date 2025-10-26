@@ -126,7 +126,6 @@ const About = () => {
                 Introduction to Portfolio Construction and Analysis with Python
               </p>
               <p className="text-xs text-foreground/60 mt-1">EDHEC Business School</p>
-              <img src={trueEdgeLogo} alt="True Edge" className="h-4 mt-2 opacity-60" />
             </div>
 
             {/* Bloomberg */}
@@ -138,7 +137,6 @@ const About = () => {
                 Bloomberg Market Concepts (BMC) Certification
               </p>
               <p className="text-xs text-foreground/60 mt-1">Bloomberg</p>
-              <img src={trueEdgeLogo} alt="True Edge" className="h-4 mt-2 opacity-60" />
             </div>
 
             {/* SMB Capital */}
@@ -150,7 +148,6 @@ const About = () => {
                 Options Trading Intensive
               </p>
               <p className="text-xs text-foreground/60 mt-1">SMB Capital</p>
-              <img src={trueEdgeLogo} alt="True Edge" className="h-4 mt-2 opacity-60" />
             </div>
 
             {/* CFA */}
@@ -162,7 +159,6 @@ const About = () => {
                 Preparing for CFA Level 1
               </p>
               <p className="text-xs text-foreground/60 mt-1">CFA Institute</p>
-              <img src={trueEdgeLogo} alt="True Edge" className="h-4 mt-2 opacity-60" />
             </div>
           </div>
         </div>
