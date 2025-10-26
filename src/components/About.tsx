@@ -124,47 +124,55 @@ const About = () => {
           
           <div className="flex flex-wrap justify-center gap-8 md:gap-12">
             {/* EDHEC */}
-            <div className="flex flex-col items-center group animate-fade-in">
-              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-4 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
+            <div className="flex flex-col items-center group animate-fade-in w-48">
+              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
                 <img src={edhecLogo} alt="EDHEC Business School" className="w-full h-full object-contain" />
               </div>
-              <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
-                Introduction to Portfolio Construction and Analysis with Python
-              </p>
-              <p className="text-xs text-foreground/60 mt-1">EDHEC Business School</p>
+              <div className="min-h-[80px] flex flex-col justify-between">
+                <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
+                  Introduction to Portfolio Construction and Analysis with Python
+                </p>
+                <p className="text-xs text-foreground/60 mt-1">EDHEC Business School</p>
+              </div>
             </div>
 
             {/* Bloomberg */}
-            <div className="flex flex-col items-center group animate-fade-in">
-              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-6 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
+            <div className="flex flex-col items-center group animate-fade-in w-48">
+              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
                 <img src={bloombergLogo} alt="Bloomberg" className="w-full h-full object-contain" />
               </div>
-              <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
-                Bloomberg Market Concepts (BMC) Certification
-              </p>
-              <p className="text-xs text-foreground/60 mt-1">Bloomberg</p>
+              <div className="min-h-[80px] flex flex-col justify-between">
+                <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
+                  Bloomberg Market Concepts (BMC) Certification
+                </p>
+                <p className="text-xs text-foreground/60 mt-1">Bloomberg</p>
+              </div>
             </div>
 
             {/* SMB Capital */}
-            <div className="flex flex-col items-center group animate-fade-in">
+            <div className="flex flex-col items-center group animate-fade-in w-48">
               <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
                 <img src={smbLogo} alt="SMB Capital" className="w-full h-full object-contain" />
               </div>
-              <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
-                Options Trading Intensive
-              </p>
-              <p className="text-xs text-foreground/60 mt-1">SMB Capital</p>
+              <div className="min-h-[80px] flex flex-col justify-between">
+                <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
+                  Options Trading Intensive
+                </p>
+                <p className="text-xs text-foreground/60 mt-1">SMB Capital</p>
+              </div>
             </div>
 
             {/* CFA */}
-            <div className="flex flex-col items-center group animate-fade-in">
+            <div className="flex flex-col items-center group animate-fade-in w-48">
               <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
                 <img src={cfaLogo} alt="CFA Institute" className="w-full h-full object-contain" />
               </div>
-              <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
-                Preparing for CFA Level 1
-              </p>
-              <p className="text-xs text-foreground/60 mt-1">CFA Institute</p>
+              <div className="min-h-[80px] flex flex-col justify-between">
+                <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
+                  Preparing for CFA Level 1
+                </p>
+                <p className="text-xs text-foreground/60 mt-1">CFA Institute</p>
+              </div>
             </div>
           </div>
         </div>
