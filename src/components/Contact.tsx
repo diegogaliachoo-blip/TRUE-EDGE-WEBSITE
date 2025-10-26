@@ -180,6 +180,22 @@ const Contact = () => {
                       <Twitter className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
                     </a>
                   </Button>
+                  
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
+                    asChild
+                  >
+                    <a
+                      href="https://t.me/+Jw_qsew2qfBkZjQ0"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Telegram"
+                    >
+                      <Send className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                    </a>
+                  </Button>
                 </div>
               </div>
             </CardContent>
