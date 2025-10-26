@@ -113,7 +113,7 @@ const About = () => {
         {/* Certifications Section */}
         <div className="max-w-7xl mx-auto mt-16">
           <h3 className="text-3xl font-display font-semibold text-foreground mb-12 text-center">
-            Professional Certifications
+            Certifications
           </h3>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
