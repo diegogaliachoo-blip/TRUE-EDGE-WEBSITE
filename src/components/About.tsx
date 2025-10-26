@@ -2,6 +2,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Linkedin, Instagram, Twitter, Award, GraduationCap, TrendingUp } from "lucide-react";
 import diegoProfile from "@/assets/diego-profile.png";
+import edhecLogo from "@/assets/edhec-logo.png";
+import bloombergLogo from "@/assets/bloomberg-logo.png";
+import smbLogo from "@/assets/smb-logo.png";
+import cfaLogo from "@/assets/cfa-logo.png";
+import trueEdgeLogo from "@/assets/te-logo.png";
 
 const About = () => {
   return (
@@ -166,6 +171,63 @@ const About = () => {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Certifications Section */}
+        <div className="max-w-7xl mx-auto mt-16">
+          <h3 className="text-3xl font-display font-semibold text-foreground mb-12 text-center">
+            Professional Certifications
+          </h3>
+          
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+            {/* EDHEC */}
+            <div className="flex flex-col items-center group animate-fade-in">
+              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-4 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
+                <img src={edhecLogo} alt="EDHEC Business School" className="w-full h-full object-contain" />
+              </div>
+              <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
+                Introduction to Portfolio Construction and Analysis with Python
+              </p>
+              <p className="text-xs text-foreground/60 mt-1">EDHEC Business School</p>
+              <img src={trueEdgeLogo} alt="True Edge" className="h-4 mt-2 opacity-60" />
+            </div>
+
+            {/* Bloomberg */}
+            <div className="flex flex-col items-center group animate-fade-in">
+              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-6 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
+                <img src={bloombergLogo} alt="Bloomberg" className="w-full h-full object-contain" />
+              </div>
+              <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
+                Bloomberg Market Concepts (BMC) Certification
+              </p>
+              <p className="text-xs text-foreground/60 mt-1">Bloomberg</p>
+              <img src={trueEdgeLogo} alt="True Edge" className="h-4 mt-2 opacity-60" />
+            </div>
+
+            {/* SMB Capital */}
+            <div className="flex flex-col items-center group animate-fade-in">
+              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
+                <img src={smbLogo} alt="SMB Capital" className="w-full h-full object-contain" />
+              </div>
+              <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
+                Options Trading Intensive
+              </p>
+              <p className="text-xs text-foreground/60 mt-1">SMB Capital</p>
+              <img src={trueEdgeLogo} alt="True Edge" className="h-4 mt-2 opacity-60" />
+            </div>
+
+            {/* CFA */}
+            <div className="flex flex-col items-center group animate-fade-in">
+              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
+                <img src={cfaLogo} alt="CFA Institute" className="w-full h-full object-contain" />
+              </div>
+              <p className="text-center text-sm font-medium text-foreground/90 leading-snug">
+                Preparing for CFA Level 1
+              </p>
+              <p className="text-xs text-foreground/60 mt-1">CFA Institute</p>
+              <img src={trueEdgeLogo} alt="True Edge" className="h-4 mt-2 opacity-60" />
+            </div>
+          </div>
         </div>
       </div>
     </section>
