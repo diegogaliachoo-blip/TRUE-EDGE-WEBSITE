@@ -37,8 +37,8 @@ const About = () => {
                   <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
                     <p>
                       I started my journey studying finance at the Complutense University of Madrid, where my passion 
-                      for markets turned into a real obsession to understand how money moves. Later, I made the decision 
-                      to move to Silicon Valley to continue my studies and take my career to the next level.
+                      for markets turned into a real obsession to understand how markets work and how to profit from them. 
+                      Later, I made the decision to move to Silicon Valley to continue my studies and take my career to the next level.
                     </p>
                     
                     <p>
