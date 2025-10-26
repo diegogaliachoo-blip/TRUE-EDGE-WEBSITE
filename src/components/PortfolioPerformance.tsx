@@ -32,10 +32,6 @@ const PortfolioPerformance = () => {
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               Portfolio Growth — October Trades
             </h2>
-            <p className="text-muted-foreground text-lg max-w-3xl mx-auto mb-6">
-              Our portfolio consisted of <strong>10 CRML Feb 2026 calls</strong> purchased at $1.80 
-              and <strong>1 INBX Nov 10 call</strong> at $11.10, for a total risk (premium) of <strong>$2,920</strong>.
-            </p>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
               The portfolio started at <strong>$10,000</strong> and has appreciated to <strong className="text-primary">$17,080</strong>, 
               reflecting a <strong className="text-success">+242.5% ROI</strong> based on the premium paid. 
