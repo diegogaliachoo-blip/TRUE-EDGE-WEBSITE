@@ -42,6 +42,12 @@ const About = () => {
                     </p>
                     
                     <p>
+                      During my career, I worked at one of the leading asset management firms in Spain, where I strengthened 
+                      my equity research skills and reinforced my Bloomberg knowledge—one of the essential tools we use for 
+                      analyzing and filtering unusual flow in the markets.
+                    </p>
+                    
+                    <p>
                       After experimenting with different strategies in forex and crypto, I discovered where my true edge 
                       was in long-term equity investing, grounded in value principles and enhanced through technical analysis. 
                       Over time, I refined an approach that blends short-term and mid-term trading with options strategies, 
