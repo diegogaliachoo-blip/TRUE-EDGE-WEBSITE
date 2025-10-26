@@ -18,7 +18,7 @@ const About = () => {
           </h2>
         </div>
 
-        <div className="max-w-4xl mx-auto mb-16">
+        <div className="max-w-6xl mx-auto mb-16">
           {/* About Me Card */}
           <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
             <CardContent className="p-0">
@@ -29,12 +29,12 @@ const About = () => {
                   </div>
                 </div>
                 
-                <div className="md:col-span-3 p-8 md:p-12">
-                  <h3 className="text-2xl font-display font-semibold text-foreground mb-6">
+                <div className="md:col-span-3 p-6 md:p-8">
+                  <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
                     Diego López Galiacho
                   </h3>
                   
-                  <div className="space-y-4 text-foreground/90 leading-relaxed">
+                  <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
                     <p>
                       I started my journey studying finance at the Complutense University of Madrid, where my passion 
                       for markets turned into a real obsession to understand how money moves. Later, I made the decision 
@@ -61,7 +61,7 @@ const About = () => {
                     </p>
                   </div>
                   
-                  <div className="mt-8 flex gap-4">
+                  <div className="mt-6 flex gap-4">
                     <Button
                       variant="outline"
                       size="icon"
