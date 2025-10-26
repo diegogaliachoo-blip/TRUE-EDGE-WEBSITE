@@ -122,7 +122,7 @@ const About = () => {
             Certifications
           </h3>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+          <div className="flex flex-wrap justify-center gap-8 md:gap-12">
             {/* EDHEC */}
             <div className="flex flex-col items-center group animate-fade-in">
               <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-4 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
