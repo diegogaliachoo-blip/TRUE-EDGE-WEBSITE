@@ -6,9 +6,9 @@ import { useNavigate } from "react-router-dom";
 const insights = [
   {
     id: 1,
-    title: "Hedging with Options on Indexed and Leveraged ETFs",
+    title: "What Are Options? Understanding Call and Put Contracts in Trading",
     excerpt: "Understanding how to protect your portfolio using options strategies on ETFs. Learn the advanced techniques for risk management in volatile markets.",
-    date: "2025-10-20",
+    date: "2025-10-29",
     image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=400&fit=crop",
   },
   {
