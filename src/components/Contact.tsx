@@ -128,11 +128,11 @@ const Contact = () => {
 
                 <Button
                   type="button"
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg mt-4"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg mt-4 shadow-glow"
                   asChild
                 >
                   <a
-                    href="https://calendly.com/your-team"
+                    href="https://calendly.com/truedgeacademy/30min"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
