@@ -22,9 +22,12 @@ const Hero = () => {
             TRUE EDGE ACADEMY
           </h1>
           
+          <h2 className="text-3xl md:text-4xl font-semibold text-foreground">
+            Master Options. Decode Flow
+          </h2>
           
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl leading-relaxed mx-[80px] my-[30px]">
-            Unlock the power of smart money. Learn how to trade options like a pro, read unusual options flow, and stay ahead of the market with real-time signals and insights from our expert analysts. Join a community built for traders who want the edge.
+            Specialize in options trading with True Edge Academy. Learn to profit in bullish, bearish, and stagnant markets through advanced strategies. Understand how to read unusual options flow, detect institutional volume, and trade with data-driven confidence.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
