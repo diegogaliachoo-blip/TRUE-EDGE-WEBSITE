@@ -125,6 +125,20 @@ const Contact = () => {
                   Send Message
                   <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
+
+                <Button
+                  type="button"
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white py-6 text-lg mt-4"
+                  asChild
+                >
+                  <a
+                    href="https://calendly.com/your-team"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Book a Call with Our Team
+                  </a>
+                </Button>
               </form>
 
               <div className="mt-12 pt-8 border-t border-border">
