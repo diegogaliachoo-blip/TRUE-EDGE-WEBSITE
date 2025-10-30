@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/button";
 
 const articles = {
   "1": {
-    title: "Hedging with Options on Indexed and Leveraged ETFs",
-    date: "2025-10-20",
-    author: "True Edge Academy",
+    title: "What Are Options? Understanding Call and Put Contracts in Trading",
+    date: "2025-10-29",
+    author: "Diego Galiacho",
     image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=600&fit=crop",
     content: `
       <p>Understanding how to protect your portfolio using options strategies on ETFs is crucial in today's volatile markets. This comprehensive guide will walk you through the advanced techniques for risk management.</p>
