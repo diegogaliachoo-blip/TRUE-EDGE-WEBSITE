@@ -30,9 +30,9 @@ const articles = {
     `
   },
   "2": {
-    title: "Unusual Options Activity: What Smart Money Knows",
-    date: "2025-10-18",
-    author: "True Edge Academy",
+    title: "The Greeks: Mastering Risk and Sensitivity in Options Trading",
+    date: "2025-10-29",
+    author: "Diego Galiacho",
     image: "https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=1200&h=600&fit=crop",
     content: `
       <p>Detecting institutional flow and understanding what large players are positioning for can give you a significant edge in the options market.</p>
@@ -54,9 +54,9 @@ const articles = {
     `
   },
   "3": {
-    title: "Options Chain Analysis: Reading Between the Lines",
-    date: "2025-10-15",
-    author: "True Edge Academy",
+    title: "Building an Edge: Core Options Strategies Every Trader Should Know",
+    date: "2025-10-29",
+    author: "Diego Galiacho",
     image: "https://images.unsplash.com/photo-1642543492249-4ae83e6a8b77?w=1200&h=600&fit=crop",
     content: `
       <p>Master the art of analyzing the options chain to identify support, resistance, and potential market moves before they happen.</p>
@@ -78,9 +78,9 @@ const articles = {
     `
   },
   "4": {
-    title: "Volatility Trading Strategies for 2025",
-    date: "2025-10-12",
-    author: "True Edge Academy",
+    title: "Decoding Unusual Options Flow: Inside True Edge Academy's Analytical Approach",
+    date: "2025-10-29",
+    author: "Diego Galiacho",
     image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&h=600&fit=crop",
     content: `
       <p>Navigate the current market environment with proven volatility strategies. Learn when to buy and when to sell premium.</p>
