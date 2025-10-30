@@ -1,6 +1,8 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import article2Image from "@/assets/article-2-greeks.png";
+import article3Image from "@/assets/article-3-strategies.png";
 
 const articles = {
   "1": {
@@ -33,7 +35,7 @@ const articles = {
     title: "The Greeks: Mastering Risk and Sensitivity in Options Trading",
     date: "2025-10-29",
     author: "Diego Galiacho",
-    image: "https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=1200&h=600&fit=crop",
+    image: article2Image,
     content: `
       <p>Detecting institutional flow and understanding what large players are positioning for can give you a significant edge in the options market.</p>
       
@@ -57,7 +59,7 @@ const articles = {
     title: "Building an Edge: Core Options Strategies Every Trader Should Know",
     date: "2025-10-29",
     author: "Diego Galiacho",
-    image: "https://images.unsplash.com/photo-1642543492249-4ae83e6a8b77?w=1200&h=600&fit=crop",
+    image: article3Image,
     content: `
       <p>Master the art of analyzing the options chain to identify support, resistance, and potential market moves before they happen.</p>
       

@@ -2,6 +2,8 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button";
 import { Calendar, ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import article2Image from "@/assets/article-2-greeks.png";
+import article3Image from "@/assets/article-3-strategies.png";
 
 const insights = [
   {
@@ -16,14 +18,14 @@ const insights = [
     title: "The Greeks: Mastering Risk and Sensitivity in Options Trading",
     excerpt: "Discover how Delta, Gamma, Theta, Vega, and Rho define your option's behavior — and how professionals use them to control risk and timing.",
     date: "2025-10-29",
-    image: "https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=800&h=400&fit=crop",
+    image: article2Image,
   },
   {
     id: 3,
     title: "Building an Edge: Core Options Strategies Every Trader Should Know",
     excerpt: "Explore the most effective options strategies — from covered calls to iron condors — and learn when to apply each for maximum advantage.",
     date: "2025-10-29",
-    image: "https://images.unsplash.com/photo-1642543492249-4ae83e6a8b77?w=800&h=400&fit=crop",
+    image: article3Image,
   },
   {
     id: 4,
