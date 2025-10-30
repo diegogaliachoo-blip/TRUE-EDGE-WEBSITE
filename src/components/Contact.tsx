@@ -59,7 +59,7 @@ const Contact = () => {
     }
   };
 
-  const handleNewsletterSubmit = (e: React.FormEvent) => {
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!newsletterEmail) {
@@ -71,12 +71,30 @@ const Contact = () => {
       return;
     }
 
-    toast({
-      title: "Subscribed!",
-      description: "You've been added to our weekly newsletter.",
-    });
-    
-    setNewsletterEmail("");
+    try {
+      // Call the edge function to send newsletter subscription email
+      const { error } = await supabase.functions.invoke('send-newsletter-subscription', {
+        body: {
+          email: newsletterEmail,
+        },
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "Subscribed!",
+        description: "You've been added to our weekly newsletter.",
+      });
+      
+      setNewsletterEmail("");
+    } catch (error) {
+      console.error('Error subscribing to newsletter:', error);
+      toast({
+        title: "Error",
+        description: "Failed to subscribe. Please try again.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
