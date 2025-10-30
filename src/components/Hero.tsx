@@ -22,7 +22,7 @@ const Hero = () => {
             TRUE EDGE ACADEMY
           </h1>
           
-          <h2 className="text-3xl md:text-4xl font-semibold text-foreground italic">
+          <h2 className="text-3xl md:text-4xl font-semibold text-foreground">
             Master Options | Decode Flow
           </h2>
           
