@@ -22,8 +22,8 @@ const Hero = () => {
             TRUE EDGE ACADEMY
           </h1>
           
-          <h2 className="text-3xl md:text-4xl font-semibold text-foreground">
-            Master Options. Decode Flow
+          <h2 className="text-3xl md:text-4xl font-semibold text-foreground italic">
+            Master Options | Decode Flow
           </h2>
           
           <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl leading-relaxed mx-[80px] my-[30px]">
