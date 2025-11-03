@@ -53,7 +53,7 @@ const articles: Record<string, {
       <h4>But what if Tesla rises instead?</h4>
       <p>If, by June 30th, Tesla is trading at $270, the option will expire worthless. No one would exercise the right to sell shares for $240 when they could sell them on the market for $270. The put seller keeps the $500 premium, and the trade ends there.</p>
     `,
-    showDiagram: true
+    showDiagram: false
   },
   "2": {
     title: "The Greeks: Mastering Risk and Sensitivity in Options Trading",
