@@ -296,12 +296,14 @@ const ArticlePage = () => {
             </section>
 
             {/* Options Diagram */}
-            <div className="my-20 bg-white/5 p-8 rounded-lg border border-white/10">
-              <img 
-                src={callPutDiagram} 
-                alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
-                className="w-full h-auto rounded-lg"
-              />
+            <div className="my-20 flex justify-center">
+              <div className="max-w-2xl bg-white/5 p-6 rounded-lg border border-white/10">
+                <img 
+                  src={callPutDiagram} 
+                  alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
+                  className="w-full h-auto rounded-lg"
+                />
+              </div>
             </div>
 
             {/* Put Options Section */}
