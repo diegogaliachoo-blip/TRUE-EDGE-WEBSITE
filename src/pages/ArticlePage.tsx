@@ -233,7 +233,7 @@ const ArticlePage = () => {
 
       {/* Article Content */}
       <article className="relative z-10">
-        <div className="max-w-5xl mx-auto px-8 -mt-20">
+        <div className="max-w-7xl mx-auto px-8 -mt-20">
           {/* Article Header */}
           <header className="mb-16 pb-8 border-b-2 border-[#1f3c88]/40">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
@@ -294,6 +294,15 @@ const ArticlePage = () => {
                 </div>
               </div>
             </section>
+
+            {/* Options Diagram */}
+            <div className="my-20 bg-white/5 p-8 rounded-lg border border-white/10">
+              <img 
+                src={callPutDiagram} 
+                alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
+                className="w-full h-auto rounded-lg"
+              />
+            </div>
 
             {/* Put Options Section */}
             <section className="mt-32 pt-16 border-t-2 border-white/10">
