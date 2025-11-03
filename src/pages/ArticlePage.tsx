@@ -203,7 +203,7 @@ const ArticlePage = () => {
       </div>
 
       {/* Article Content */}
-      <article className="container mx-auto px-6 -mt-32 relative z-10 max-w-4xl pb-24">
+      <article className="container mx-auto px-6 -mt-32 relative z-10 max-w-5xl pb-24">
         {/* Article Header */}
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#e6e9f0] mb-6 leading-tight">
