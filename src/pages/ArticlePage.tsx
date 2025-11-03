@@ -201,14 +201,19 @@ const ArticlePage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0b1b3d] to-[#101f47]">
+    <div className="min-h-screen bg-[#0b1b3d] relative">
+      {/* Candlestick Background */}
+      <div className="fixed inset-0 opacity-5">
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMzAgMEwzMCA2MCIgc3Ryb2tlPSIjMWYzYzg4IiBzdHJva2Utd2lkdGg9IjEiLz48cGF0aCBkPSJNMCAzMEw2MCAzMCIgc3Ryb2tlPSIjMWYzYzg4IiBzdHJva2Utd2lkdGg9IjEiLz48L3N2Zz4=')] bg-repeat" />
+      </div>
+
       {/* Navigation */}
-      <nav className="border-b border-[#1f3c88]/30 bg-[#0b1b3d]/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-6 py-4">
+      <nav className="border-b border-white/10 bg-[#0b1b3d]/95 backdrop-blur-md sticky top-0 z-50 relative">
+        <div className="max-w-7xl mx-auto px-8 py-4">
           <Button 
             onClick={() => navigate("/")} 
             variant="ghost"
-            className="text-[#e6e9f0] hover:text-[#1f3c88] hover:bg-[#1f3c88]/10"
+            className="text-white/80 hover:text-white hover:bg-white/10 font-medium"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
             Back to Insights
@@ -217,80 +222,130 @@ const ArticlePage = () => {
       </nav>
 
       {/* Hero Image */}
-      <div className="relative h-[400px] md:h-[500px] overflow-hidden">
+      <div className="relative h-[350px] overflow-hidden">
         <img
           src={article.image}
           alt={article.title}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d] via-[#0b1b3d]/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0b1b3d] via-[#0b1b3d]/70 to-transparent" />
       </div>
 
       {/* Article Content */}
-      <article className="container mx-auto px-6 -mt-32 relative z-10 max-w-6xl pb-24">
-        {/* Article Header */}
-        <div className="mb-12">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#e6e9f0] mb-6 leading-tight">
-            {article.title}
-          </h1>
-          
-          <div className="flex flex-wrap items-center gap-6 text-[#b0b8c1] text-sm">
-            <div className="flex items-center">
-              <Calendar size={16} className="mr-2" />
-              {new Date(article.date).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-              })}
+      <article className="relative z-10">
+        <div className="max-w-5xl mx-auto px-8 -mt-20">
+          {/* Article Header */}
+          <header className="mb-16 pb-8 border-b-2 border-[#1f3c88]/40">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
+              {article.title}
+            </h1>
+            
+            <div className="flex flex-wrap items-center gap-6 text-white/60 text-sm font-medium">
+              <div className="flex items-center gap-2">
+                <Calendar size={16} />
+                <time dateTime={article.date}>
+                  {new Date(article.date).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                  })}
+                </time>
+              </div>
+              <div className="flex items-center gap-2">
+                <User size={16} />
+                <span>{article.author}</span>
+              </div>
             </div>
-            <div className="flex items-center">
-              <User size={16} className="mr-2" />
-              {article.author}
+          </header>
+
+          {/* Article Body - Professional Finance Layout */}
+          <div className="space-y-12 pb-24">
+            {/* Call Options Section */}
+            <section>
+              <h2 className="font-serif text-7xl font-black text-[#1f3c88] mb-8 pb-4 border-b-4 border-[#1f3c88] uppercase tracking-tight leading-none">
+                Call Options on Stocks
+              </h2>
+              
+              <div className="space-y-6 text-white/90 text-lg leading-relaxed">
+                <p>Essentially, a call option is a bet that a stock's price will rise above its strike price before expiration. A call option buyer receives the right to buy 100 shares of the underlying stock at the strike price before the option expires, in exchange for paying a premium. The buyer gains this right but is not obligated to buy the shares. The seller, on the other hand, receives the premium for taking that risk.</p>
+                
+                <p>When someone sells a call option, they agree to take the opposite side of the buyer's bullish bet. In exchange, the call seller collects a premium upfront — a cash payment that serves as immediate income. In return, the seller accepts the obligation to sell 100 shares of the stock at the strike price if the buyer decides to exercise the option. This premium represents the seller's maximum profit, while their potential loss can be significant if the stock rises sharply above the strike price.</p>
+                
+                <p>If the buyer is right and the stock climbs above the strike price, they can exercise the option, buying shares at the lower price and selling them at the higher market price. If they're wrong and the stock fails to rise, the option expires worthless — and the seller keeps the premium as profit.</p>
+              </div>
+
+              {/* Call Option Example */}
+              <div className="mt-16">
+                <h3 className="font-serif text-5xl font-bold text-white mb-8 tracking-tight">
+                  Call Option Example
+                </h3>
+                
+                <div className="space-y-6 text-white/90 text-lg leading-relaxed">
+                  <p>Suppose that on May 1st, Apple (AAPL) stock is trading at $175. A trader believes Apple will rally in the coming months and decides to buy the $180 call option expiring on June 30th. When he checks the June 30th options chain, he finds that the 180 call is trading for $3.50.</p>
+                  
+                  <p>Since each option contract represents 100 shares, the total cost (premium) is $350. This gives the trader the right to buy 100 shares of Apple at $180, regardless of how high the stock may rise.</p>
+                  
+                  <p>Now, imagine that Apple climbs to $190 before the option expires. The trader can exercise his call, buy the shares for $180, and immediately sell them for $190 — making $10 per share, or $1,000 total. After subtracting the $350 premium he paid, his net profit is $650. In this case, he risked $350 to make $650 — nearly a 2:1 reward-to-risk ratio.</p>
+                  
+                  <h4 className="font-serif text-3xl font-bold text-white/70 mt-10 mb-4 italic">
+                    But what if Apple falls instead?
+                  </h4>
+                  <p>If, by June 30th, Apple is trading at $160, the option will expire worthless. After all, no one would choose to buy shares for $180 when they can buy them on the open market for $160. The call seller simply keeps the $350 premium, and the trade ends there.</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Put Options Section */}
+            <section className="mt-32 pt-16 border-t-2 border-white/10">
+              <h2 className="font-serif text-7xl font-black text-[#1f3c88] mb-8 pb-4 border-b-4 border-[#1f3c88] uppercase tracking-tight leading-none">
+                Put Options on Stocks
+              </h2>
+              
+              <div className="space-y-6 text-white/90 text-lg leading-relaxed">
+                <p>Essentially, a put option is a bet that a stock's price will fall below its strike price before expiration. A put option buyer receives the right to sell 100 shares of the underlying stock at the strike price before the option expires, in exchange for paying a premium. The buyer gains this right but is not obligated to sell the shares. The seller, on the other hand, receives the premium for taking that risk.</p>
+                
+                <p>When someone sells a put option, they agree to take the opposite side of the buyer's bearish bet. In exchange, the put seller collects a premium upfront — a cash payment that serves as immediate income. In return, the seller accepts the obligation to buy 100 shares of the stock at the strike price if the buyer decides to exercise the option. This premium represents the seller's maximum profit, while their potential loss can be significant if the stock falls sharply below the strike price.</p>
+                
+                <p>If the buyer is right and the stock drops below the strike price, they can exercise the option, selling shares at the higher strike price and buying them back at the lower market price. If they're wrong and the stock rises instead, the option expires worthless — and the seller keeps the premium as profit.</p>
+              </div>
+
+              {/* Put Option Example */}
+              <div className="mt-16">
+                <h3 className="font-serif text-5xl font-bold text-white mb-8 tracking-tight">
+                  Put Option Example
+                </h3>
+                
+                <div className="space-y-6 text-white/90 text-lg leading-relaxed">
+                  <p>Suppose that on May 1st, Tesla (TSLA) stock is trading at $250. A trader believes Tesla will decline in the coming months and decides to buy the $240 put option expiring on June 30th. When he checks the June 30th options chain, he finds that the 240 put is trading for $5.</p>
+                  
+                  <p>Since each option contract represents 100 shares, the total cost (premium) is $500. This gives the trader the right to sell 100 shares of Tesla at $240, regardless of how low the stock may drop.</p>
+                  
+                  <p>Now, imagine that Tesla falls to $220 before the option expires. The trader can exercise the put, sell shares for $240, and buy them back at $220 — making $20 per share, or $2,000 total. After subtracting the $500 premium he paid, his net profit is $1,500. In this case, he risked $500 to make $1,500 — a 3:1 reward-to-risk ratio.</p>
+                  
+                  <h4 className="font-serif text-3xl font-bold text-white/70 mt-10 mb-4 italic">
+                    But what if Tesla rises instead?
+                  </h4>
+                  <p>If, by June 30th, Tesla is trading at $270, the option will expire worthless. No one would exercise the right to sell shares for $240 when they could sell them on the market for $270. The put seller keeps the $500 premium, and the trade ends there.</p>
+                </div>
+              </div>
+            </section>
+
+            {/* Call to Action */}
+            <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
+              <h3 className="text-3xl font-serif font-bold text-white mb-4">
+                Ready to Level Up Your Trading?
+              </h3>
+              <p className="text-white/70 mb-6 text-lg leading-relaxed">
+                Join True Edge Academy and get access to daily market analysis, expert signals, and a community of successful traders.
+              </p>
+              <Button 
+                onClick={() => navigate("/#contact")}
+                className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+              >
+                Join the Community
+              </Button>
             </div>
           </div>
-        </div>
-
-        {/* Article Body */}
-        <div 
-          className="prose prose-xl max-w-none
-            prose-headings:font-times
-            prose-h2:text-8xl prose-h2:mt-40 prose-h2:mb-14 prose-h2:text-[#1f3c88] prose-h2:font-black prose-h2:border-b-4 prose-h2:border-[#1f3c88] prose-h2:pb-6 prose-h2:uppercase prose-h2:tracking-tight prose-h2:leading-tight
-            prose-h2:first-of-type:mt-0
-            prose-h3:text-6xl prose-h3:mt-20 prose-h3:mb-10 prose-h3:text-[#e6e9f0] prose-h3:font-bold prose-h3:tracking-tight
-            prose-h4:text-4xl prose-h4:mt-16 prose-h4:mb-8 prose-h4:text-[#b0b8c1] prose-h4:font-bold
-            prose-p:text-[#e6e9f0] prose-p:leading-loose prose-p:mb-8 prose-p:text-xl
-            prose-strong:text-[#e6e9f0] prose-strong:font-bold
-            prose-a:text-[#1f3c88] prose-a:no-underline hover:prose-a:underline
-            prose-ul:text-[#e6e9f0] prose-ol:text-[#e6e9f0]
-            prose-li:mb-3 prose-li:leading-loose"
-          dangerouslySetInnerHTML={{ __html: article.content }}
-        />
-
-        {/* Diagram at the end */}
-        {article.showDiagram && (
-          <div className="mt-20 mb-12">
-            <img 
-              src={callPutDiagram} 
-              alt="Call and Put Options Diagram" 
-              className="w-full rounded-lg shadow-xl border border-[#1f3c88]/20"
-            />
-          </div>
-        )}
-
-        {/* Call to Action */}
-        <div className="mt-16 p-8 bg-[#1f3c88]/20 border border-[#1f3c88]/30 rounded-lg">
-          <h3 className="text-2xl font-serif font-bold text-[#e6e9f0] mb-4">
-            Ready to Level Up Your Trading?
-          </h3>
-          <p className="text-[#b0b8c1] mb-6 text-lg">
-            Join True Edge Academy and get access to daily market analysis, expert signals, and a community of successful traders.
-          </p>
-          <Button 
-            onClick={() => navigate("/#contact")}
-            className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-[#e6e9f0] font-medium px-8 py-6 text-lg"
-          >
-            Join the Community
-          </Button>
         </div>
       </article>
     </div>
