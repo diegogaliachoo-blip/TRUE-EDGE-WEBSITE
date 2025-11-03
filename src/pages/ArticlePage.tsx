@@ -250,8 +250,9 @@ const ArticlePage = () => {
         <div 
           className="prose prose-lg max-w-none
             prose-headings:font-serif prose-headings:text-[#e6e9f0] prose-headings:font-bold
-            prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h2:text-[#1f3c88]
-            prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4 prose-h3:text-[#e6e9f0]
+            prose-h2:text-4xl prose-h2:mt-16 prose-h2:mb-8 prose-h2:text-[#1f3c88]
+            prose-h3:text-3xl prose-h3:mt-12 prose-h3:mb-6 prose-h3:text-[#e6e9f0]
+            prose-h4:text-xl prose-h4:mt-8 prose-h4:mb-4 prose-h4:text-[#b0b8c1] prose-h4:font-semibold
             prose-p:text-[#e6e9f0] prose-p:leading-relaxed prose-p:mb-6 prose-p:text-lg
             prose-strong:text-[#e6e9f0] prose-strong:font-semibold
             prose-a:text-[#1f3c88] prose-a:no-underline hover:prose-a:underline
