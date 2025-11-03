@@ -223,7 +223,7 @@ const ArticlePage = () => {
       </div>
 
       {/* Article Content */}
-      <article className="container mx-auto px-6 -mt-32 relative z-10 max-w-5xl pb-24">
+      <article className="container mx-auto px-6 -mt-32 relative z-10 max-w-6xl pb-24">
         {/* Article Header */}
         <div className="mb-12">
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-[#e6e9f0] mb-6 leading-tight">
@@ -251,13 +251,13 @@ const ArticlePage = () => {
           className="prose prose-xl max-w-none
             prose-headings:font-serif prose-headings:font-bold
             prose-h2:text-5xl prose-h2:mt-20 prose-h2:mb-10 prose-h2:text-[#1f3c88] prose-h2:border-b prose-h2:border-[#1f3c88]/30 prose-h2:pb-4
-            prose-h3:text-4xl prose-h3:mt-16 prose-h3:mb-8 prose-h3:text-[#e6e9f0]
-            prose-h4:text-2xl prose-h4:mt-10 prose-h4:mb-5 prose-h4:text-[#b0b8c1] prose-h4:font-semibold prose-h4:italic
-            prose-p:text-[#e6e9f0] prose-p:leading-relaxed prose-p:mb-6 prose-p:text-xl
-            prose-strong:text-[#e6e9f0] prose-strong:font-semibold
+            prose-h3:text-4xl prose-h3:mt-16 prose-h3:mb-8 prose-h3:text-[#e6e9f0] prose-h3:font-bold
+            prose-h4:text-2xl prose-h4:mt-10 prose-h4:mb-5 prose-h4:text-[#b0b8c1] prose-h4:font-bold
+            prose-p:text-[#e6e9f0] prose-p:leading-loose prose-p:mb-8 prose-p:text-xl
+            prose-strong:text-[#e6e9f0] prose-strong:font-bold
             prose-a:text-[#1f3c88] prose-a:no-underline hover:prose-a:underline
             prose-ul:text-[#e6e9f0] prose-ol:text-[#e6e9f0]
-            prose-li:mb-2 prose-li:leading-relaxed"
+            prose-li:mb-3 prose-li:leading-loose"
           dangerouslySetInnerHTML={{ __html: article.content }}
         />
 
