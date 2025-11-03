@@ -5,7 +5,14 @@ import article2Image from "@/assets/article-2-greeks.png";
 import article3Image from "@/assets/article-3-strategies.png";
 import callPutDiagram from "@/assets/call-put-options-diagram.png";
 
-const articles = {
+const articles: Record<string, {
+  title: string;
+  date: string;
+  author: string;
+  image: string;
+  content: string;
+  showDiagram?: boolean;
+}> = {
   "1": {
     title: "What Are Options? Understanding Call and Put Contracts in Trading",
     date: "2025-10-29",
@@ -45,11 +52,8 @@ const articles = {
       
       <h4>But what if Tesla rises instead?</h4>
       <p>If, by June 30th, Tesla is trading at $270, the option will expire worthless. No one would exercise the right to sell shares for $240 when they could sell them on the market for $270. The put seller keeps the $500 premium, and the trade ends there.</p>
-      
-      <div style="margin-top: 3rem; margin-bottom: 2rem;">
-        <img src="${callPutDiagram}" alt="Call and Put Options Diagram" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);" />
-      </div>
-    `
+    `,
+    showDiagram: true
   },
   "2": {
     title: "The Greeks: Mastering Risk and Sensitivity in Options Trading",
@@ -250,7 +254,7 @@ const ArticlePage = () => {
         <div 
           className="prose prose-xl max-w-none
             prose-headings:font-serif
-            prose-h2:text-8xl prose-h2:mt-28 prose-h2:mb-16 prose-h2:text-[#1f3c88] prose-h2:font-black prose-h2:border-b-4 prose-h2:border-[#1f3c88] prose-h2:pb-8 prose-h2:uppercase prose-h2:tracking-tight prose-h2:leading-tight
+            prose-h2:text-7xl prose-h2:mt-24 prose-h2:mb-14 prose-h2:text-[#1f3c88] prose-h2:font-black prose-h2:border-b-4 prose-h2:border-[#1f3c88] prose-h2:pb-6 prose-h2:uppercase prose-h2:tracking-tight prose-h2:leading-tight
             prose-h3:text-5xl prose-h3:mt-20 prose-h3:mb-10 prose-h3:text-[#e6e9f0] prose-h3:font-extrabold prose-h3:tracking-tight
             prose-h4:text-4xl prose-h4:mt-16 prose-h4:mb-8 prose-h4:text-[#b0b8c1] prose-h4:font-bold
             prose-p:text-[#e6e9f0] prose-p:leading-loose prose-p:mb-8 prose-p:text-xl
@@ -260,6 +264,17 @@ const ArticlePage = () => {
             prose-li:mb-3 prose-li:leading-loose"
           dangerouslySetInnerHTML={{ __html: article.content }}
         />
+
+        {/* Diagram at the end */}
+        {article.showDiagram && (
+          <div className="mt-20 mb-12">
+            <img 
+              src={callPutDiagram} 
+              alt="Call and Put Options Diagram" 
+              className="w-full rounded-lg shadow-xl border border-[#1f3c88]/20"
+            />
+          </div>
+        )}
 
         {/* Call to Action */}
         <div className="mt-16 p-8 bg-[#1f3c88]/20 border border-[#1f3c88]/30 rounded-lg">
