@@ -349,6 +349,22 @@ const ArticlePage = () => {
                     />
                   </div>
                 </div>
+
+                {/* Call to Action */}
+                <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
+                  <h3 className="text-3xl font-serif font-bold text-white mb-4">
+                    Ready to Level Up Your Trading?
+                  </h3>
+                  <p className="text-white/70 mb-6 text-lg leading-relaxed">
+                    Join True Edge Academy and get access to daily market analysis, expert signals, and a community of successful traders.
+                  </p>
+                  <Button 
+                    onClick={() => navigate("/#contact")}
+                    className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+                  >
+                    Join the Community
+                  </Button>
+                </div>
               </>
             ) : (
               // Original Article 1 Layout
