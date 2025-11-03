@@ -69,24 +69,7 @@ const articles: Record<string, {
     date: "2025-10-29",
     author: "Diego Galiacho",
     image: article3Image,
-    content: `
-      <p>Master the art of analyzing the options chain to identify support, resistance, and potential market moves before they happen.</p>
-      
-      <h2>The Options Chain Roadmap</h2>
-      <p>The options chain is more than just a list of strikes and premiums. It's a real-time map of market expectations and positioning.</p>
-      
-      <h2>Open Interest Patterns</h2>
-      <p>High open interest at specific strikes often acts as a magnet for price. Understanding why requires looking at the broader market structure.</p>
-      
-      <h3>Max Pain Theory</h3>
-      <p>The strike with the most total open interest value often becomes a gravitational center as expiration approaches. This is where market makers are most neutral.</p>
-      
-      <h3>Support and Resistance Levels</h3>
-      <p>Large put walls can act as support, while heavy call open interest may cap rallies. These levels shift as expiration approaches.</p>
-      
-      <h2>Practical Application</h2>
-      <p>Use these insights to refine entry and exit points, and to understand the hidden forces influencing price action in your favorite names.</p>
-    `
+    content: `article3Content`
   },
   "4": {
     title: "Decoding Unusual Options Flow: Inside True Edge Academy's Analytical Approach",
@@ -218,7 +201,7 @@ const ArticlePage = () => {
 
       {/* Article Content */}
       <article className="relative z-10">
-        <div className="max-w-7xl mx-auto px-8 -mt-20">
+        <div className="max-w-[1400px] mx-auto px-8 -mt-20">
           {/* Article Header */}
           <header className="mb-16 pb-8 border-b-2 border-[#1f3c88]/40">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
@@ -357,6 +340,109 @@ const ArticlePage = () => {
                   </h3>
                   <p className="text-white/70 mb-6 text-lg leading-relaxed">
                     Join True Edge Academy and get access to daily market analysis, expert signals, and a community of successful traders.
+                  </p>
+                  <Button 
+                    onClick={() => navigate("/#contact")}
+                    className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+                  >
+                    Join the Community
+                  </Button>
+                </div>
+              </>
+            ) : article.content === 'article3Content' ? (
+              // Article 3 - Options Strategies Layout
+              <>
+                <section>
+                  <p className="text-white/90 text-lg leading-relaxed mb-8">
+                    Options trading offers flexibility, leverage, and opportunities to profit in bullish, bearish, or neutral markets. To build a sustainable edge, traders must master a set of core strategies that balance risk and reward. Here, we cover some of the most essential options strategies, with real-stock examples and potential outcomes.
+                  </p>
+                </section>
+
+                {/* Covered Calls */}
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Covered Calls
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    A covered call is one of the most popular income-generating strategies. It involves owning the underlying stock and selling a call option against it. This strategy allows traders to earn premiums while potentially capping upside gains if the stock rises above the strike price. Covered calls are ideal for investors seeking additional income in a neutral or moderately bullish market while maintaining ownership of the stock.
+                  </p>
+                  <p className="text-white/80 text-lg leading-relaxed italic bg-white/5 p-6 rounded-lg border-l-4 border-[#1f3c88]">
+                    <strong className="text-white">Example:</strong> Suppose you own 100 shares of Apple (AAPL) at $175. You sell a $180 call expiring in one month for a $3 premium, collecting $300. If AAPL rises to $182, your shares are called away at $180, giving $500 in stock gains plus $300 from the option — $800 total. If the stock stays below $180, you keep the premium as income.
+                  </p>
+                </section>
+
+                {/* Selling Puts */}
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Selling Puts
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    Selling puts is a strategy that allows traders to generate income or acquire stock at a discount. By selling a put option, the trader collects a premium and takes on the obligation to buy the stock at the strike price if assigned. This strategy works well in neutral to bullish markets and can be an effective way to enter a stock position at a favorable price while earning income.
+                  </p>
+                  <p className="text-white/80 text-lg leading-relaxed italic bg-white/5 p-6 rounded-lg border-l-4 border-[#1f3c88]">
+                    <strong className="text-white">Example:</strong> Tesla (TSLA) is trading at $250. You sell a $240 put for $5, collecting $500. If TSLA stays above $240 by expiration, the option expires worthless, and you keep the $500. If TSLA falls to $220, you may be assigned and buy the stock at $240, effectively paying $235 per share after factoring in the premium.
+                  </p>
+                </section>
+
+                {/* Iron Condor */}
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Iron Condor
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    The iron condor is a non-directional, neutral strategy that profits when the underlying asset trades within a defined range. It involves selling an out-of-the-money call and put while buying further out-of-the-money options to limit risk. Iron condors are ideal for traders expecting low volatility and steady prices, offering a defined-risk, defined-reward approach.
+                  </p>
+                  <p className="text-white/80 text-lg leading-relaxed italic bg-white/5 p-6 rounded-lg border-l-4 border-[#1f3c88]">
+                    <strong className="text-white">Example:</strong> Microsoft (MSFT) trades at $300. You sell the $310 call and $290 put while buying the $315 call and $285 put. If MSFT remains between $290 and $310 until expiration, all options expire worthless, and you keep the net premium (say $400). If MSFT moves outside this range, losses are capped by the purchased options.
+                  </p>
+                </section>
+
+                {/* Butterfly Spread */}
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Butterfly Spread
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    A butterfly spread is a versatile strategy designed to profit from a narrow price range at expiration. It combines buying and selling multiple options at different strikes to create a position with limited risk and potentially high reward if the stock finishes near the middle strike. Butterflies are useful for traders in low-volatility markets who expect the stock to stay near a target price.
+                  </p>
+                  <p className="text-white/80 text-lg leading-relaxed italic bg-white/5 p-6 rounded-lg border-l-4 border-[#1f3c88]">
+                    <strong className="text-white">Example:</strong> Amazon (AMZN) trades at $150. You buy a $145 call, sell two $150 calls, and buy a $155 call. If AMZN closes at $150 at expiration, the spread reaches maximum profit, for example $500. If AMZN finishes far above or below $150, losses are limited to the net debit paid to enter the trade.
+                  </p>
+                </section>
+
+                {/* Option Spreads */}
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Option Spreads
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    Option spreads involve simultaneously buying and selling options on the same underlying asset but with different strikes or expirations. Vertical, horizontal, and diagonal spreads allow traders to customize their risk-reward profiles, reduce capital requirements, and take advantage of directional moves, volatility, or time decay. Spreads are a flexible way to manage risk while capturing profit in a controlled manner.
+                  </p>
+                  <p className="text-white/80 text-lg leading-relaxed italic bg-white/5 p-6 rounded-lg border-l-4 border-[#1f3c88]">
+                    <strong className="text-white">Example:</strong> Nvidia (NVDA) is trading at $200. You buy a $205 call and sell a $210 call for a net debit of $2 per share. If NVDA rises to $210, your spread gains $3 per share, netting $100 after costs. The maximum loss is limited to the $2 per share paid for the spread.
+                  </p>
+                </section>
+
+                {/* 0DTE Options */}
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    0DTE Options & Delta 70
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    Zero Days to Expiration (0DTE) options provide short-term trading opportunities with high leverage and high probability of profit when used correctly. Traders often focus on options with a Delta around 0.70, which offers significant directional exposure while managing risk. These trades require precision, timing, and a thorough understanding of the Greeks and market movement.
+                  </p>
+                  <p className="text-white/80 text-lg leading-relaxed italic bg-white/5 p-6 rounded-lg border-l-4 border-[#1f3c88]">
+                    <strong className="text-white">Example:</strong> S&P 500 Index (SPX) is at 4700. You buy a 0DTE call with Delta 0.70 for $15. If SPX rallies to 4720 during the day, the option may gain $12–$15 intraday, offering a fast, leveraged profit. Mistimed trades can also result in rapid losses, so risk management is essential.
+                  </p>
+                </section>
+
+                {/* Advanced Course CTA */}
+                <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
+                  <h3 className="text-3xl font-serif font-bold text-white mb-4">
+                    Master Advanced Strategies
+                  </h3>
+                  <p className="text-white/70 mb-6 text-lg leading-relaxed">
+                    In our advanced course, we dive deeper into complex strategies like 0DTE trades, high-Delta positioning, multi-leg spreads, and combinations of these strategies, teaching you how to maximize potential while managing risk across market conditions.
                   </p>
                   <Button 
                     onClick={() => navigate("/#contact")}
