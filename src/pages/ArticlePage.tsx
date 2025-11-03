@@ -3,6 +3,7 @@ import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import article2Image from "@/assets/article-2-greeks.png";
 import article3Image from "@/assets/article-3-strategies.png";
+import callPutDiagram from "@/assets/call-put-options-diagram.png";
 
 const articles = {
   "1": {
@@ -11,24 +12,43 @@ const articles = {
     author: "Diego Galiacho",
     image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=1200&h=600&fit=crop",
     content: `
-      <p>Understanding how to protect your portfolio using options strategies on ETFs is crucial in today's volatile markets. This comprehensive guide will walk you through the advanced techniques for risk management.</p>
+      <h2>Call Options on Stocks</h2>
+      <p>Essentially, a call option is a bet that a stock's price will rise above its strike price before expiration. A call option buyer receives the right to buy 100 shares of the underlying stock at the strike price before the option expires, in exchange for paying a premium. The buyer gains this right but is not obligated to buy the shares. The seller, on the other hand, receives the premium for taking that risk.</p>
       
-      <h2>Why ETF Options Matter</h2>
-      <p>Exchange-Traded Funds have become the cornerstone of modern portfolio management. When combined with options strategies, they offer unparalleled flexibility in hedging market risk.</p>
+      <p>When someone sells a call option, they agree to take the opposite side of the buyer's bullish bet. In exchange, the call seller collects a premium upfront — a cash payment that serves as immediate income. In return, the seller accepts the obligation to sell 100 shares of the stock at the strike price if the buyer decides to exercise the option. This premium represents the seller's maximum profit, while their potential loss can be significant if the stock rises sharply above the strike price.</p>
       
-      <h2>Key Hedging Strategies</h2>
-      <p>The most effective hedging strategies involve understanding the relationship between your underlying positions and the options you select. Whether you're protecting against downside risk or managing volatility, the right strategy makes all the difference.</p>
+      <p>If the buyer is right and the stock climbs above the strike price, they can exercise the option, buying shares at the lower price and selling them at the higher market price. If they're wrong and the stock fails to rise, the option expires worthless — and the seller keeps the premium as profit.</p>
       
-      <h3>1. Protective Puts</h3>
-      <p>A protective put acts as insurance for your portfolio. By purchasing put options on leveraged ETFs, you can cap your downside risk while maintaining upside potential.</p>
+      <h3>Call Option Example</h3>
+      <p>Suppose that on May 1st, Apple (AAPL) stock is trading at $175. A trader believes Apple will rally in the coming months and decides to buy the $180 call option expiring on June 30th. When he checks the June 30th options chain, he finds that the 180 call is trading for $3.50.</p>
       
-      <h3>2. Collar Strategies</h3>
-      <p>For cost-conscious traders, collars offer a way to hedge by selling calls to finance put purchases. This creates a bounded range of outcomes for your portfolio.</p>
+      <p>Since each option contract represents 100 shares, the total cost (premium) is $350. This gives the trader the right to buy 100 shares of Apple at $180, regardless of how high the stock may rise.</p>
       
-      <h2>Implementation Guidelines</h2>
-      <p>When implementing these strategies, timing is everything. Market conditions, implied volatility levels, and your specific risk tolerance all play crucial roles in determining the optimal approach.</p>
+      <p>Now, imagine that Apple climbs to $190 before the option expires. The trader can exercise his call, buy the shares for $180, and immediately sell them for $190 — making $10 per share, or $1,000 total. After subtracting the $350 premium he paid, his net profit is $650. In this case, he risked $350 to make $650 — nearly a 2:1 reward-to-risk ratio.</p>
       
-      <p>Remember: the goal of hedging is not to eliminate all risk, but to manage it intelligently. By understanding these techniques, you can navigate market uncertainty with confidence.</p>
+      <h4>But what if Apple falls instead?</h4>
+      <p>If, by June 30th, Apple is trading at $160, the option will expire worthless. After all, no one would choose to buy shares for $180 when they can buy them on the open market for $160. The call seller simply keeps the $350 premium, and the trade ends there.</p>
+      
+      <h2>Put Options on Stocks</h2>
+      <p>Essentially, a put option is a bet that a stock's price will fall below its strike price before expiration. A put option buyer receives the right to sell 100 shares of the underlying stock at the strike price before the option expires, in exchange for paying a premium. The buyer gains this right but is not obligated to sell the shares. The seller, on the other hand, receives the premium for taking that risk.</p>
+      
+      <p>When someone sells a put option, they agree to take the opposite side of the buyer's bearish bet. In exchange, the put seller collects a premium upfront — a cash payment that serves as immediate income. In return, the seller accepts the obligation to buy 100 shares of the stock at the strike price if the buyer decides to exercise the option. This premium represents the seller's maximum profit, while their potential loss can be significant if the stock falls sharply below the strike price.</p>
+      
+      <p>If the buyer is right and the stock drops below the strike price, they can exercise the option, selling shares at the higher strike price and buying them back at the lower market price. If they're wrong and the stock rises instead, the option expires worthless — and the seller keeps the premium as profit.</p>
+      
+      <h3>Put Option Example</h3>
+      <p>Suppose that on May 1st, Tesla (TSLA) stock is trading at $250. A trader believes Tesla will decline in the coming months and decides to buy the $240 put option expiring on June 30th. When he checks the June 30th options chain, he finds that the 240 put is trading for $5.</p>
+      
+      <p>Since each option contract represents 100 shares, the total cost (premium) is $500. This gives the trader the right to sell 100 shares of Tesla at $240, regardless of how low the stock may drop.</p>
+      
+      <p>Now, imagine that Tesla falls to $220 before the option expires. The trader can exercise the put, sell shares for $240, and buy them back at $220 — making $20 per share, or $2,000 total. After subtracting the $500 premium he paid, his net profit is $1,500. In this case, he risked $500 to make $1,500 — a 3:1 reward-to-risk ratio.</p>
+      
+      <h4>But what if Tesla rises instead?</h4>
+      <p>If, by June 30th, Tesla is trading at $270, the option will expire worthless. No one would exercise the right to sell shares for $240 when they could sell them on the market for $270. The put seller keeps the $500 premium, and the trade ends there.</p>
+      
+      <div style="margin-top: 3rem; margin-bottom: 2rem;">
+        <img src="${callPutDiagram}" alt="Call and Put Options Diagram" style="width: 100%; border-radius: 8px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);" />
+      </div>
     `
   },
   "2": {
