@@ -248,12 +248,12 @@ const ArticlePage = () => {
 
         {/* Article Body */}
         <div 
-          className="prose prose-lg max-w-none
-            prose-headings:font-serif prose-headings:text-[#e6e9f0] prose-headings:font-bold
-            prose-h2:text-4xl prose-h2:mt-16 prose-h2:mb-8 prose-h2:text-[#1f3c88]
-            prose-h3:text-3xl prose-h3:mt-12 prose-h3:mb-6 prose-h3:text-[#e6e9f0]
-            prose-h4:text-xl prose-h4:mt-8 prose-h4:mb-4 prose-h4:text-[#b0b8c1] prose-h4:font-semibold
-            prose-p:text-[#e6e9f0] prose-p:leading-relaxed prose-p:mb-6 prose-p:text-lg
+          className="prose prose-xl max-w-none
+            prose-headings:font-serif prose-headings:font-bold
+            prose-h2:text-5xl prose-h2:mt-20 prose-h2:mb-10 prose-h2:text-[#1f3c88] prose-h2:border-b prose-h2:border-[#1f3c88]/30 prose-h2:pb-4
+            prose-h3:text-4xl prose-h3:mt-16 prose-h3:mb-8 prose-h3:text-[#e6e9f0]
+            prose-h4:text-2xl prose-h4:mt-10 prose-h4:mb-5 prose-h4:text-[#b0b8c1] prose-h4:font-semibold prose-h4:italic
+            prose-p:text-[#e6e9f0] prose-p:leading-relaxed prose-p:mb-6 prose-p:text-xl
             prose-strong:text-[#e6e9f0] prose-strong:font-semibold
             prose-a:text-[#1f3c88] prose-a:no-underline hover:prose-a:underline
             prose-ul:text-[#e6e9f0] prose-ol:text-[#e6e9f0]
