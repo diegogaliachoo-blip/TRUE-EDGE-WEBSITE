@@ -262,7 +262,7 @@ const ArticlePage = () => {
           <div className="space-y-12 pb-24">
             {/* Call Options Section */}
             <section>
-              <h2 className="font-serif text-7xl font-black text-[#1f3c88] mb-8 pb-4 border-b-4 border-[#1f3c88] uppercase tracking-tight leading-none">
+              <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
                 Call Options on Stocks
               </h2>
               
@@ -297,7 +297,7 @@ const ArticlePage = () => {
 
             {/* Put Options Section */}
             <section className="mt-32 pt-16 border-t-2 border-white/10">
-              <h2 className="font-serif text-7xl font-black text-[#1f3c88] mb-8 pb-4 border-b-4 border-[#1f3c88] uppercase tracking-tight leading-none">
+              <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
                 Put Options on Stocks
               </h2>
               
