@@ -276,7 +276,7 @@ const ArticlePage = () => {
 
               {/* Call Option Example */}
               <div className="mt-16">
-                <h3 className="font-serif text-5xl font-bold text-white mb-8 tracking-tight">
+                <h3 className="font-serif text-3xl font-bold text-white mb-6 tracking-tight">
                   Call Option Example
                 </h3>
                 
@@ -311,7 +311,7 @@ const ArticlePage = () => {
 
               {/* Put Option Example */}
               <div className="mt-16">
-                <h3 className="font-serif text-5xl font-bold text-white mb-8 tracking-tight">
+                <h3 className="font-serif text-3xl font-bold text-white mb-6 tracking-tight">
                   Put Option Example
                 </h3>
                 
