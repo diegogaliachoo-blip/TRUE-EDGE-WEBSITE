@@ -21,18 +21,10 @@ const About = () => {
         <div className="max-w-6xl mx-auto mb-16">
           {/* About Me Card */}
           <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
-            <CardContent className="p-0">
-              <div className="grid md:grid-cols-5 gap-0">
-                <div className="md:col-span-2 bg-muted/30 flex items-center justify-center p-8">
-                  <div className="w-48 h-48 rounded-full overflow-hidden border-2 border-primary/50">
-                    <img src={diegoProfile} alt="Diego López Galiacho" className="w-full h-full object-cover" />
-                  </div>
-                </div>
-                
-                <div className="md:col-span-3 p-6 md:p-8">
-                  <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
-                    Diego López Galiacho
-                  </h3>
+            <CardContent className="p-6 md:p-8">
+              <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
+                Diego Galiacho
+              </h3>
                   
                   <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
                     <p>
@@ -110,8 +102,6 @@ const About = () => {
                       </a>
                     </Button>
                   </div>
-                </div>
-              </div>
             </CardContent>
           </Card>
         </div>
