@@ -253,9 +253,9 @@ const ArticlePage = () => {
         {/* Article Body */}
         <div 
           className="prose prose-xl max-w-none
-            prose-headings:font-serif
-            prose-h2:text-7xl prose-h2:mt-24 prose-h2:mb-14 prose-h2:text-[#1f3c88] prose-h2:font-black prose-h2:border-b-4 prose-h2:border-[#1f3c88] prose-h2:pb-6 prose-h2:uppercase prose-h2:tracking-tight prose-h2:leading-tight
-            prose-h3:text-5xl prose-h3:mt-20 prose-h3:mb-10 prose-h3:text-[#e6e9f0] prose-h3:font-extrabold prose-h3:tracking-tight
+            prose-headings:font-times
+            prose-h2:text-8xl prose-h2:mt-24 prose-h2:mb-14 prose-h2:text-[#1f3c88] prose-h2:font-black prose-h2:border-b-4 prose-h2:border-[#1f3c88] prose-h2:pb-6 prose-h2:uppercase prose-h2:tracking-tight prose-h2:leading-tight
+            prose-h3:text-6xl prose-h3:mt-20 prose-h3:mb-10 prose-h3:text-[#e6e9f0] prose-h3:font-bold prose-h3:tracking-tight
             prose-h4:text-4xl prose-h4:mt-16 prose-h4:mb-8 prose-h4:text-[#b0b8c1] prose-h4:font-bold
             prose-p:text-[#e6e9f0] prose-p:leading-loose prose-p:mb-8 prose-p:text-xl
             prose-strong:text-[#e6e9f0] prose-strong:font-bold
