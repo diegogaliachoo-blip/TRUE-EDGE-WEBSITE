@@ -76,24 +76,7 @@ const articles: Record<string, {
     date: "2025-10-29",
     author: "Diego Galiacho",
     image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=1200&h=600&fit=crop",
-    content: `
-      <p>Navigate the current market environment with proven volatility strategies. Learn when to buy and when to sell premium.</p>
-      
-      <h2>The Volatility Landscape</h2>
-      <p>In 2025, volatility patterns have evolved. Understanding the current regime is essential for profitable options trading.</p>
-      
-      <h2>Strategic Approaches</h2>
-      <p>Different market conditions call for different strategies. Here's how to adapt your approach based on volatility levels.</p>
-      
-      <h3>Low Volatility Environments</h3>
-      <p>When implied volatility is compressed, look for opportunities to buy premium on anticipated moves. Calendar spreads and ratio spreads work well here.</p>
-      
-      <h3>High Volatility Periods</h3>
-      <p>Elevated volatility creates opportunities to sell premium. Iron condors, credit spreads, and covered calls can generate consistent income.</p>
-      
-      <h2>Risk Management</h2>
-      <p>Never forget that volatility can remain irrational longer than you can remain solvent. Position sizing and stop losses are your best friends.</p>
-    `
+    content: `article4Content`
   },
   "5": {
     title: "Weekly Options Expiration: Maximizing Returns",
@@ -443,6 +426,183 @@ const ArticlePage = () => {
                   </h3>
                   <p className="text-white/70 mb-6 text-lg leading-relaxed">
                     In our advanced course, we dive deeper into complex strategies like 0DTE trades, high-Delta positioning, multi-leg spreads, and combinations of these strategies, teaching you how to maximize potential while managing risk across market conditions.
+                  </p>
+                  <Button 
+                    onClick={() => navigate("/#contact")}
+                    className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+                  >
+                    Join the Community
+                  </Button>
+                </div>
+              </>
+            ) : article.content === 'article4Content' ? (
+              // Article 4 - True Edge Academy
+              <>
+                <section>
+                  <p className="text-white/90 text-lg leading-relaxed mb-8">
+                    At True Edge Academy, our purpose is to transform retail traders into informed market participants with the knowledge and tools used by professionals. The options market can seem overwhelming at first — but when you understand how and why institutional money positions itself, opportunities become clear.
+                  </p>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    We provide a complete learning and execution ecosystem designed to take you from beginner foundations to advanced institutional-grade strategies.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Comprehensive Options Education
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    Our step-by-step curriculum begins with the basics:
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Understanding calls, puts, strikes and expirations
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      The Greeks and how pricing really works
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Risk management and reward optimization
+                    </li>
+                  </ul>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    As you advance, we dive deeper into:
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Multi-leg strategies and volatility trading
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Hedging and capital protection
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Identifying market regimes and adapting strategies
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Institutional options flow analytics as a decision model
+                    </li>
+                  </ul>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    All content is delivered through high-quality videos within our Skool platform, allowing you to learn at your own pace while building a strong understanding of markets.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    A Private Trading Community
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    True progress happens together.
+                  </p>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    Our exclusive Discord community is where education meets execution:
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Daily market analysis
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Live Q&A and topic discussions
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Trade breakdowns and practical guidance
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      A supportive environment focused on growth and accountability
+                    </li>
+                  </ul>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    You stay connected with experienced traders and peers who share the same learning objectives.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Our Edge: Unusual Options Flow
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    Institutions drive the market — and they leave signals.
+                  </p>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    Using our proprietary approach, we track unusual options volume, allowing members to:
+                  </p>
+                  <ul className="space-y-3 mb-8">
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Detect where institutional capital is positioning
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Understand sentiment before major price moves
+                    </li>
+                    <li className="text-white/80 text-lg leading-relaxed pl-6 relative before:content-['•'] before:absolute before:left-0 before:text-[#1f3c88] before:text-2xl">
+                      Receive data-backed trade ideas with clear reasoning
+                    </li>
+                  </ul>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    This insight becomes your tactical advantage: following smart money intelligently — not emotionally.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Learn. Apply. Grow.
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-8">
+                    True Edge Academy provides:
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div className="bg-white/5 border border-white/10 rounded-lg p-6">
+                      <div className="text-[#1f3c88] text-2xl mb-3">✅</div>
+                      <h3 className="font-serif text-xl font-bold text-white mb-2">Education</h3>
+                      <p className="text-white/70 text-base">Build confidence</p>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 rounded-lg p-6">
+                      <div className="text-[#1f3c88] text-2xl mb-3">✅</div>
+                      <h3 className="font-serif text-xl font-bold text-white mb-2">Tools</h3>
+                      <p className="text-white/70 text-base">Gain insight into market behavior</p>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 rounded-lg p-6">
+                      <div className="text-[#1f3c88] text-2xl mb-3">✅</div>
+                      <h3 className="font-serif text-xl font-bold text-white mb-2">Signals</h3>
+                      <p className="text-white/70 text-base">Act with clarity and structure</p>
+                    </div>
+                  </div>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    We guide you through trade execution using accessible brokers — we recommend Robinhood for simplicity and user-friendly functionality.
+                  </p>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    By the end of the program, members possess both:
+                  </p>
+                  <div className="mt-6 space-y-4">
+                    <div className="flex items-start gap-4">
+                      <span className="text-[#1f3c88] text-2xl">📌</span>
+                      <p className="text-white/80 text-lg leading-relaxed">A complete knowledge base of options trading</p>
+                    </div>
+                    <div className="flex items-start gap-4">
+                      <span className="text-[#1f3c88] text-2xl">📌</span>
+                      <p className="text-white/80 text-lg leading-relaxed">A repeatable blueprint for tracking and executing institutional-driven setups</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Start Trading With an Edge
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    If your goal is to elevate your skill, improve decision-making, and approach the markets with a professional mindset — you're in the right place.
+                  </p>
+                  <p className="text-white/90 text-lg leading-relaxed font-semibold">
+                    Join True Edge Academy and unlock the advantage that separates traders from spectators.
+                  </p>
+                </section>
+
+                {/* CTA Section */}
+                <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
+                  <h3 className="text-3xl font-serif font-bold text-white mb-4">
+                    Ready to Start Your Journey?
+                  </h3>
+                  <p className="text-white/70 mb-6 text-lg leading-relaxed">
+                    Get in touch to learn more about joining True Edge Academy and gaining access to our comprehensive education, private community, and institutional-grade insights.
                   </p>
                   <Button 
                     onClick={() => navigate("/#contact")}
