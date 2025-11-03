@@ -4,14 +4,16 @@ import { Button } from "@/components/ui/button";
 import article2Image from "@/assets/article-2-greeks.png";
 import article3Image from "@/assets/article-3-strategies.png";
 import callPutDiagram from "@/assets/call-put-options-diagram.png";
+import greeksTable from "@/assets/options-greeks-table.png";
 
 const articles: Record<string, {
   title: string;
   date: string;
   author: string;
   image: string;
-  content: string;
+  content?: string;
   showDiagram?: boolean;
+  showGreeksTable?: boolean;
 }> = {
   "1": {
     title: "What Are Options? Understanding Call and Put Contracts in Trading",
@@ -60,24 +62,7 @@ const articles: Record<string, {
     date: "2025-10-29",
     author: "Diego Galiacho",
     image: article2Image,
-    content: `
-      <p>Detecting institutional flow and understanding what large players are positioning for can give you a significant edge in the options market.</p>
-      
-      <h2>Understanding Unusual Options Activity</h2>
-      <p>When institutional traders make large bets, they leave footprints in the options market. Learning to read these signals is like having a window into the minds of the market's most sophisticated participants.</p>
-      
-      <h2>Key Indicators to Watch</h2>
-      <p>Volume spikes, unusual put/call ratios, and large block trades all tell a story. The key is knowing how to interpret these signals in context.</p>
-      
-      <h3>Volume Analysis</h3>
-      <p>When options volume exceeds several times the average daily volume, it's worth investigating. This often indicates institutional positioning ahead of expected moves.</p>
-      
-      <h3>Premium Flows</h3>
-      <p>Large premium flows, especially when above the ask price, suggest informed buyers willing to pay up for immediate execution.</p>
-      
-      <h2>Following the Smart Money</h2>
-      <p>By tracking these patterns consistently, you can align your trading with institutional positioning and improve your timing in the markets.</p>
-    `
+    showGreeksTable: true
   },
   "3": {
     title: "Building an Edge: Core Options Strategies Every Trader Should Know",
@@ -260,6 +245,114 @@ const ArticlePage = () => {
 
           {/* Article Body - Professional Finance Layout */}
           <div className="space-y-12 pb-24">
+            {article.showGreeksTable ? (
+              // Greeks Article Layout
+              <>
+                <section>
+                  <p className="text-white/90 text-lg leading-relaxed mb-8">
+                    Options trading offers unique opportunities for profit, but it also comes with complexities that require a deep understanding of risk. Among the most important tools for navigating these complexities are the Greeks — a set of metrics that measure how sensitive an option's price is to various factors in the market. Mastering the Greeks allows traders to make informed decisions, manage risk, and optimize strategies in bullish, bearish, or stagnant markets.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    What Are the Greeks?
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    In options trading, the term "Greeks" refers to several key indicators that quantify different types of risk associated with an option position. Each Greek focuses on a specific factor affecting the option's value: the underlying stock price, time, volatility, or interest rates. The most commonly used Greeks are Delta, Gamma, Theta, Vega, and Rho.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Delta (Δ) – Price Sensitivity
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    Delta measures how much an option's price is expected to change for a $1 change in the price of the underlying asset. For call options, Delta ranges from 0 to 1, while for put options, it ranges from -1 to 0. A Delta of 0.6 on a call option, for instance, suggests that if the underlying stock rises by $1, the option's price will increase by approximately $0.60.
+                  </p>
+                  <p className="text-white/90 text-lg leading-relaxed mt-6">
+                    Delta is also used to estimate the probability of an option finishing in-the-money and to hedge positions by creating Delta-neutral strategies.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Gamma (Γ) – Rate of Change of Delta
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    Gamma measures the rate at which Delta changes as the underlying stock price moves. High Gamma indicates that Delta is very sensitive to price movements, which can result in rapid changes in an option's risk profile. Traders use Gamma to understand the stability of their Delta hedges and anticipate how option positions may react in volatile markets.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Theta (Θ) – Time Decay
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    Theta quantifies the impact of time decay on an option's value. As expiration approaches, options lose value due to the decreasing probability of favorable price movements. Theta is typically negative for long option positions, meaning that options lose value over time, while it is positive for sellers, who benefit from the passage of time. Understanding Theta helps traders balance timing risk in their strategies.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Vega (ν) – Volatility Sensitivity
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    Vega measures an option's sensitivity to changes in the implied volatility of the underlying asset. A rise in volatility increases the value of both call and put options, while a decrease reduces it. Vega is crucial for traders employing strategies that capitalize on volatility, such as straddles, strangles, or protective options positions.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Rho (ρ) – Interest Rate Sensitivity
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    Rho measures the sensitivity of an option's price to changes in interest rates. While often less impactful in short-term trading, Rho becomes more relevant for long-term options and during periods of changing monetary policy.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Why the Greeks Matter
+                  </h2>
+                  <div className="space-y-6 text-white/90 text-lg leading-relaxed">
+                    <p>The Greeks provide a framework for understanding risk and reward in options trading. By analyzing Delta, Gamma, Theta, Vega, and Rho, traders can:</p>
+                    <ul className="list-disc list-inside space-y-3 ml-4">
+                      <li>Quantify how price movements in the underlying stock affect options.</li>
+                      <li>Evaluate time decay and manage the impact of approaching expiration.</li>
+                      <li>Assess the effect of changes in market volatility and interest rates.</li>
+                      <li>Construct hedging strategies that reduce risk exposure.</li>
+                      <li>Optimize positions for various market conditions.</li>
+                    </ul>
+                  </div>
+                </section>
+
+                <section>
+                  <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
+                    Using the Greeks in Practice
+                  </h2>
+                  <p className="text-white/90 text-lg leading-relaxed mb-6">
+                    Professional traders often use the Greeks in combination, rather than in isolation. For example, a trader might monitor Delta to gauge directional exposure, while tracking Gamma to understand potential fluctuations in that exposure. Similarly, Theta and Vega are considered together when balancing the trade-off between time decay and volatility changes.
+                  </p>
+                  <p className="text-white/90 text-lg leading-relaxed">
+                    By mastering the Greeks, traders gain greater control over complex options strategies, from covered calls and protective puts to advanced multi-leg positions like spreads, straddles, and iron condors.
+                  </p>
+                </section>
+
+                {/* Greeks Table Image */}
+                <div className="my-20 flex justify-center">
+                  <div className="max-w-4xl bg-white/5 p-6 rounded-lg border border-white/10">
+                    <img 
+                      src={greeksTable} 
+                      alt="Options Greeks Reference Table - Delta, Gamma, Theta, Vega, and Rho" 
+                      className="w-full h-auto rounded-lg"
+                    />
+                  </div>
+                </div>
+              </>
+            ) : (
+              // Original Article 1 Layout
+              <>
             {/* Call Options Section */}
             <section>
               <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
@@ -356,6 +449,8 @@ const ArticlePage = () => {
                 Join the Community
               </Button>
             </div>
+            </>
+            )}
           </div>
         </div>
       </article>
