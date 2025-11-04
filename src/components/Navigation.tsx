@@ -1,24 +1,18 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Send } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import logo from "@/assets/te-logo-white.png";
 import discordLogo from "@/assets/discord-logo.png";
-const navLinks = [{
-  name: "Home",
-  href: "#home"
-}, {
-  name: "True Edge Insights",
-  href: "#insights"
-}, {
-  name: "Academy",
-  href: "#academy"
-}, {
-  name: "About",
-  href: "#about"
-}, {
-  name: "Contact",
-  href: "#contact"
-}];
+
 const Navigation = () => {
+  const { t } = useLanguage();
+  const navLinks = [
+    { name: t('nav.home'), href: "#home" },
+    { name: t('nav.insights'), href: "#insights" },
+    { name: t('nav.academy'), href: "#academy" },
+    { name: t('nav.about'), href: "#about" },
+    { name: t('nav.contact'), href: "#contact" }
+  ];
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   useEffect(() => {

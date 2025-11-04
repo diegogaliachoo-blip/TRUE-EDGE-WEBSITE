@@ -1,20 +1,20 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Linkedin, Instagram, Twitter, Award, GraduationCap, TrendingUp } from "lucide-react";
-import diegoProfile from "@/assets/diego-profile.png";
+import { Linkedin, Instagram, Twitter } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import edhecLogo from "@/assets/edhec-logo.png";
 import bloombergLogo from "@/assets/bloomberg-logo.png";
 import smbLogo from "@/assets/smb-logo.png";
 import cfaLogo from "@/assets/cfa-logo.png";
-import trueEdgeLogo from "@/assets/te-logo.png";
 
 const About = () => {
+  const { t } = useLanguage();
   return (
     <section id="about" className="py-24 bg-gradient-to-b from-background to-card/30">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-            About Me
+            {t('about.title')}
           </h2>
         </div>
 
@@ -23,33 +23,14 @@ const About = () => {
           <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
             <CardContent className="p-6 md:p-8">
               <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
-                Diego Galiacho
+                {t('about.name')}
               </h3>
                   
                   <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
-                    <p>
-                      I started my journey studying finance at the Complutense University of Madrid, where my passion 
-                      for markets turned into a real obsession to understand how markets work and how to profit from them. 
-                      Later, I made the decision to move to Silicon Valley to continue my studies and take my career to the next level.
-                    </p>
-                    
-                    <p>
-                      During this last summer, I had an internship at one of the leading asset management firms in Spain, 
-                      where I strengthened my equity research skills and reinforced my Bloomberg knowledge—one of the 
-                      essential tools we use for analyzing and filtering unusual flow in the markets.
-                    </p>
-                    
-                    <p>
-                      After experimenting with different strategies in forex and crypto, I discovered that my true edge 
-                      was in the options market. Over time, I refined an approach that blends short-term and mid-term 
-                      trading with options strategies, allowing me to find opportunities and stay profitable in any market condition.
-                    </p>
-                    
-                    <p>
-                      Through True Edge Academy, my goal is to help my students find their own edge, mastering options trading, 
-                      understanding unusual volume activity, and learning how to build a consistent, high-probability trading 
-                      framework. Because with the right knowledge and mindset, every market can become an opportunity.
-                    </p>
+                    <p>{t('about.p1')}</p>
+                    <p>{t('about.p2')}</p>
+                    <p>{t('about.p3')}</p>
+                    <p>{t('about.p4')}</p>
                   </div>
                   
                   <div className="mt-6 flex gap-4">
@@ -108,7 +89,7 @@ const About = () => {
         {/* Certifications Section */}
         <div className="max-w-7xl mx-auto mt-16">
           <h3 className="text-3xl font-display font-semibold text-foreground mb-12 text-center">
-            Certifications
+            {t('about.certifications')}
           </h3>
           
           <div className="flex flex-wrap justify-center gap-8 md:gap-12">

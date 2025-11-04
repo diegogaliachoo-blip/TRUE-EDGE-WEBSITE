@@ -7,9 +7,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Linkedin, Instagram, Twitter, Send, Mail } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const Contact = () => {
   const { toast } = useToast();
+  const { t } = useLanguage();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -102,10 +104,10 @@ const Contact = () => {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
-            Contact Me
+            {t('contact.title')}
           </h2>
           <p className="text-xl text-muted-foreground">
-            Ready to gain the edge? Get in touch.
+            {t('contact.subtitle')}
           </p>
         </div>
 
@@ -115,12 +117,12 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="name" className="text-foreground">
-                    Name *
+                    {t('contact.name')} *
                   </Label>
                   <Input
                     id="name"
                     type="text"
-                    placeholder="Your name"
+                    placeholder={t('contact.name')}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="bg-background border-border focus:border-primary"
@@ -130,12 +132,12 @@ const Contact = () => {
 
                 <div className="space-y-2">
                   <Label htmlFor="email" className="text-foreground">
-                    Email *
+                    {t('contact.email')} *
                   </Label>
                   <Input
                     id="email"
                     type="email"
-                    placeholder="your.email@example.com"
+                    placeholder={t('contact.email')}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="bg-background border-border focus:border-primary"
@@ -145,11 +147,11 @@ const Contact = () => {
 
                 <div className="space-y-2">
                   <Label htmlFor="message" className="text-foreground">
-                    Your Message
+                    {t('contact.message')}
                   </Label>
                   <Textarea
                     id="message"
-                    placeholder="Share your questions or doubts..."
+                    placeholder={t('contact.messagePlaceholder')}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="bg-background border-border focus:border-primary min-h-[120px]"
@@ -161,7 +163,7 @@ const Contact = () => {
                   type="submit"
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg group shadow-glow"
                 >
-                  Send Message
+                  {t('contact.send')}
                   <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
 
@@ -175,14 +177,14 @@ const Contact = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Book a Call with Our Team
+                    {t('contact.bookCall')}
                   </a>
                 </Button>
               </form>
 
               <div className="mt-12 pt-8 border-t border-border">
                 <p className="text-center text-muted-foreground mb-6">
-                  Connect with me on social media
+                  {t('contact.social')}
                 </p>
                 
                 <div className="flex justify-center gap-4">
@@ -258,22 +260,22 @@ const Contact = () => {
             <CardContent className="p-8 md:p-12">
               <div className="text-center mb-6">
                 <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-3">
-                  Subscribe to Our Newsletter
+                  {t('contact.newsletter.title')}
                 </h3>
                 <p className="text-muted-foreground">
-                  Get weekly insights including macro reports, the best opportunities in the options market, and a recap of last week's community highlights.
+                  {t('contact.newsletter.description')}
                 </p>
               </div>
 
               <form onSubmit={handleNewsletterSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label htmlFor="newsletter-email" className="text-foreground">
-                    Email Address *
+                    {t('contact.newsletter.email')} *
                   </Label>
                   <Input
                     id="newsletter-email"
                     type="email"
-                    placeholder="your.email@example.com"
+                    placeholder={t('contact.newsletter.email')}
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
                     className="bg-background border-border focus:border-primary"
@@ -285,7 +287,7 @@ const Contact = () => {
                   type="submit"
                   className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg group shadow-glow"
                 >
-                  Subscribe to Newsletter
+                  {t('contact.newsletter.subscribe')}
                   <Mail className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform" />
                 </Button>
               </form>
