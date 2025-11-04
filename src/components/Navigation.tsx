@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Send } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import LanguageSwitcher from "./LanguageSwitcher";
 import logo from "@/assets/te-logo-white.png";
 import discordLogo from "@/assets/discord-logo.png";
 
@@ -39,7 +40,8 @@ const Navigation = () => {
           <div className="flex items-start justify-between mb-4">
             <div className="flex-1" /> {/* Spacer */}
             <img src={logo} alt="True-Edge Academy" className="h-16 w-auto brightness-0 invert" />
-            <div className="flex-1 flex justify-end items-start gap-4 pt-2">
+            <div className="flex-1 flex justify-end items-start gap-3 pt-2">
+              <LanguageSwitcher />
               <a href="https://discord.gg/your-discord" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
                 <img src={discordLogo} alt="Discord" className="h-7 w-7" />
               </a>
