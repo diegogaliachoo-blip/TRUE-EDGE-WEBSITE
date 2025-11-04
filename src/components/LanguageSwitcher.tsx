@@ -19,33 +19,6 @@ const LanguageSwitcher = () => {
       className="group flex items-center gap-2 bg-card/60 backdrop-blur-sm border border-primary/20 rounded-full px-2 py-1 hover:bg-card/80 transition-all duration-300 hover:scale-105"
       aria-label="Switch language"
     >
-      {/* Spanish Flag */}
-      <div className={`w-5 h-5 rounded-full overflow-hidden border transition-all duration-300 ${
-        language === 'es' ? 'border-primary scale-110' : 'border-transparent scale-90 opacity-60'
-      }`}>
-        <svg viewBox="0 0 750 500" className="w-full h-full">
-          <rect width="750" height="500" fill="#c60b1e"/>
-          <rect y="125" width="750" height="250" fill="#ffc400"/>
-        </svg>
-      </div>
-
-      {/* Arrow */}
-      <div className={`transition-all duration-300 ${isAnimating ? 'rotate-180' : ''}`}>
-        <svg
-          className="w-3 h-3 text-primary"
-          fill="none"
-          strokeWidth="2"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-          />
-        </svg>
-      </div>
-
       {/* US Flag */}
       <div className={`w-5 h-5 rounded-full overflow-hidden border transition-all duration-300 ${
         language === 'en' ? 'border-primary scale-110' : 'border-transparent scale-90 opacity-60'
@@ -74,6 +47,33 @@ const LanguageSwitcher = () => {
             <use xlinkHref="#s9" x="1976"/>
             <use xlinkHref="#s5" x="2470"/>
           </g>
+        </svg>
+      </div>
+
+      {/* Arrow */}
+      <div className={`transition-all duration-300 ${isAnimating ? 'rotate-180' : ''}`}>
+        <svg
+          className="w-3 h-3 text-primary"
+          fill="none"
+          strokeWidth="2"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+          />
+        </svg>
+      </div>
+
+      {/* Spanish Flag */}
+      <div className={`w-5 h-5 rounded-full overflow-hidden border transition-all duration-300 ${
+        language === 'es' ? 'border-primary scale-110' : 'border-transparent scale-90 opacity-60'
+      }`}>
+        <svg viewBox="0 0 750 500" className="w-full h-full">
+          <rect width="750" height="500" fill="#c60b1e"/>
+          <rect y="125" width="750" height="250" fill="#ffc400"/>
         </svg>
       </div>
     </button>
