@@ -1,6 +1,8 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { articleContent } from "@/data/articleContent";
 import article2Image from "@/assets/article-2-greeks.png";
 import article3Image from "@/assets/article-3-strategies.png";
 import callPutDiagram from "@/assets/call-put-options-diagram.png";
@@ -134,8 +136,12 @@ const articles: Record<string, {
 const ArticlePage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { language } = useLanguage();
   
   const article = id ? articles[id as keyof typeof articles] : null;
+  const translatedContent = id && articleContent[language] && articleContent[language][id] 
+    ? articleContent[language][id] 
+    : null;
 
   if (!article) {
     return (
@@ -167,7 +173,7 @@ const ArticlePage = () => {
             className="text-white/80 hover:text-white hover:bg-white/10 font-medium"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
-            Back to Insights
+            {translatedContent?.backButton || "Back to Insights"}
           </Button>
         </div>
       </nav>
@@ -188,7 +194,7 @@ const ArticlePage = () => {
           {/* Article Header */}
           <header className="mb-16 pb-8 border-b-2 border-[#1f3c88]/40">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6 leading-tight">
-              {article.title}
+              {translatedContent?.title || article.title}
             </h1>
             
             <div className="flex flex-wrap items-center gap-6 text-white/60 text-sm font-medium">
@@ -204,7 +210,7 @@ const ArticlePage = () => {
               </div>
               <div className="flex items-center gap-2">
                 <User size={16} />
-                <span>{article.author}</span>
+                <span>{translatedContent?.author || article.author}</span>
               </div>
             </div>
           </header>
