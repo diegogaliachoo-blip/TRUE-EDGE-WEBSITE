@@ -1,6 +1,8 @@
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { useLanguage } from '@/contexts/LanguageContext';
 
 const PortfolioPerformance = () => {
+  const { t } = useLanguage();
   const data = [
     { week: 'Oct 2', value: 10000 },
     { week: 'Oct 7', value: 11200 },
@@ -30,20 +32,17 @@ const PortfolioPerformance = () => {
           {/* Header */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              Portfolio Growth — October Trades
+              {t('portfolio.title')}
             </h2>
             <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-              The portfolio started at <strong>$10,000</strong> and has appreciated to <strong className="text-primary">$17,080</strong>, 
-              reflecting a <strong className="text-success">+242.5% ROI</strong> based on the premium paid. 
-              This demonstrates how defined-risk option strategies can yield exponential gains — 
-              <span className="text-primary font-semibold"> only risk = the $2,920 premium (the rest is pure upside).</span>
+              {t('portfolio.subtitle')}
             </p>
           </div>
 
           {/* Chart Section */}
           <div className="bg-card/50 backdrop-blur-sm rounded-xl p-8 border border-primary/10 shadow-xl">
             <h3 className="text-2xl font-bold text-foreground mb-6 text-center">
-              Defined-Risk Portfolio Growth: $10,000 → $17,080 (+242.5% ROI)
+              {t('portfolio.chartTitle')}
             </h3>
             
             <ResponsiveContainer width="100%" height={400}>
@@ -78,7 +77,7 @@ const PortfolioPerformance = () => {
             </ResponsiveContainer>
 
             <p className="text-muted-foreground text-sm text-center mt-8 italic">
-              *The downside risk was strictly limited to the initial premium of $2,920 — while upside potential remained unlimited.
+              *{t('portfolio.riskNote')}
             </p>
           </div>
         </div>

@@ -122,13 +122,10 @@ const translations: Record<Language, Record<string, string>> = {
     'ourwork.trade2.lesson': 'Lección clave: Observar flujos institucionales grandes y de largo plazo permite anticiparse a catalizadores que mueven significativamente el mercado, obteniendo ventajas antes que el resto de los traders.',
     
     // Portfolio Performance
-    'portfolio.title': 'Rendimiento del Portafolio',
-    'portfolio.subtitle': 'Rastreando nuestro éxito en los mercados',
-    'portfolio.totalReturn': 'Retorno Total',
-    'portfolio.winRate': 'Tasa de Éxito',
-    'portfolio.sharpeRatio': 'Ratio de Sharpe',
-    'portfolio.maxDrawdown': 'Drawdown Máximo',
-    'portfolio.note': 'Basado en operaciones reales ejecutadas por nuestra comunidad',
+    'portfolio.title': 'Portfolio Growth — Operaciones de Octubre',
+    'portfolio.subtitle': 'El portfolio comenzó con $10,000 y se ha apreciado hasta $17,080, reflejando un retorno del 242,5% sobre la prima pagada. Esto demuestra cómo las estrategias de opciones de riesgo definido pueden generar ganancias exponenciales: el único riesgo fue la prima de $2,920, mientras que el resto fue ganancia pura.',
+    'portfolio.chartTitle': 'Crecimiento del Portfolio de Riesgo Definido: $10,000 → $17,080 (+242,5% ROI)',
+    'portfolio.riskNote': 'El riesgo a la baja estuvo estrictamente limitado a la prima inicial de $2,920, mientras que el potencial de ganancia permaneció ilimitado.',
     
     // Footer
     'footer.description': 'Empoderando a los traders con educación profesional de opciones y análisis de flujo institucional.',
