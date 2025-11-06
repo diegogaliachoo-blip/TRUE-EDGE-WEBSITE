@@ -107,9 +107,9 @@ const translations: Record<Language, Record<string, string>> = {
     'insights.readMore': 'Leer Más',
     
     // Our Work
-    'ourwork.title': 'Nuestro Trabajo',
-    'ourwork.subtitle': 'Resultados reales de nuestra comunidad de trading',
-    'ourwork.tradeBreakdown': 'Ejemplos de Trades Destacados',
+    'ourwork.title': 'Nuestro Trabajo en Acción',
+    'ourwork.subtitle': 'Ejemplos reales de análisis y setups que compartimos con nuestra comunidad',
+    'ourwork.tradeBreakdown': 'Trades Destacados',
     'ourwork.trade1.title': 'INBX 40C | 10 de noviembre',
     'ourwork.trade1.subtitle': 'Catalizador de la FDA dispara la prima +500%',
     'ourwork.trade1.flow': 'Qué pasó: El 10 de noviembre, nuestros analistas detectaron una gran orden de $323K en Inhibrx Biosciences (INBX) con strike en $40, mientras la acción cotizaba cerca de $27. Esto ocurrió un día antes de que la FDA tomara una decisión sobre la terapia clave de la compañía.',

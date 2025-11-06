@@ -63,10 +63,10 @@ const OurWork = () => {
         {/* Header */}
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Our Work in Action
+            {t('ourwork.title')}
           </h2>
           <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
-            Explore real examples of the analysis, trade setups, and insights we share with our community.
+            {t('ourwork.subtitle')}
           </p>
         </div>
 
