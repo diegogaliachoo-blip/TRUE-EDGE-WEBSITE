@@ -173,7 +173,6 @@ const ArticlePage = () => {
             variant="ghost"
             className="text-white/80 hover:text-white hover:bg-white/10 font-medium"
           >
-            <ArrowLeft className="mr-2 h-4 w-4" />
             {language === 'es' ? 'Volver a Insights' : 'Back to Insights'}
           </Button>
           
