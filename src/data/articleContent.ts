@@ -1,112 +1,100 @@
 export const articleContent = {
   es: {
     "1": {
-      title: "¿Qué son las Opciones? Entendiendo los Contratos Call y Put en el Trading",
-      author: "Diego Galiacho",
-      backButton: "Volver a Insights",
-      content: `
-        <h2>Opciones Call en Acciones</h2>
-        <p>Esencialmente, una opción call es una apuesta a que el precio de una acción subirá por encima de su precio de ejercicio antes del vencimiento. El comprador de una opción call recibe el derecho de comprar 100 acciones de la acción subyacente al precio de ejercicio antes de que la opción expire, a cambio de pagar una prima. El comprador obtiene este derecho pero no está obligado a comprar las acciones. El vendedor, por otro lado, recibe la prima por asumir ese riesgo.</p>
-        
-        <p>Cuando alguien vende una opción call, acepta tomar el lado opuesto de la apuesta alcista del comprador. A cambio, el vendedor de call cobra una prima por adelantado — un pago en efectivo que sirve como ingreso inmediato. A cambio, el vendedor acepta la obligación de vender 100 acciones de la acción al precio de ejercicio si el comprador decide ejercer la opción. Esta prima representa la ganancia máxima del vendedor, mientras que su pérdida potencial puede ser significativa si la acción sube bruscamente por encima del precio de ejercicio.</p>
-        
-        <p>Si el comprador tiene razón y la acción sube por encima del precio de ejercicio, puede ejercer la opción, comprando acciones al precio más bajo y vendiéndolas al precio de mercado más alto. Si se equivoca y la acción no sube, la opción expira sin valor — y el vendedor se queda con la prima como ganancia.</p>
-        
-        <h3>Ejemplo de Opción Call</h3>
-        <p>Supongamos que el 1 de mayo, la acción de Apple (AAPL) cotiza a $175. Un trader cree que Apple se recuperará en los próximos meses y decide comprar la opción call de $180 que expira el 30 de junio. Cuando revisa la cadena de opciones del 30 de junio, encuentra que la call de 180 cotiza a $3.50.</p>
-        
-        <p>Dado que cada contrato de opción representa 100 acciones, el costo total (prima) es de $350. Esto le da al trader el derecho de comprar 100 acciones de Apple a $180, sin importar qué tan alto pueda subir la acción.</p>
-        
-        <p>Ahora, imagina que Apple sube a $190 antes de que expire la opción. El trader puede ejercer su call, comprar las acciones por $180 y venderlas inmediatamente por $190 — ganando $10 por acción, o $1,000 en total. Después de restar la prima de $350 que pagó, su ganancia neta es de $650. En este caso, arriesgó $350 para ganar $650 — casi una relación de recompensa a riesgo de 2:1.</p>
-        
-        <h4>¿Pero qué pasa si Apple cae en su lugar?</h4>
-        <p>Si, para el 30 de junio, Apple cotiza a $160, la opción expirará sin valor. Después de todo, nadie elegiría comprar acciones por $180 cuando pueden comprarlas en el mercado abierto por $160. El vendedor de call simplemente se queda con la prima de $350, y el trade termina allí.</p>
-        
-        <h2>Opciones Put en Acciones</h2>
-        <p>Esencialmente, una opción put es una apuesta a que el precio de una acción caerá por debajo de su precio de ejercicio antes del vencimiento. El comprador de una opción put recibe el derecho de vender 100 acciones de la acción subyacente al precio de ejercicio antes de que la opción expire, a cambio de pagar una prima. El comprador obtiene este derecho pero no está obligado a vender las acciones. El vendedor, por otro lado, recibe la prima por asumir ese riesgo.</p>
-        
-        <p>Cuando alguien vende una opción put, acepta tomar el lado opuesto de la apuesta bajista del comprador. A cambio, el vendedor de put cobra una prima por adelantado — un pago en efectivo que sirve como ingreso inmediato. A cambio, el vendedor acepta la obligación de comprar 100 acciones de la acción al precio de ejercicio si el comprador decide ejercer la opción. Esta prima representa la ganancia máxima del vendedor, mientras que su pérdida potencial puede ser significativa si la acción cae bruscamente por debajo del precio de ejercicio.</p>
-        
-        <p>Si el comprador tiene razón y la acción cae por debajo del precio de ejercicio, puede ejercer la opción, vendiendo acciones al precio de ejercicio más alto y comprándolas al precio de mercado más bajo. Si se equivoca y la acción sube, la opción expira sin valor — y el vendedor se queda con la prima como ganancia.</p>
-        
-        <h3>Ejemplo de Opción Put</h3>
-        <p>Supongamos que el 1 de mayo, la acción de Tesla (TSLA) cotiza a $250. Un trader cree que Tesla disminuirá en los próximos meses y decide comprar la opción put de $240 que expira el 30 de junio. Cuando revisa la cadena de opciones del 30 de junio, encuentra que la put de 240 cotiza a $5.</p>
-        
-        <p>Dado que cada contrato de opción representa 100 acciones, el costo total (prima) es de $500. Esto le da al trader el derecho de vender 100 acciones de Tesla a $240, sin importar qué tan bajo pueda caer la acción.</p>
-        
-        <p>Ahora, imagina que Tesla cae a $220 antes de que expire la opción. El trader puede ejercer la put, vender acciones por $240 y comprarlas de nuevo a $220 — ganando $20 por acción, o $2,000 en total. Después de restar la prima de $500 que pagó, su ganancia neta es de $1,500. En este caso, arriesgó $500 para ganar $1,500 — una relación de recompensa a riesgo de 3:1.</p>
-        
-        <h4>¿Pero qué pasa si Tesla sube en su lugar?</h4>
-        <p>Si, para el 30 de junio, Tesla cotiza a $270, la opción expirará sin valor. Nadie ejercería el derecho de vender acciones por $240 cuando podrían venderlas en el mercado por $270. El vendedor de put se queda con la prima de $500, y el trade termina allí.</p>
-      `
-    },
-    "4": {
-      title: "Cómo Funciona True Edge Academy",
-      author: "Diego Galiacho",
-      backButton: "Volver a Insights",
-      content: `
-        <p>En True Edge Academy, nuestro propósito es transformar a los traders minoristas en participantes informados del mercado con el conocimiento y las herramientas utilizadas por los profesionales. El mercado de opciones puede parecer abrumador al principio — pero cuando entiendes cómo y por qué el dinero institucional se posiciona, las oportunidades se vuelven claras.</p>
-        
-        <p>Proporcionamos un ecosistema completo de aprendizaje y ejecución diseñado para llevarte desde los fundamentos para principiantes hasta estrategias avanzadas de nivel institucional.</p>
-        
-        <h2>Educación Integral en Opciones</h2>
-        <p>Nuestro plan de estudios paso a paso comienza con lo básico:</p>
-        
-        <p>• Entender calls, puts, strikes y expiraciones<br/>
-        • Las Greeks y cómo funciona realmente el pricing<br/>
-        • Gestión de riesgo y optimización de recompensa</p>
-        
-        <p>A medida que avanzas, profundizamos en:</p>
-        
-        <p>• Estrategias multi-leg y trading de volatilidad<br/>
-        • Cobertura y protección de capital<br/>
-        • Identificación de regímenes de mercado y adaptación de estrategias<br/>
-        • Análisis de flujo de opciones institucional como modelo de decisión</p>
-        
-        <p>Todo el contenido se entrega a través de videos de alta calidad dentro de nuestra plataforma Skool, permitiéndote aprender a tu propio ritmo mientras construyes una sólida comprensión de los mercados.</p>
-        
-        <h2>Una Comunidad de Trading Privada</h2>
-        <p>El verdadero progreso sucede juntos.</p>
-        
-        <p>Nuestra exclusiva comunidad de Discord es donde la educación se encuentra con la ejecución:</p>
-        
-        <p>• Análisis diario del mercado<br/>
-        • Sesiones en vivo de preguntas y respuestas y discusiones temáticas<br/>
-        • Desgloses de trades y orientación práctica<br/>
-        • Un entorno de apoyo enfocado en el crecimiento y la responsabilidad</p>
-        
-        <p>Te mantienes conectado con traders experimentados y compañeros que comparten los mismos objetivos de aprendizaje.</p>
-        
-        <h2>Nuestra Ventaja: Flujo de Opciones Inusual</h2>
-        <p>Las instituciones mueven el mercado — y dejan señales.</p>
-        
-        <p>Usando nuestro enfoque propietario, rastreamos volumen inusual de opciones, permitiendo a los miembros:</p>
-        
-        <p>• Detectar dónde se está posicionando el capital institucional<br/>
-        • Entender el sentimiento antes de movimientos importantes de precio<br/>
-        • Recibir ideas de trades respaldadas por datos con razonamiento claro</p>
-        
-        <p>Esta perspectiva se convierte en tu ventaja táctica: seguir el dinero inteligente de manera inteligente — no emocional.</p>
-        
-        <h2>Aprende. Aplica. Crece.</h2>
-        <p>True Edge Academy proporciona:</p>
-        
-        <p>✅ Educación — construye confianza<br/>
-        ✅ Herramientas — obtén perspectiva sobre el comportamiento del mercado<br/>
-        ✅ Señales — actúa con claridad y estructura</p>
-        
-        <p>Te guiamos a través de la ejecución de trades usando brokers accesibles — recomendamos Robinhood por su simplicidad y funcionalidad fácil de usar.</p>
-        
-        <p>Al final del programa, los miembros poseen tanto:</p>
-        
-        <p>📌 Una base de conocimiento completa del trading de opciones<br/>
-        📌 Un blueprint repetible para rastrear y ejecutar configuraciones impulsadas por instituciones</p>
-        
-        <h2>Comienza a Tradear Con Ventaja</h2>
-        <p>Si tu objetivo es elevar tu habilidad, mejorar la toma de decisiones y acercarte a los mercados con una mentalidad profesional — estás en el lugar correcto.</p>
-        
-        <p>Únete a True Edge Academy y desbloquea la ventaja que separa a los traders de los espectadores.</p>
-      `
+    title: "¿Qué son las Opciones? Entendiendo los Contratos Call y Put en el Trading",
+    author: "Diego Galiacho",
+    backButton: "← Volver a Insights",
+    content: `
+      <h2>Opciones Call sobre Acciones</h2>
+      
+      <p>Básicamente, una opción call es una apuesta a que el precio de una acción subirá por encima de su precio de ejercicio antes de la fecha de vencimiento. El comprador de una opción call obtiene el derecho a comprar 100 acciones del activo subyacente al precio de ejercicio antes de que la opción expire, a cambio de pagar una prima. El comprador adquiere este derecho, pero no la obligación de comprar las acciones.</p>
+      
+      <p>El vendedor, por otro lado, recibe la prima por asumir ese riesgo.</p>
+      
+      <p>Cuando alguien vende una opción call, acepta tomar el lado opuesto de la apuesta alcista del comprador. A cambio, el vendedor de la call cobra una prima por adelantado — un pago en efectivo que representa un ingreso inmediato. A cambio, el vendedor asume la obligación de vender 100 acciones al precio de ejercicio si el comprador decide ejercer la opción.</p>
+      
+      <p>Esta prima representa la ganancia máxima del vendedor, mientras que su pérdida potencial puede ser significativa si la acción sube bruscamente por encima del precio de ejercicio.</p>
+      
+      <p>Si el comprador acierta y la acción sube por encima del precio de ejercicio, puede ejercer la opción, comprar las acciones al precio más bajo y venderlas al precio de mercado más alto.</p>
+      
+      <p>Si se equivoca y la acción no sube, la opción expira sin valor — y el vendedor conserva la prima como ganancia.</p>
+      
+      <h3>Ejemplo de Opción Call</h3>
+      
+      <p>Supongamos que el 1 de mayo, las acciones de Apple (AAPL) cotizan a $175.</p>
+      
+      <p>Un trader cree que Apple subirá en los próximos meses y decide comprar la opción call con strike en $180 que expira el 30 de junio.</p>
+      
+      <p>Al revisar la cadena de opciones de junio 30, encuentra que la call 180 se cotiza a $3.50.</p>
+      
+      <p>Como cada contrato de opciones representa 100 acciones, el costo total (la prima) es de $350. Esto le da al trader el derecho a comprar 100 acciones de Apple a $180, sin importar cuánto suba la acción.</p>
+      
+      <p>Ahora imagina que Apple sube a $190 antes de que la opción expire.</p>
+      
+      <p>El trader puede ejercer su call, comprar las acciones a $180 y venderlas inmediatamente a $190 — ganando $10 por acción, o $1,000 en total.</p>
+      
+      <p>Después de restar la prima de $350 que pagó, su ganancia neta es de $650.</p>
+      
+      <p>En este caso, arriesgó $350 para ganar $650 — casi una proporción 2:1 de recompensa a riesgo.</p>
+      
+      <p>¿Pero qué pasa si Apple cae en lugar de subir?</p>
+      
+      <p>Si para el 30 de junio Apple cotiza a $160, la opción expirará sin valor.</p>
+      
+      <p>Al fin y al cabo, nadie querría comprar acciones a $180 cuando puede adquirirlas en el mercado por $160.</p>
+      
+      <p>El vendedor de la call simplemente conserva la prima de $350, y la operación termina ahí.</p>
+      
+      <h2>Opciones Put sobre Acciones</h2>
+      
+      <p>Básicamente, una opción put es una apuesta a que el precio de una acción caerá por debajo de su precio de ejercicio antes de la fecha de vencimiento.</p>
+      
+      <p>El comprador de una opción put obtiene el derecho a vender 100 acciones del activo subyacente al precio de ejercicio antes de que la opción expire, a cambio de pagar una prima.</p>
+      
+      <p>El comprador adquiere este derecho, pero no la obligación de vender las acciones.</p>
+      
+      <p>El vendedor, por otro lado, recibe la prima por asumir ese riesgo.</p>
+      
+      <p>Cuando alguien vende una opción put, acepta tomar el lado opuesto de la apuesta bajista del comprador.</p>
+      
+      <p>A cambio, el vendedor de la put cobra una prima por adelantado — un pago en efectivo que representa un ingreso inmediato.</p>
+      
+      <p>En contraparte, el vendedor asume la obligación de comprar 100 acciones al precio de ejercicio si el comprador decide ejercer la opción.</p>
+      
+      <p>Esa prima representa la ganancia máxima del vendedor, mientras que su pérdida potencial puede ser considerable si la acción cae bruscamente por debajo del precio de ejercicio.</p>
+      
+      <p>Si el comprador acierta y la acción cae por debajo del precio de ejercicio, puede ejercer la opción, vender las acciones al precio más alto del strike y recomprarlas al precio de mercado más bajo.</p>
+      
+      <p>Si se equivoca y la acción sube, la opción expira sin valor — y el vendedor conserva la prima como ganancia.</p>
+      
+      <h3>Ejemplo de Opción Put</h3>
+      
+      <p>Supongamos que el 1 de mayo, las acciones de Tesla (TSLA) cotizan a $250.</p>
+      
+      <p>Un trader cree que Tesla bajará en los próximos meses y decide comprar la opción put con strike en $240 que expira el 30 de junio.</p>
+      
+      <p>Al revisar la cadena de opciones de junio 30, encuentra que la put 240 se cotiza a $5.</p>
+      
+      <p>Como cada contrato representa 100 acciones, el costo total (la prima) es de $500.</p>
+      
+      <p>Esto le da al trader el derecho a vender 100 acciones de Tesla a $240, sin importar cuánto caiga la acción.</p>
+      
+      <p>Ahora imagina que Tesla cae a $220 antes de que la opción expire.</p>
+      
+      <p>El trader puede ejercer la put, vender las acciones a $240 y recomprarlas a $220 — ganando $20 por acción, o $2,000 en total.</p>
+      
+      <p>Después de restar la prima de $500, su ganancia neta es de $1,500.</p>
+      
+      <p>En este caso, arriesgó $500 para ganar $1,500 — una proporción 3:1 de recompensa a riesgo.</p>
+      
+      <p>¿Pero qué pasa si Tesla sube en lugar de caer?</p>
+      
+      <p>Si para el 30 de junio Tesla cotiza a $270, la opción expirará sin valor.</p>
+      
+      <p>Nadie ejercería el derecho a vender acciones por $240 cuando puede venderlas en el mercado por $270.</p>
+      
+      <p>El vendedor de la put conserva la prima de $500, y la operación termina ahí.</p>
+    `
     }
   },
   en: {
