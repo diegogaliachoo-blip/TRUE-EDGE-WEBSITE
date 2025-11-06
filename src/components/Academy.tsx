@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TrendingUp, Target, BookOpen, Users, ArrowRight, Sparkles } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 const features = [{
   icon: TrendingUp,
   title: "Master Options Trading",
@@ -20,6 +21,8 @@ const features = [{
   description: "Join a community built around institutional insight and macro awareness. We understand that the market is driven by macro context, which is why we provide weekly macro briefings, live webinars, and an in-depth newsletter to keep our members informed and ahead of the curve. Stay connected, educated, and prepared — no matter what the market brings."
 }];
 const Academy = () => {
+  const { t } = useLanguage();
+  
   const scrollToContact = () => {
     const element = document.querySelector("#contact");
     if (element) {
@@ -45,13 +48,10 @@ const Academy = () => {
           <Card className="bg-gradient-card border-primary/30 shadow-glow">
             <CardContent className="p-8 md:p-12">
               <p className="text-lg text-foreground/90 leading-relaxed">
-                True Edge Academy is a place where you'll learn to master options trading — one of the most 
-                powerful financial derivatives that allows us to multiply our profits. Our analysts share daily 
-                signals through our Discord channel, identifying unusual volumes in the options chain.
+                {t('academy.intro.p1')}
               </p>
               <p className="text-lg text-foreground/90 leading-relaxed mt-4">
-                Joining our community gives you the <span className="text-primary font-semibold">real edge</span> — 
-                understanding where institutions are positioning themselves and what they know that others don't.
+                {t('academy.intro.p2')}
               </p>
             </CardContent>
           </Card>
