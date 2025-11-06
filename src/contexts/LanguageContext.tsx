@@ -109,6 +109,17 @@ const translations: Record<Language, Record<string, string>> = {
     // Our Work
     'ourwork.title': 'Nuestro Trabajo',
     'ourwork.subtitle': 'Resultados reales de nuestra comunidad de trading',
+    'ourwork.tradeBreakdown': 'Ejemplos de Trades Destacados',
+    'ourwork.trade1.title': 'INBX 40C | 10 de noviembre',
+    'ourwork.trade1.subtitle': 'Catalizador de la FDA dispara la prima +500%',
+    'ourwork.trade1.flow': 'Qué pasó: El 10 de noviembre, nuestros analistas detectaron una gran orden de $323K en Inhibrx Biosciences (INBX) con strike en $40, mientras la acción cotizaba cerca de $27. Esto ocurrió un día antes de que la FDA tomara una decisión sobre la terapia clave de la compañía.',
+    'ourwork.trade1.outcome': 'Resultado: Al día siguiente, la acción se disparó más del 100%, cerrando en $57.29 tras los resultados positivos del ensayo para Ozekibart. La prima de la opción 40C subió +78.6%, mientras que otros strikes más alejados y con vencimientos cortos alcanzaron retornos superiores al +500%, debido a los beneficios significativos de la terapia en el tratamiento del condrosarcoma, abriendo un mercado multimillonario en oncología rara.',
+    'ourwork.trade1.lesson': 'Lección clave: Seguir grandes órdenes antes de eventos regulatorios importantes puede posicionarte para movimientos explosivos en biotech.',
+    'ourwork.trade2.title': 'CRML 10C | 20 de febrero de 2026',
+    'ourwork.trade2.subtitle': 'Posicionamiento institucional antes de un rally masivo',
+    'ourwork.trade2.flow': 'Qué pasó: El 2 de octubre, nuestros analistas identificaron una inversión institucional de $233K en Critical Metals (CRML). Se trataba de una posición a largo plazo, un 30% fuera del dinero y con vencimiento en febrero de 2026. Esta apuesta inusualmente agresiva reflejaba convicción temprana sobre un futuro impulso alcista.',
+    'ourwork.trade2.outcome': 'Resultado: El 13 de octubre, la administración Trump anunció una inversión significativa en metales estratégicos, confirmando el flujo inusual. La acción cerró en $29 y cerramos nuestra posición el 14 de octubre con un premium de $8.00, logrando un retorno extraordinario del +344.4% sobre las primas.',
+    'ourwork.trade2.lesson': 'Lección clave: Observar flujos institucionales grandes y de largo plazo permite anticiparse a catalizadores que mueven significativamente el mercado, obteniendo ventajas antes que el resto de los traders.',
     
     // Portfolio Performance
     'portfolio.title': 'Rendimiento del Portafolio',
@@ -205,6 +216,17 @@ const translations: Record<Language, Record<string, string>> = {
     // Our Work
     'ourwork.title': 'Our Work',
     'ourwork.subtitle': 'Real results from our trading community',
+    'ourwork.tradeBreakdown': 'Trade Breakdown',
+    'ourwork.trade1.title': 'INBX 40C | Nov 10',
+    'ourwork.trade1.subtitle': 'FDA Catalyst Ignites 900% Premium Surge',
+    'ourwork.trade1.flow': 'Flow Identified: On November 10, our analysts detected a $323K call order in Inhibrx Biosciences (INBX) at the $40 strike while the stock traded near $27 — a day before the FDA resolution on the company\'s key therapy was set to be decided.',
+    'ourwork.trade1.outcome': 'Outcome: The following day, INBX soared over +100%, closing at $57.29 after positive FDA trial results for Ozekibart. The 40C option premium rallied +78.6%, while other more out-of-the-money strikes with shorter expirations saw returns exceeding +500% as the breakthrough therapy showed significant benefits in treating chondrosarcoma, opening a multibillion-dollar market opportunity in rare oncology treatments.',
+    'ourwork.trade1.lesson': 'Key Lesson: Following large call orders ahead of FDA catalysts can position you for explosive moves in biotech.',
+    'ourwork.trade2.title': 'CRML 10C | Feb 20, 2026',
+    'ourwork.trade2.subtitle': 'Unusual Institutional Positioning Before a Massive Rally',
+    'ourwork.trade2.flow': 'Flow Identified: On October 2, our analysts identified a $233K institutional investment in Critical Metals (CRML) — a long-term call position 30% out of the money, set to expire in February 2026. This unusually aggressive bet signaled early conviction on future upside momentum.',
+    'ourwork.trade2.outcome': 'Outcome: On October 13th the Trump administration announced a major investment in critical metals, validating the unusual flow. The stock closed at $29. We closed our position on October 14th at a closing premium of $8.00, delivering an extraordinary +344.4% return on our call premiums.',
+    'ourwork.trade2.lesson': 'Key Lesson: Following large, long-dated institutional flows can position you ahead of major market-moving catalysts.',
     
     // Portfolio Performance
     'portfolio.title': 'Portfolio Performance',
