@@ -3,6 +3,7 @@ import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { articleContent } from "@/data/articleContent";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import article2Image from "@/assets/article-2-greeks.png";
 import article3Image from "@/assets/article-3-strategies.png";
 import callPutDiagram from "@/assets/call-put-options-diagram.png";
@@ -136,7 +137,7 @@ const articles: Record<string, {
 const ArticlePage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   
   const article = id ? articles[id as keyof typeof articles] : null;
   const translatedContent = id && articleContent[language] && articleContent[language][id] 
@@ -166,15 +167,17 @@ const ArticlePage = () => {
 
       {/* Navigation */}
       <nav className="border-b border-white/10 bg-[#0b1b3d]/95 backdrop-blur-md sticky top-0 z-50 relative">
-        <div className="max-w-7xl mx-auto px-8 py-4">
+        <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
           <Button 
             onClick={() => navigate("/")} 
             variant="ghost"
             className="text-white/80 hover:text-white hover:bg-white/10 font-medium"
           >
             <ArrowLeft className="mr-2 h-4 w-4" />
-            {translatedContent?.backButton || "Back to Insights"}
+            {language === 'es' ? 'Volver a Insights' : 'Back to Insights'}
           </Button>
+          
+          <LanguageSwitcher />
         </div>
       </nav>
 
@@ -620,10 +623,43 @@ const ArticlePage = () => {
               </>
             ) : translatedContent?.content ? (
               // Translated Content from articleContent.ts
-              <div 
-                className="prose prose-invert prose-lg max-w-none prose-headings:font-serif prose-h2:text-4xl prose-h2:font-bold prose-h2:text-white prose-h2:mb-8 prose-h2:pb-4 prose-h2:border-b prose-h2:border-white/20 prose-h3:text-3xl prose-h3:font-bold prose-h3:text-white prose-h3:mb-6 prose-h4:text-2xl prose-h4:font-bold prose-h4:text-white/70 prose-h4:italic prose-h4:mt-10 prose-h4:mb-4 prose-p:text-white/90 prose-p:text-lg prose-p:leading-relaxed prose-p:mb-6"
-                dangerouslySetInnerHTML={{ __html: translatedContent.content }}
-              />
+              <>
+                <div 
+                  className="prose prose-invert prose-lg max-w-none prose-headings:font-serif prose-h2:text-4xl prose-h2:font-bold prose-h2:text-white prose-h2:mb-8 prose-h2:pb-4 prose-h2:border-b prose-h2:border-white/20 prose-h3:text-3xl prose-h3:font-bold prose-h3:text-white prose-h3:mb-6 prose-h4:text-2xl prose-h4:font-bold prose-h4:text-white/70 prose-h4:italic prose-h4:mt-10 prose-h4:mb-4 prose-p:text-white/90 prose-p:text-lg prose-p:leading-relaxed prose-p:mb-6"
+                  dangerouslySetInnerHTML={{ __html: translatedContent.content }}
+                />
+                
+                {/* Options Diagram */}
+                {id === "1" && (
+                  <div className="my-20 flex justify-center">
+                    <div className="max-w-2xl bg-white/5 p-6 rounded-lg border border-white/10">
+                      <img 
+                        src={callPutDiagram} 
+                        alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
+                        className="w-full h-auto rounded-lg"
+                      />
+                    </div>
+                  </div>
+                )}
+                
+                {/* Call to Action */}
+                <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
+                  <h3 className="text-3xl font-serif font-bold text-white mb-4">
+                    {language === 'es' ? '¿Listo para Subir de Nivel en tu Trading?' : 'Ready to Level Up Your Trading?'}
+                  </h3>
+                  <p className="text-white/70 mb-6 text-lg leading-relaxed">
+                    {language === 'es' 
+                      ? 'Únete a True Edge Academy y obtén acceso a análisis diario del mercado, señales de expertos y una comunidad de traders exitosos.'
+                      : 'Join True Edge Academy and get access to daily market analysis, expert signals, and a community of successful traders.'}
+                  </p>
+                  <Button 
+                    onClick={() => navigate("/#contact")}
+                    className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+                  >
+                    {language === 'es' ? 'Únete a la Comunidad' : 'Join the Community'}
+                  </Button>
+                </div>
+              </>
             ) : (
               // Original Article 1 Layout (English fallback)
               <>
