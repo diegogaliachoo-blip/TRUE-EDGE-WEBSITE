@@ -37,7 +37,7 @@ export const articleContent = {
       
       <p>En este caso, arriesgó $350 para ganar $650 — casi una proporción 2:1 de recompensa a riesgo.</p>
       
-      <p>¿Pero qué pasa si Apple cae en lugar de subir?</p>
+      <h4>¿Pero qué pasa si Apple cae en lugar de subir?</h4>
       
       <p>Si para el 30 de junio Apple cotiza a $160, la opción expirará sin valor.</p>
       
@@ -87,7 +87,7 @@ export const articleContent = {
       
       <p>En este caso, arriesgó $500 para ganar $1,500 — una proporción 3:1 de recompensa a riesgo.</p>
       
-      <p>¿Pero qué pasa si Tesla sube en lugar de caer?</p>
+      <h4>¿Pero qué pasa si Tesla sube en lugar de caer?</h4>
       
       <p>Si para el 30 de junio Tesla cotiza a $270, la opción expirará sin valor.</p>
       
