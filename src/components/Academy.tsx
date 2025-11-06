@@ -5,20 +5,20 @@ import { TrendingUp, Target, BookOpen, Users, ArrowRight, Sparkles } from "lucid
 import { useLanguage } from "@/contexts/LanguageContext";
 const features = [{
   icon: TrendingUp,
-  title: "Master Options Trading",
-  description: "We'll teach you how options truly work — breaking down every element from strike prices and expirations to volatility and the Greeks (Delta, Gamma, Theta, Vega, and Rho). You'll learn how these parameters interact and how to apply the right strategy for the right market — whether you're trading during bullish, bearish, or flat conditions. Our approach focuses on building the skill set to win consistently, adapting your tactics as the market environment evolves."
+  titleKey: "academy.feature1.title",
+  descriptionKey: "academy.feature1.description"
 }, {
   icon: Target,
-  title: "Daily Signals",
-  description: "Gain access to daily trade ideas and insights shared directly by our analysts. We identify unusual options flow and institutional positioning so you can trade with clarity and conviction. Each signal includes a precise entry point, stop-loss level, and a full trade thesis explaining the reasoning behind the setup — so you don't just follow trades, you understand them."
+  titleKey: "academy.feature2.title",
+  descriptionKey: "academy.feature2.description"
 }, {
   icon: BookOpen,
-  title: "Read Unusual Flow",
-  description: "We'll provide you with the parameters, filters, and frameworks to spot the most profitable trades for your portfolio. Learn how to adapt your strategies to different market contexts — earnings days, flat markets, and momentum-driven sessions — so you can stay ahead in every condition."
+  titleKey: "academy.feature3.title",
+  descriptionKey: "academy.feature3.description"
 }, {
   icon: Users,
-  title: "Community Intelligence",
-  description: "Join a community built around institutional insight and macro awareness. We understand that the market is driven by macro context, which is why we provide weekly macro briefings, live webinars, and an in-depth newsletter to keep our members informed and ahead of the curve. Stay connected, educated, and prepared — no matter what the market brings."
+  titleKey: "academy.feature4.title",
+  descriptionKey: "academy.feature4.description"
 }];
 const Academy = () => {
   const { t } = useLanguage();
@@ -70,10 +70,10 @@ const Academy = () => {
                   </div>
                   <div className="flex-1">
                     <h3 className="text-xl font-display font-semibold text-foreground mb-3">
-                      {feature.title}
+                      {t(feature.titleKey)}
                     </h3>
                     <p className="text-muted-foreground leading-relaxed">
-                      {feature.description}
+                      {t(feature.descriptionKey)}
                     </p>
                   </div>
                 </div>
