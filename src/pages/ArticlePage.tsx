@@ -618,8 +618,14 @@ const ArticlePage = () => {
                   </Button>
                 </div>
               </>
+            ) : translatedContent?.content ? (
+              // Translated Content from articleContent.ts
+              <div 
+                className="prose prose-invert prose-lg max-w-none prose-headings:font-serif prose-h2:text-4xl prose-h2:font-bold prose-h2:text-white prose-h2:mb-8 prose-h2:pb-4 prose-h2:border-b prose-h2:border-white/20 prose-h3:text-3xl prose-h3:font-bold prose-h3:text-white prose-h3:mb-6 prose-h4:text-2xl prose-h4:font-bold prose-h4:text-white/70 prose-h4:italic prose-h4:mt-10 prose-h4:mb-4 prose-p:text-white/90 prose-p:text-lg prose-p:leading-relaxed prose-p:mb-6"
+                dangerouslySetInnerHTML={{ __html: translatedContent.content }}
+              />
             ) : (
-              // Original Article 1 Layout
+              // Original Article 1 Layout (English fallback)
               <>
             {/* Call Options Section */}
             <section>
