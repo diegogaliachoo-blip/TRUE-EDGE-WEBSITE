@@ -37,10 +37,10 @@ const Academy = () => {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16 animate-fade-in">
           <h2 className="text-5xl md:text-7xl font-display font-bold text-foreground mb-4 py-0 mx-0 px-0">
-            Educational Services
+            {t('academy.section.title')}
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed mx-[350px]">
-            Learn to Master Options Trading
+            {t('academy.section.subtitle')}
           </p>
         </div>
 
