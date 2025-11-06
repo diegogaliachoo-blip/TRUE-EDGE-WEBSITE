@@ -625,14 +625,14 @@ const ArticlePage = () => {
               // Translated Content from articleContent.ts
               <>
                 <div 
-                  className="prose prose-invert prose-lg max-w-none prose-headings:font-serif prose-h2:text-4xl prose-h2:font-bold prose-h2:text-white prose-h2:mb-8 prose-h2:pb-4 prose-h2:border-b prose-h2:border-white/20 prose-h3:text-3xl prose-h3:font-bold prose-h3:text-white prose-h3:mb-6 prose-h4:text-2xl prose-h4:font-bold prose-h4:text-white/70 prose-h4:italic prose-h4:mt-10 prose-h4:mb-4 prose-p:text-white/90 prose-p:text-lg prose-p:leading-relaxed prose-p:mb-6"
+                  className="space-y-8 text-white/90 text-lg leading-relaxed [&>h2]:font-serif [&>h2]:text-4xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mb-8 [&>h2]:pb-4 [&>h2]:border-b [&>h2]:border-white/20 [&>h3]:font-serif [&>h3]:text-3xl [&>h3]:font-bold [&>h3]:text-white [&>h3]:mb-8 [&>h3]:mt-16 [&>h4]:text-2xl [&>h4]:font-bold [&>h4]:text-white/70 [&>h4]:italic [&>h4]:mt-12 [&>h4]:mb-6 [&>p]:mb-6"
                   dangerouslySetInnerHTML={{ __html: translatedContent.content }}
                 />
                 
-                {/* Options Diagram */}
+                {/* Options Diagram - Positioned in the middle */}
                 {id === "1" && (
-                  <div className="my-20 flex justify-center">
-                    <div className="max-w-2xl bg-white/5 p-6 rounded-lg border border-white/10">
+                  <div className="my-24 flex justify-center">
+                    <div className="max-w-3xl w-full bg-white/5 p-8 rounded-xl border border-white/10 shadow-xl">
                       <img 
                         src={callPutDiagram} 
                         alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
@@ -698,9 +698,9 @@ const ArticlePage = () => {
               </div>
             </section>
 
-            {/* Options Diagram */}
-            <div className="my-20 flex justify-center">
-              <div className="max-w-2xl bg-white/5 p-6 rounded-lg border border-white/10">
+            {/* Options Diagram - Positioned in the middle */}
+            <div className="my-24 flex justify-center">
+              <div className="max-w-3xl w-full bg-white/5 p-8 rounded-xl border border-white/10 shadow-xl">
                 <img 
                   src={callPutDiagram} 
                   alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
@@ -710,7 +710,7 @@ const ArticlePage = () => {
             </div>
 
             {/* Put Options Section */}
-            <section className="mt-32 pt-16 border-t-2 border-white/10">
+            <section className="mt-16">
               <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
                 Put Options on Stocks
               </h2>
@@ -725,7 +725,7 @@ const ArticlePage = () => {
 
               {/* Put Option Example */}
               <div className="mt-16">
-                <h3 className="font-serif text-3xl font-bold text-white mb-6 tracking-tight">
+                <h3 className="font-serif text-3xl font-bold text-white mb-8 tracking-tight">
                   Put Option Example
                 </h3>
                 
@@ -736,7 +736,7 @@ const ArticlePage = () => {
                   
                   <p>Now, imagine that Tesla falls to $220 before the option expires. The trader can exercise the put, sell shares for $240, and buy them back at $220 — making $20 per share, or $2,000 total. After subtracting the $500 premium he paid, his net profit is $1,500. In this case, he risked $500 to make $1,500 — a 3:1 reward-to-risk ratio.</p>
                   
-                  <h4 className="font-serif text-3xl font-bold text-white/70 mt-10 mb-4 italic">
+                  <h4 className="font-serif text-2xl font-bold text-white/70 mt-12 mb-6 italic">
                     But what if Tesla rises instead?
                   </h4>
                   <p>If, by June 30th, Tesla is trading at $270, the option will expire worthless. No one would exercise the right to sell shares for $240 when they could sell them on the market for $270. The put seller keeps the $500 premium, and the trade ends there.</p>
