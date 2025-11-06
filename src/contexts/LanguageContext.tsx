@@ -226,13 +226,10 @@ const translations: Record<Language, Record<string, string>> = {
     'ourwork.trade2.lesson': 'Key Lesson: Following large, long-dated institutional flows can position you ahead of major market-moving catalysts.',
     
     // Portfolio Performance
-    'portfolio.title': 'Portfolio Performance',
-    'portfolio.subtitle': 'Tracking our success in the markets',
-    'portfolio.totalReturn': 'Total Return',
-    'portfolio.winRate': 'Win Rate',
-    'portfolio.sharpeRatio': 'Sharpe Ratio',
-    'portfolio.maxDrawdown': 'Max Drawdown',
-    'portfolio.note': 'Based on real trades executed by our community',
+    'portfolio.title': 'Portfolio Growth — October Trades',
+    'portfolio.subtitle': 'The portfolio started at $10,000 and has appreciated to $17,080, reflecting a 242.5% ROI based on the premium paid. This demonstrates how defined-risk option strategies can yield exponential gains — only risk = the $2,920 premium (the rest is pure upside).',
+    'portfolio.chartTitle': 'Defined-Risk Portfolio Growth: $10,000 → $17,080 (+242.5% ROI)',
+    'portfolio.riskNote': 'The downside risk was strictly limited to the initial premium of $2,920 — while upside potential remained unlimited.',
     
     // Footer
     'footer.description': 'Empowering traders with professional options education and institutional flow analysis.',
