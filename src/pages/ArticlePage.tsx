@@ -3,7 +3,6 @@ import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { articleContent } from "@/data/articleContent";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import article2Image from "@/assets/article-2-greeks.png";
 import article3Image from "@/assets/article-3-strategies.png";
 import callPutDiagram from "@/assets/call-put-options-diagram.png";
@@ -137,7 +136,7 @@ const articles: Record<string, {
 const ArticlePage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
   
   const article = id ? articles[id as keyof typeof articles] : null;
   const translatedContent = id && articleContent[language] && articleContent[language][id] 
@@ -167,16 +166,15 @@ const ArticlePage = () => {
 
       {/* Navigation */}
       <nav className="border-b border-white/10 bg-[#0b1b3d]/95 backdrop-blur-md sticky top-0 z-50 relative">
-        <div className="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-8 py-4">
           <Button 
             onClick={() => navigate("/")} 
             variant="ghost"
             className="text-white/80 hover:text-white hover:bg-white/10 font-medium"
           >
-            {language === 'es' ? 'Volver a Insights' : 'Back to Insights'}
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            {translatedContent?.backButton || "Back to Insights"}
           </Button>
-          
-          <LanguageSwitcher />
         </div>
       </nav>
 
@@ -620,47 +618,8 @@ const ArticlePage = () => {
                   </Button>
                 </div>
               </>
-            ) : translatedContent?.content ? (
-              // Translated Content from articleContent.ts
-              <>
-                <div 
-                  className="space-y-8 text-white/90 text-lg leading-relaxed [&>h2]:font-serif [&>h2]:text-4xl [&>h2]:font-bold [&>h2]:text-white [&>h2]:mb-8 [&>h2]:pb-4 [&>h2]:border-b [&>h2]:border-white/20 [&>h3]:font-serif [&>h3]:text-3xl [&>h3]:font-bold [&>h3]:text-white [&>h3]:mb-8 [&>h3]:mt-16 [&>h4]:text-2xl [&>h4]:font-bold [&>h4]:text-white/70 [&>h4]:italic [&>h4]:mt-12 [&>h4]:mb-6 [&>p]:mb-6"
-                  dangerouslySetInnerHTML={{ __html: translatedContent.content }}
-                />
-                
-                {/* Options Diagram - Positioned in the middle */}
-                {id === "1" && (
-                  <div className="my-24 flex justify-center">
-                    <div className="max-w-3xl w-full bg-white/5 p-8 rounded-xl border border-white/10 shadow-xl">
-                      <img 
-                        src={callPutDiagram} 
-                        alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
-                        className="w-full h-auto rounded-lg"
-                      />
-                    </div>
-                  </div>
-                )}
-                
-                {/* Call to Action */}
-                <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
-                  <h3 className="text-3xl font-serif font-bold text-white mb-4">
-                    {language === 'es' ? '¿Listo para Subir de Nivel en tu Trading?' : 'Ready to Level Up Your Trading?'}
-                  </h3>
-                  <p className="text-white/70 mb-6 text-lg leading-relaxed">
-                    {language === 'es' 
-                      ? 'Únete a True Edge Academy y obtén acceso a análisis diario del mercado, señales de expertos y una comunidad de traders exitosos.'
-                      : 'Join True Edge Academy and get access to daily market analysis, expert signals, and a community of successful traders.'}
-                  </p>
-                  <Button 
-                    onClick={() => navigate("/#contact")}
-                    className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
-                  >
-                    {language === 'es' ? 'Únete a la Comunidad' : 'Join the Community'}
-                  </Button>
-                </div>
-              </>
             ) : (
-              // Original Article 1 Layout (English fallback)
+              // Original Article 1 Layout
               <>
             {/* Call Options Section */}
             <section>
@@ -697,9 +656,9 @@ const ArticlePage = () => {
               </div>
             </section>
 
-            {/* Options Diagram - Positioned in the middle */}
-            <div className="my-24 flex justify-center">
-              <div className="max-w-3xl w-full bg-white/5 p-8 rounded-xl border border-white/10 shadow-xl">
+            {/* Options Diagram */}
+            <div className="my-20 flex justify-center">
+              <div className="max-w-2xl bg-white/5 p-6 rounded-lg border border-white/10">
                 <img 
                   src={callPutDiagram} 
                   alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
@@ -709,7 +668,7 @@ const ArticlePage = () => {
             </div>
 
             {/* Put Options Section */}
-            <section className="mt-16">
+            <section className="mt-32 pt-16 border-t-2 border-white/10">
               <h2 className="font-serif text-4xl font-bold text-white mb-8 pb-4 border-b border-white/20 tracking-tight leading-tight">
                 Put Options on Stocks
               </h2>
@@ -724,7 +683,7 @@ const ArticlePage = () => {
 
               {/* Put Option Example */}
               <div className="mt-16">
-                <h3 className="font-serif text-3xl font-bold text-white mb-8 tracking-tight">
+                <h3 className="font-serif text-3xl font-bold text-white mb-6 tracking-tight">
                   Put Option Example
                 </h3>
                 
@@ -735,7 +694,7 @@ const ArticlePage = () => {
                   
                   <p>Now, imagine that Tesla falls to $220 before the option expires. The trader can exercise the put, sell shares for $240, and buy them back at $220 — making $20 per share, or $2,000 total. After subtracting the $500 premium he paid, his net profit is $1,500. In this case, he risked $500 to make $1,500 — a 3:1 reward-to-risk ratio.</p>
                   
-                  <h4 className="font-serif text-2xl font-bold text-white/70 mt-12 mb-6 italic">
+                  <h4 className="font-serif text-3xl font-bold text-white/70 mt-10 mb-4 italic">
                     But what if Tesla rises instead?
                   </h4>
                   <p>If, by June 30th, Tesla is trading at $270, the option will expire worthless. No one would exercise the right to sell shares for $240 when they could sell them on the market for $270. The put seller keeps the $500 premium, and the trade ends there.</p>
