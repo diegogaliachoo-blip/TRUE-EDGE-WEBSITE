@@ -57,7 +57,7 @@ const translations: Record<Language, Record<string, string>> = {
     'about.certifications': 'Certificaciones',
     
     // Contact
-    'contact.title': 'Contáctame',
+    'contact.title': 'Contacta con nosotros',
     'contact.subtitle': '¿Listo para obtener la ventaja? Ponte en contacto.',
     'contact.name': 'Nombre',
     'contact.email': 'Correo Electrónico',
