@@ -10,15 +10,15 @@ import cfaLogo from "@/assets/cfa-logo.png";
 const About = () => {
   const { t } = useLanguage();
   return (
-    <section id="about" className="py-24 bg-gradient-to-b from-background to-card/30">
+    <section id="about" className="py-12 bg-gradient-to-b from-background to-card/30">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+        <div className="text-center mb-8 animate-fade-in">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
             {t('about.title')}
           </h2>
         </div>
 
-        <div className="max-w-6xl mx-auto mb-16">
+        <div className="max-w-6xl mx-auto mb-8">
           {/* About Me Card */}
           <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
             <CardContent className="p-6 md:p-8">
@@ -87,8 +87,8 @@ const About = () => {
         </div>
 
         {/* Certifications Section */}
-        <div className="max-w-7xl mx-auto mt-16">
-          <h3 className="text-3xl font-display font-semibold text-foreground mb-12 text-center">
+        <div className="max-w-7xl mx-auto mt-8">
+          <h3 className="text-2xl font-display font-semibold text-foreground mb-8 text-center">
             {t('about.certifications')}
           </h3>
           

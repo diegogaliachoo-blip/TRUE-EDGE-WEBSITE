@@ -33,46 +33,46 @@ const Academy = () => {
     }
   };
   
-  return <section id="academy" className="py-24 bg-gradient-to-b from-card/30 to-background">
+  return <section id="academy" className="py-12 bg-gradient-to-b from-card/30 to-background">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-5xl md:text-7xl font-display font-bold text-foreground mb-4 py-0 mx-0 px-0">
+        <div className="text-center mb-8 animate-fade-in">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3 py-0 mx-0 px-0">
             {t('academy.section.title')}
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed mx-auto">
+          <p className="text-base text-muted-foreground max-w-2xl leading-relaxed mx-auto">
             {t('academy.section.subtitle')}
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto mb-16">
+        <div className="max-w-4xl mx-auto mb-8">
           <Card className="bg-gradient-card border-primary/30 shadow-glow">
-            <CardContent className="p-8 md:p-12">
-              <p className="text-lg text-foreground/90 leading-relaxed">
+            <CardContent className="p-6 md:p-8">
+              <p className="text-sm text-foreground/90 leading-relaxed">
                 {t('academy.intro.p1')}
               </p>
-              <p className="text-lg text-foreground/90 leading-relaxed mt-4">
+              <p className="text-sm text-foreground/90 leading-relaxed mt-3">
                 {t('academy.intro.p2')}
               </p>
             </CardContent>
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {features.map((feature, index) => <Card key={index} className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow group" style={{
           animationDelay: `${index * 0.1}s`
         }}>
-              <CardContent className="p-8">
-                <div className="flex items-start space-x-4">
+              <CardContent className="p-6">
+                <div className="flex items-start space-x-3">
                   <div className="flex-shrink-0">
-                    <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
-                      <feature.icon className="h-8 w-8 text-primary" />
+                    <div className="p-2 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
+                      <feature.icon className="h-6 w-6 text-primary" />
                     </div>
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-xl font-display font-semibold text-foreground mb-3">
+                    <h3 className="text-base font-display font-semibold text-foreground mb-2">
                       {t(feature.titleKey)}
                     </h3>
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="text-sm text-muted-foreground leading-relaxed">
                       {t(feature.descriptionKey)}
                     </p>
                   </div>
@@ -81,13 +81,13 @@ const Academy = () => {
             </Card>)}
         </div>
 
-        <div className="flex flex-col gap-6 justify-center items-center pt-16">
-          <Badge className="bg-primary/20 text-primary border-primary/50 px-6 py-3 text-base md:text-lg animate-pulse">
-            <Sparkles className="w-5 h-5 mr-2" />
+        <div className="flex flex-col gap-4 justify-center items-center pt-8">
+          <Badge className="bg-primary/20 text-primary border-primary/50 px-4 py-2 text-sm md:text-base animate-pulse">
+            <Sparkles className="w-4 h-4 mr-2" />
             50% OFF Inauguration Special - Limited Time Only!
           </Badge>
           
-          <Button onClick={scrollToContact} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg group shadow-glow animate-glow">
+          <Button onClick={scrollToContact} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-base group shadow-glow animate-glow">
             Join Now
             <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>

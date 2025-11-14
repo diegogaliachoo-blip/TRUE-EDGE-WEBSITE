@@ -56,18 +56,18 @@ const Insights = () => {
   ];
   
   return (
-    <section id="insights" className="py-24 bg-gradient-to-b from-background to-card/30">
+    <section id="insights" className="py-12 bg-gradient-to-b from-background to-card/30">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+        <div className="text-center mb-8 animate-fade-in">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
             {t('insights.title')}
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base text-muted-foreground max-w-2xl mx-auto">
             {t('insights.subtitle')}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {insights.map((insight, index) => (
             <Card
               key={insight.id}
