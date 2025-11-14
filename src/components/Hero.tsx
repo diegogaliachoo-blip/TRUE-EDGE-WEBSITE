@@ -19,21 +19,21 @@ const Hero = () => {
       <CandlestickBackground />
       
       <div className="relative z-10 container mx-auto px-6 text-center">
-        <div className="max-w-4xl mx-auto space-y-8 animate-fade-in-up">
-          <h1 className="text-5xl md:text-7xl font-serif font-bold text-foreground leading-tight">
+        <div className="max-w-4xl mx-auto space-y-4 animate-fade-in-up">
+          <h1 className="text-3xl md:text-5xl font-serif font-bold text-foreground leading-tight">
             {t('hero.title')}
           </h1>
           
-          <h2 className="text-3xl md:text-4xl font-semibold text-foreground">
+          <h2 className="text-xl md:text-2xl font-semibold text-foreground">
             {t('hero.subtitle')}
           </h2>
           
-          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl leading-relaxed mx-[80px] my-[30px]">
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed mx-auto my-4">
             {t('hero.description')}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8">
-            <Button onClick={scrollToContact} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-lg group shadow-glow animate-glow">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+            <Button onClick={scrollToContact} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-base group shadow-glow animate-glow">
               {t('hero.cta')}
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>

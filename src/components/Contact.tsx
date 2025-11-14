@@ -100,18 +100,18 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 bg-gradient-to-b from-card/30 to-background">
+    <section id="contact" className="py-12 bg-gradient-to-b from-card/30 to-background">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-16 animate-fade-in">
-          <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-4">
+        <div className="text-center mb-8 animate-fade-in">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
             {t('contact.title')}
           </h2>
-          <p className="text-xl text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             {t('contact.subtitle')}
           </p>
         </div>
 
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
           <Card className="bg-gradient-card border-primary/30 shadow-glow">
             <CardContent className="p-8 md:p-12">
               <form onSubmit={handleSubmit} className="space-y-6">

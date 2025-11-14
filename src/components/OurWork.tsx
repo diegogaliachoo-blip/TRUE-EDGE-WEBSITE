@@ -58,20 +58,20 @@ const OurWork = () => {
   ];
 
   return (
-    <section id="our-work" className="py-20 bg-background">
+    <section id="our-work" className="py-12 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
             {t('ourwork.title')}
           </h2>
-          <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+          <p className="text-muted-foreground text-base max-w-3xl mx-auto">
             {t('ourwork.subtitle')}
           </p>
         </div>
 
         {/* Two-column Layout: Carousel + Trade Breakdown */}
-        <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto items-start">
+        <div className="grid lg:grid-cols-2 gap-6 max-w-7xl mx-auto items-start">
           {/* Left: Carousel */}
           <div className="relative">
             <div className="overflow-hidden rounded-xl" ref={emblaRef}>
