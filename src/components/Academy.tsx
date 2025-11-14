@@ -39,7 +39,7 @@ const Academy = () => {
           <h2 className="text-5xl md:text-7xl font-display font-bold text-foreground mb-4 py-0 mx-0 px-0">
             {t('academy.section.title')}
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl leading-relaxed mx-[350px]">
+          <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed mx-auto">
             {t('academy.section.subtitle')}
           </p>
         </div>
