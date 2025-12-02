@@ -87,7 +87,7 @@ const Services = () => {
         {/* Join Now CTA Button */}
         <div className="mt-12 text-center">
           <Button 
-            className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white px-10 py-4 text-lg font-medium rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+            className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white px-10 py-4 text-lg font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
             size="lg"
           >
             {language === 'es' ? 'Únete Ya - Elige Tu Servicio' : 'Join Now - Choose Your Service'}
