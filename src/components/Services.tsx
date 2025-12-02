@@ -1,9 +1,10 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Users, MessageCircle, UserCheck, Sparkles } from "lucide-react";
 
 const Services = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const services = [
     {
@@ -82,6 +83,16 @@ const Services = () => {
             </div>
           </CardContent>
         </Card>
+
+        {/* Join Now CTA Button */}
+        <div className="mt-12 text-center">
+          <Button 
+            className="bg-sky-500 hover:bg-sky-400 text-white px-12 py-6 text-xl font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+            size="lg"
+          >
+            {language === 'es' ? 'Únete Ya - Elige Tu Servicio' : 'Join Now - Choose Your Service'}
+          </Button>
+        </div>
       </div>
     </section>
   );
