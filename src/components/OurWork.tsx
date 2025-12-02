@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
@@ -10,6 +10,7 @@ import work5 from "@/assets/work-4.png";
 
 const OurWork = () => {
   const { t } = useLanguage();
+  const [isPaused, setIsPaused] = useState(false);
   
   // INBX Carousel
   const [inbxRef, inbxApi] = useEmblaCarousel({ loop: true });
@@ -33,13 +34,13 @@ const OurWork = () => {
   }, [crmlApi]);
 
   useEffect(() => {
-    if (!inbxApi || !crmlApi) return;
+    if (!inbxApi || !crmlApi || isPaused) return;
     const autoplay = setInterval(() => {
       inbxApi.scrollNext();
       crmlApi.scrollNext();
     }, 4000);
     return () => clearInterval(autoplay);
-  }, [inbxApi, crmlApi]);
+  }, [inbxApi, crmlApi, isPaused]);
 
   const inbxImages = [
     { id: 1, alt: "INBX Options Flow Analysis", src: inbxOptions },
@@ -67,7 +68,11 @@ const OurWork = () => {
         {/* Two-column Layout: Carousels + Trade Breakdown */}
         <div className="grid lg:grid-cols-2 gap-6 max-w-7xl mx-auto items-start">
           {/* Left: Two Carousels stacked */}
-          <div className="space-y-4">
+          <div 
+            className="space-y-4"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
             {/* INBX Carousel */}
             <div className="relative">
               <div className="overflow-hidden rounded-xl" ref={inbxRef}>
