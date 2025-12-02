@@ -1,6 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Users, MessageCircle, UserCheck } from "lucide-react";
+import { Users, MessageCircle, UserCheck, Sparkles } from "lucide-react";
 
 const Services = () => {
   const { t } = useLanguage();
@@ -24,7 +24,7 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-20 bg-background">
+    <section id="services" className="py-20 bg-gradient-to-b from-card/30 to-background">
       <div className="container mx-auto px-6 max-w-6xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">
@@ -57,6 +57,31 @@ const Services = () => {
             </Card>
           ))}
         </div>
+
+        {/* The True Edge App - Long Card */}
+        <Card className="mt-8 bg-card border-border hover:border-primary/50 transition-all duration-300">
+          <CardContent className="p-8 md:p-12">
+            <div className="flex flex-col md:flex-row items-start gap-6">
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <Sparkles className="w-8 h-8 text-primary" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-2">
+                  {t('services.app.title')}
+                </h3>
+                <p className="text-lg text-primary mb-4">
+                  {t('services.app.subtitle')}
+                </p>
+                <div className="text-muted-foreground leading-relaxed space-y-4">
+                  <p>{t('services.app.p1')}</p>
+                  <p>{t('services.app.p2')}</p>
+                  <p>{t('services.app.p3')}</p>
+                  <p>{t('services.app.p4')}</p>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </section>
   );
