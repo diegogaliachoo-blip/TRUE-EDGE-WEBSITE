@@ -26,26 +26,26 @@ const PortfolioPerformance = () => {
   };
 
   return (
-    <section className="py-12 bg-background">
+    <section className="py-16 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+          <div className="text-center mb-10">
+            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               {t('portfolio.title')}
             </h2>
-            <p className="text-muted-foreground text-base max-w-3xl mx-auto">
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
               {t('portfolio.subtitle')}
             </p>
           </div>
 
           {/* Chart Section */}
-          <div className="bg-card/50 backdrop-blur-sm rounded-xl p-6 border border-primary/10 shadow-xl">
-            <h3 className="text-xl font-bold text-foreground mb-4 text-center">
+          <div className="bg-card/50 backdrop-blur-sm rounded-xl p-8 border border-primary/10 shadow-xl">
+            <h3 className="text-2xl font-bold text-foreground mb-6 text-center">
               {t('portfolio.chartTitle')}
             </h3>
             
-            <ResponsiveContainer width="100%" height={300}>
+            <ResponsiveContainer width="100%" height={400}>
               <LineChart
                 data={data}
                 margin={{ top: 20, right: 30, left: 80, bottom: 20 }}
