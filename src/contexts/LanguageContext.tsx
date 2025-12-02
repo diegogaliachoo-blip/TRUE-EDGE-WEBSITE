@@ -127,6 +127,16 @@ const translations: Record<Language, Record<string, string>> = {
     'portfolio.chartTitle': 'Crecimiento del Portfolio de Riesgo Definido: $10,000 → $17,080 (+242,5% ROI)',
     'portfolio.riskNote': 'El riesgo a la baja estuvo estrictamente limitado a la prima inicial de $2,920, mientras que el potencial de ganancia permaneció ilimitado.',
     
+    // Services
+    'services.title': 'Servicios',
+    'services.subtitle': 'Todo lo que necesitas para dominar el trading de opciones',
+    'services.skool.title': 'Comunidad Skool',
+    'services.skool.description': 'Accede a nuestra comunidad premium con cursos estructurados, recursos educativos y networking con traders comprometidos.',
+    'services.discord.title': 'Canal Discord y Telegram',
+    'services.discord.description': 'Recibe señales en tiempo real, alertas de volumen inusual y análisis diario directamente en tu dispositivo.',
+    'services.mentorship.title': 'Mentorías 1:1',
+    'services.mentorship.description': 'Sesiones personalizadas para acelerar tu progreso y resolver tus dudas específicas de trading.',
+    
     // Footer
     'footer.description': 'Empoderando a los traders con educación profesional de opciones y análisis de flujo institucional.',
     'footer.quickLinks': 'Enlaces Rápidos',
@@ -230,6 +240,16 @@ const translations: Record<Language, Record<string, string>> = {
     'portfolio.subtitle': 'The portfolio started at $10,000 and has appreciated to $17,080, reflecting a 242.5% ROI based on the premium paid. This demonstrates how defined-risk option strategies can yield exponential gains — only risk = the $2,920 premium (the rest is pure upside).',
     'portfolio.chartTitle': 'Defined-Risk Portfolio Growth: $10,000 → $17,080 (+242.5% ROI)',
     'portfolio.riskNote': 'The downside risk was strictly limited to the initial premium of $2,920 — while upside potential remained unlimited.',
+    
+    // Services
+    'services.title': 'Services',
+    'services.subtitle': 'Everything you need to master options trading',
+    'services.skool.title': 'Skool Community',
+    'services.skool.description': 'Access our premium community with structured courses, educational resources, and networking with committed traders.',
+    'services.discord.title': 'Discord & Telegram Channel',
+    'services.discord.description': 'Receive real-time signals, unusual volume alerts, and daily analysis directly on your device.',
+    'services.mentorship.title': 'Mentorships 1:1',
+    'services.mentorship.description': 'Personalized sessions to accelerate your progress and solve your specific trading questions.',
     
     // Footer
     'footer.description': 'Empowering traders with professional options education and institutional flow analysis.',
