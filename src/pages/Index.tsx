@@ -5,6 +5,7 @@ import Academy from "@/components/Academy";
 import OurWork from "@/components/OurWork";
 import PortfolioPerformance from "@/components/PortfolioPerformance";
 import About from "@/components/About";
+import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -19,6 +20,7 @@ const Index = () => {
         <OurWork />
         <PortfolioPerformance />
         <About />
+        <Services />
         <Contact />
       </main>
       <Footer />
