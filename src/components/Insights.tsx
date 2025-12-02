@@ -1,6 +1,6 @@
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Calendar, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import article2Image from "@/assets/article-2-greeks.png";
@@ -88,15 +88,6 @@ const Insights = () => {
               </CardHeader>
               
               <CardContent className="p-6">
-                <div className="flex items-center text-muted-foreground text-sm mb-3">
-                  <Calendar size={14} className="mr-2" />
-                  {new Date(insight.date).toLocaleDateString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric'
-                  })}
-                </div>
-                
                 <h3 className="text-xl font-display font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
                   {insight.title}
                 </h3>
