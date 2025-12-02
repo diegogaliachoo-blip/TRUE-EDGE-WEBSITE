@@ -77,7 +77,6 @@ const OurWork = () => {
           <div className="space-y-4">
             {/* INBX Carousel */}
             <div className="relative">
-              <h4 className="text-sm font-semibold text-primary mb-2">INBX</h4>
               <div className="overflow-hidden rounded-xl" ref={inbxRef}>
                 <div className="flex">
                   {inbxImages.map((image) => (
@@ -86,7 +85,7 @@ const OurWork = () => {
                         <img
                           src={image.src}
                           alt={image.alt}
-                          className="w-full h-[300px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl"
+                          className="w-full h-[380px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl"
                         />
                       </div>
                     </div>
@@ -113,7 +112,6 @@ const OurWork = () => {
 
             {/* CRML Carousel */}
             <div className="relative">
-              <h4 className="text-sm font-semibold text-primary mb-2">CRML</h4>
               <div className="overflow-hidden rounded-xl" ref={crmlRef}>
                 <div className="flex">
                   {crmlImages.map((image) => (
@@ -122,7 +120,7 @@ const OurWork = () => {
                         <img
                           src={image.src}
                           alt={image.alt}
-                          className="w-full h-[300px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl"
+                          className="w-full h-[380px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl"
                         />
                       </div>
                     </div>
