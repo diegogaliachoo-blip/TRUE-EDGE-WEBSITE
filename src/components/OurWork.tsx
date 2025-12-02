@@ -10,51 +10,52 @@ import work5 from "@/assets/work-4.png";
 
 const OurWork = () => {
   const { t } = useLanguage();
-  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  
+  // INBX Carousel
+  const [inbxRef, inbxApi] = useEmblaCarousel({ loop: true });
+  // CRML Carousel
+  const [crmlRef, crmlApi] = useEmblaCarousel({ loop: true });
 
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
-  }, [emblaApi]);
+  const scrollInbxPrev = useCallback(() => {
+    if (inbxApi) inbxApi.scrollPrev();
+  }, [inbxApi]);
 
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
+  const scrollInbxNext = useCallback(() => {
+    if (inbxApi) inbxApi.scrollNext();
+  }, [inbxApi]);
+
+  const scrollCrmlPrev = useCallback(() => {
+    if (crmlApi) crmlApi.scrollPrev();
+  }, [crmlApi]);
+
+  const scrollCrmlNext = useCallback(() => {
+    if (crmlApi) crmlApi.scrollNext();
+  }, [crmlApi]);
 
   useEffect(() => {
-    if (!emblaApi) return;
-
+    if (!inbxApi) return;
     const autoplay = setInterval(() => {
-      emblaApi.scrollNext();
+      inbxApi.scrollNext();
     }, 4000);
-
     return () => clearInterval(autoplay);
-  }, [emblaApi]);
+  }, [inbxApi]);
 
-  const workImages = [
-    {
-      id: 1,
-      alt: "INBX Options Flow Analysis",
-      src: inbxOptions,
-      centered: false
-    },
-    {
-      id: 2,
-      alt: "Inhibrx Biosciences Stock Performance",
-      src: inbxStock,
-      centered: false
-    },
-    {
-      id: 4,
-      alt: "CRML Options Chart",
-      src: work4,
-      centered: false
-    },
-    {
-      id: 5,
-      alt: "Critical Metals Stock Performance",
-      src: work5,
-      centered: true
-    }
+  useEffect(() => {
+    if (!crmlApi) return;
+    const autoplay = setInterval(() => {
+      crmlApi.scrollNext();
+    }, 4500);
+    return () => clearInterval(autoplay);
+  }, [crmlApi]);
+
+  const inbxImages = [
+    { id: 1, alt: "INBX Options Flow Analysis", src: inbxOptions },
+    { id: 2, alt: "Inhibrx Biosciences Stock Performance", src: inbxStock },
+  ];
+
+  const crmlImages = [
+    { id: 3, alt: "CRML Options Chart", src: work4 },
+    { id: 4, alt: "Critical Metals Stock Performance", src: work5 },
   ];
 
   return (
@@ -70,50 +71,81 @@ const OurWork = () => {
           </p>
         </div>
 
-        {/* Two-column Layout: Carousel + Trade Breakdown */}
+        {/* Two-column Layout: Carousels + Trade Breakdown */}
         <div className="grid lg:grid-cols-2 gap-6 max-w-7xl mx-auto items-start">
-          {/* Left: Carousel */}
-          <div className="relative">
-            <div className="overflow-hidden rounded-xl" ref={emblaRef}>
-              <div className="flex">
-                {workImages.map((image) => (
-                  <div
-                    key={image.id}
-                    className="flex-[0_0_100%] min-w-0"
-                  >
-                    <div className={`relative group overflow-hidden rounded-xl shadow-2xl ${image.centered ? 'flex items-center justify-center h-[650px] bg-background/50' : ''}`}>
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        className={`transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl ${
-                          image.centered 
-                            ? "max-h-full w-auto object-contain" 
-                            : "w-full h-[650px] object-contain"
-                        }`}
-                      />
+          {/* Left: Two Carousels stacked */}
+          <div className="space-y-4">
+            {/* INBX Carousel */}
+            <div className="relative">
+              <h4 className="text-sm font-semibold text-primary mb-2">INBX</h4>
+              <div className="overflow-hidden rounded-xl" ref={inbxRef}>
+                <div className="flex">
+                  {inbxImages.map((image) => (
+                    <div key={image.id} className="flex-[0_0_100%] min-w-0">
+                      <div className="relative group overflow-hidden rounded-xl shadow-2xl">
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          className="w-full h-[300px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl"
+                        />
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={scrollInbxPrev}
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={scrollInbxNext}
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
             </div>
 
-            {/* Navigation Buttons */}
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={scrollPrev}
-              className="absolute left-4 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20"
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={scrollNext}
-              className="absolute right-4 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </Button>
+            {/* CRML Carousel */}
+            <div className="relative">
+              <h4 className="text-sm font-semibold text-primary mb-2">CRML</h4>
+              <div className="overflow-hidden rounded-xl" ref={crmlRef}>
+                <div className="flex">
+                  {crmlImages.map((image) => (
+                    <div key={image.id} className="flex-[0_0_100%] min-w-0">
+                      <div className="relative group overflow-hidden rounded-xl shadow-2xl">
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          className="w-full h-[300px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={scrollCrmlPrev}
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="outline"
+                size="icon"
+                onClick={scrollCrmlNext}
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
           </div>
 
           {/* Right: Trade Breakdown Panel */}
