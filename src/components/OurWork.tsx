@@ -33,20 +33,13 @@ const OurWork = () => {
   }, [crmlApi]);
 
   useEffect(() => {
-    if (!inbxApi) return;
+    if (!inbxApi || !crmlApi) return;
     const autoplay = setInterval(() => {
       inbxApi.scrollNext();
+      crmlApi.scrollNext();
     }, 4000);
     return () => clearInterval(autoplay);
-  }, [inbxApi]);
-
-  useEffect(() => {
-    if (!crmlApi) return;
-    const autoplay = setInterval(() => {
-      crmlApi.scrollNext();
-    }, 4500);
-    return () => clearInterval(autoplay);
-  }, [crmlApi]);
+  }, [inbxApi, crmlApi]);
 
   const inbxImages = [
     { id: 1, alt: "INBX Options Flow Analysis", src: inbxOptions },
