@@ -67,18 +67,15 @@ const Services = () => {
                 <Sparkles className="w-8 h-8 text-primary" />
               </div>
               <div className="flex-1">
-                <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-2">
+                <h3 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-1">
                   {t('services.app.title')}
                 </h3>
                 <p className="text-lg text-primary mb-4">
                   {t('services.app.subtitle')}
                 </p>
-                <div className="text-muted-foreground leading-relaxed space-y-4">
-                  <p>{t('services.app.p1')}</p>
-                  <p>{t('services.app.p2')}</p>
-                  <p>{t('services.app.p3')}</p>
-                  <p>{t('services.app.p4')}</p>
-                </div>
+                <p className="text-muted-foreground leading-relaxed">
+                  {t('services.app.description')}
+                </p>
               </div>
             </div>
           </CardContent>

@@ -137,11 +137,8 @@ const translations: Record<Language, Record<string, string>> = {
     'services.mentorship.title': 'Mentorías 1:1',
     'services.mentorship.description': 'Sesiones personalizadas para acelerar tu progreso y resolver tus dudas específicas de trading.',
     'services.app.title': 'The True Edge App',
-    'services.app.subtitle': 'Inteligencia de Opciones de Próxima Generación',
-    'services.app.p1': 'Estamos construyendo algo transformador — una plataforma de próxima generación que combina flujo de opciones inusual en tiempo real, posicionamiento institucional y análisis de mercado impulsado por IA para dar a los traders una verdadera ventaja.',
-    'services.app.p2': 'La True Edge App analizará lo que más importa, interpretará la actividad inusual instantáneamente y entregará tesis de trading claras y accionables adaptadas a cada condición del mercado.',
-    'services.app.p3': 'Mantente por delante del dinero inteligente con insights diseñados para ser rápidos, claros y decisivos.',
-    'services.app.p4': 'Una nueva era de inteligencia de trading está en camino — y puedes ser parte de ella desde el primer día.',
+    'services.app.subtitle': 'Análisis institucional al alcance de todos',
+    'services.app.description': 'Estamos creando una plataforma avanzada que analizará en tiempo real el flujo de opciones, el open interest y la actividad relevante en el mercado de derivados. A través de modelos de IA, la app convertirá estos datos en reportes claros, interpretaciones profesionales y tesis de mercado listas para usar. Una nueva experiencia de análisis institucional, ahora al alcance de todos.',
     
     // Footer
     'footer.description': 'Empoderando a los traders con educación profesional de opciones y análisis de flujo institucional.',
@@ -257,11 +254,8 @@ const translations: Record<Language, Record<string, string>> = {
     'services.mentorship.title': 'Mentorships 1:1',
     'services.mentorship.description': 'Personalized sessions to accelerate your progress and solve your specific trading questions.',
     'services.app.title': 'The True Edge App',
-    'services.app.subtitle': 'Next-Generation Options Intelligence',
-    'services.app.p1': "We're building something transformative — a next-generation platform that combines real-time unusual options flow, institutional positioning, and AI-powered market analysis to give traders a true edge.",
-    'services.app.p2': 'The True Edge App will analyze what matters most, interpret unusual activity instantly, and deliver clean, actionable trade theses tailored to every market condition.',
-    'services.app.p3': 'Stay ahead of the smart money with insights designed to be fast, clear, and decisive.',
-    'services.app.p4': 'A new era of trading intelligence is on the way — and you can be part of it from day one.',
+    'services.app.subtitle': 'Institutional Analysis for Everyone',
+    'services.app.description': "We're building an advanced platform that will analyze options flow, open interest, and relevant derivatives market activity in real-time. Through AI models, the app will transform this data into clear reports, professional interpretations, and ready-to-use market theses. A new institutional analysis experience, now accessible to everyone.",
     
     // Footer
     'footer.description': 'Empowering traders with professional options education and institutional flow analysis.',
