@@ -9,7 +9,7 @@ const PortfolioPerformance = () => {
     { week: 'Oct 12', value: 13500 },
     { week: 'Oct 17', value: 15200 },
     { week: 'Oct 20', value: 16400 },
-    { week: 'October 24, 2025', value: 17080 }
+    { week: 'Oct 24', value: 17080 }
   ];
 
   const CustomTooltip = ({ active, payload }: any) => {
