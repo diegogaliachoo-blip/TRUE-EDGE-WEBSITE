@@ -2,6 +2,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, MessageCircle, UserCheck, Sparkles } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Services = () => {
   const { t, language } = useLanguage();
@@ -83,12 +84,14 @@ const Services = () => {
 
         {/* Join Now CTA Button */}
         <div className="mt-12 text-center">
-          <Button 
-            className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white px-10 py-4 text-lg font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
-            size="lg"
-          >
-            {language === 'es' ? 'Únete Ya - Elige Tu Servicio' : 'Join Now - Choose Your Service'}
-          </Button>
+          <Link to="/services">
+            <Button 
+              className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white px-10 py-4 text-lg font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
+              size="lg"
+            >
+              {language === 'es' ? 'Únete Ya - Elige Tu Servicio' : 'Join Now - Choose Your Service'}
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
