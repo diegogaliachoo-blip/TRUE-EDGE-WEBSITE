@@ -28,9 +28,9 @@ const PaymentSuccess = () => {
               : 'Thank you for joining True Edge Academy. You will receive an email with access details shortly.'}
           </p>
           
-          <Link to="/">
+          <Link to="/services">
             <Button className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white" size="lg">
-              {language === 'es' ? 'Volver al Inicio' : 'Back to Home'}
+              {language === 'es' ? 'Volver' : 'Back'}
             </Button>
           </Link>
         </div>
