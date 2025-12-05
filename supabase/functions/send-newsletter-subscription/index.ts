@@ -12,6 +12,22 @@ interface NewsletterSubscriptionRequest {
   email: string;
 }
 
+// Sanitize HTML to prevent injection
+function sanitizeHtml(input: string): string {
+  return input
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+// Validate email format
+function isValidEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
@@ -21,7 +37,25 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const { email }: NewsletterSubscriptionRequest = await req.json();
 
-    console.log("New newsletter subscription:", email);
+    // Server-side validation
+    if (!email || typeof email !== "string" || !isValidEmail(email.trim())) {
+      return new Response(
+        JSON.stringify({ error: "Invalid email format" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (email.length > 255) {
+      return new Response(
+        JSON.stringify({ error: "Email must be less than 255 characters" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Sanitize email for HTML
+    const sanitizedEmail = sanitizeHtml(email.trim());
+
+    console.log("New newsletter subscription:", sanitizedEmail);
 
     // Send email using Resend API
     const emailResponse = await fetch("https://api.resend.com/emails", {
@@ -36,7 +70,7 @@ const handler = async (req: Request): Promise<Response> => {
         subject: `New Newsletter Subscription`,
         html: `
           <h2>New Newsletter Subscription</h2>
-          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Email:</strong> ${sanitizedEmail}</p>
           <hr>
           <p style="color: #666; font-size: 12px;">
             This subscriber signed up for the True Edge Academy weekly newsletter.

@@ -14,6 +14,22 @@ interface ContactEmailRequest {
   message: string;
 }
 
+// Sanitize HTML to prevent injection
+function sanitizeHtml(input: string): string {
+  return input
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+// Validate email format
+function isValidEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email);
+}
+
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
@@ -23,7 +39,41 @@ const handler = async (req: Request): Promise<Response> => {
   try {
     const { name, email, message }: ContactEmailRequest = await req.json();
 
-    console.log("Sending contact email from:", email, "name:", name);
+    // Server-side validation
+    if (!email || typeof email !== "string" || !isValidEmail(email.trim())) {
+      return new Response(
+        JSON.stringify({ error: "Invalid email format" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (!name || typeof name !== "string" || name.trim().length === 0) {
+      return new Response(
+        JSON.stringify({ error: "Name is required" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (name.length > 100) {
+      return new Response(
+        JSON.stringify({ error: "Name must be less than 100 characters" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    if (message && message.length > 5000) {
+      return new Response(
+        JSON.stringify({ error: "Message must be less than 5000 characters" }),
+        { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
+      );
+    }
+
+    // Sanitize inputs for HTML email
+    const sanitizedName = sanitizeHtml(name.trim());
+    const sanitizedEmail = sanitizeHtml(email.trim());
+    const sanitizedMessage = sanitizeHtml(message?.trim() || "No message provided");
+
+    console.log("Sending contact email from:", sanitizedEmail, "name:", sanitizedName);
 
     // Send email using Resend API
     const emailResponse = await fetch("https://api.resend.com/emails", {
@@ -35,14 +85,14 @@ const handler = async (req: Request): Promise<Response> => {
       body: JSON.stringify({
         from: "True Edge Academy <onboarding@resend.dev>",
         to: ["truedgeacademy@gmail.com"],
-        reply_to: email,
-        subject: `New Contact Form Submission from ${name}`,
+        reply_to: email.trim(),
+        subject: `New Contact Form Submission from ${sanitizedName}`,
         html: `
           <h2>New Contact Form Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
+          <p><strong>Name:</strong> ${sanitizedName}</p>
+          <p><strong>Email:</strong> ${sanitizedEmail}</p>
           <p><strong>Message:</strong></p>
-          <p>${message || 'No message provided'}</p>
+          <p>${sanitizedMessage}</p>
           <hr>
           <p style="color: #666; font-size: 12px;">
             This message was sent from the True Edge Academy contact form.
