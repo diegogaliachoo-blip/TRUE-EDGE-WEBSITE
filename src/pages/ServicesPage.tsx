@@ -102,7 +102,7 @@ const ServicesPage = () => {
       
       <main className="container mx-auto px-6 py-24 max-w-6xl">
         <Link 
-          to="/#services" 
+          to="/" 
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
