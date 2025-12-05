@@ -106,7 +106,7 @@ const ServicesPage = () => {
           className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          {language === 'es' ? 'Volver' : 'Back'}
+          {language === 'es' ? 'Volver al Inicio' : 'Back to Home'}
         </Link>
 
         <div className="text-center mb-12">
