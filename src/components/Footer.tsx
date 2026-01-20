@@ -1,5 +1,6 @@
 import { Linkedin, Instagram, Twitter, Send } from "lucide-react";
-
+import { Link } from "react-router-dom";
+import discordLogo from "@/assets/discord-logo.png";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
@@ -16,7 +17,7 @@ const Footer = () => {
             </p>
           </div>
 
-          <div className="flex gap-6">
+          <div className="flex gap-6 items-center">
             <a
               href="https://www.linkedin.com/in/diego-l%C3%B3pez-galiacho-9a850526b/"
               target="_blank"
@@ -53,6 +54,13 @@ const Footer = () => {
             >
               <Send className="h-5 w-5" />
             </a>
+            <Link
+              to="/services"
+              className="text-muted-foreground hover:text-primary transition-colors"
+              aria-label="Discord"
+            >
+              <img src={discordLogo} alt="Discord" className="h-5 w-5 opacity-60 hover:opacity-100 transition-opacity" />
+            </Link>
           </div>
         </div>
       </div>
