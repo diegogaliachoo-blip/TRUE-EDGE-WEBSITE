@@ -100,7 +100,7 @@ const ServicesPage = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <main className="container mx-auto px-6 pt-32 pb-24 max-w-6xl">
+      <main className="container mx-auto px-6 pt-44 pb-24 max-w-6xl">
 
 
         {/* Email Input */}
