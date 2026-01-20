@@ -81,9 +81,9 @@ const Navigation = () => {
           </Link>
           <div className="flex-1 flex justify-end items-start gap-3 pt-2">
             <LanguageSwitcher />
-            <a href="https://discord.gg/your-discord" target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity">
+            <Link to="/services" className="hover:opacity-80 transition-opacity">
               <img src={discordLogo} alt="Discord" className="h-7 w-7" />
-            </a>
+            </Link>
             <a href="https://t.me/your-telegram" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
               <Send size={28} />
             </a>
