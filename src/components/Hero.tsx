@@ -1,15 +1,19 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useNavigate } from "react-router-dom";
 import CandlestickBackground from "./CandlestickBackground";
 
 const Hero = () => {
   const { t } = useLanguage();
-  const navigate = useNavigate();
   
-  const goToServices = () => {
-    navigate('/services');
+  const scrollToServices = () => {
+    const element = document.querySelector("#services");
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
   };
   
   return <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -30,7 +34,7 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
-            <Button onClick={goToServices} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-base group shadow-glow animate-glow">
+            <Button onClick={scrollToServices} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-base group shadow-glow animate-glow">
               {t('hero.cta')}
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
