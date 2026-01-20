@@ -102,13 +102,6 @@ const ServicesPage = () => {
       
       <main className="container mx-auto px-6 py-24 max-w-6xl">
 
-        <div className="text-center mb-12">
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {language === 'es' 
-              ? 'Únete a la comunidad True Edge y comienza tu camino hacia el trading profesional'
-              : 'Join the True Edge community and start your path to professional trading'}
-          </p>
-        </div>
 
         {/* Email Input */}
         <div className="max-w-md mx-auto mb-12">
