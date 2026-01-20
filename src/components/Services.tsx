@@ -2,26 +2,30 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Users, MessageCircle, UserCheck, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const Services = () => {
   const { t, language } = useLanguage();
+  const navigate = useNavigate();
 
   const services = [
     {
       icon: Users,
       titleKey: 'services.skool.title',
       descriptionKey: 'services.skool.description',
+      clickable: false,
     },
     {
       icon: MessageCircle,
       titleKey: 'services.discord.title',
       descriptionKey: 'services.discord.description',
+      clickable: true,
     },
     {
       icon: UserCheck,
       titleKey: 'services.mentorship.title',
       descriptionKey: 'services.mentorship.description',
+      clickable: false,
     },
   ];
 
@@ -41,7 +45,8 @@ const Services = () => {
           {services.map((service, index) => (
             <Card 
               key={index} 
-              className="bg-card border-border hover:border-primary/50 transition-all duration-300 aspect-square flex flex-col"
+              className={`bg-card border-border hover:border-primary/50 transition-all duration-300 aspect-square flex flex-col ${service.clickable ? 'cursor-pointer' : ''}`}
+              onClick={service.clickable ? () => navigate('/services') : undefined}
             >
               <CardHeader className="flex-1 flex flex-col items-center justify-center text-center pt-8">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
