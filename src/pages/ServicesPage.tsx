@@ -103,7 +103,7 @@ const ServicesPage = () => {
       <main className="container mx-auto px-6 py-24 max-w-6xl">
 
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">
+          <h1 className="text-2xl md:text-3xl font-serif font-bold text-foreground mb-3">
             {language === 'es' ? 'Elige Tu Plan' : 'Choose Your Plan'}
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
