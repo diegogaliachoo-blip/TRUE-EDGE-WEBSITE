@@ -101,13 +101,6 @@ const ServicesPage = () => {
       <Navigation />
       
       <main className="container mx-auto px-6 py-24 max-w-6xl">
-        <Link 
-          to="/" 
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {language === 'es' ? 'Volver al Inicio' : 'Back to Home'}
-        </Link>
 
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-4">
