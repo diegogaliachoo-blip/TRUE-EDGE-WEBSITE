@@ -8,6 +8,7 @@ import Index from "./pages/Index";
 import ArticlePage from "./pages/ArticlePage";
 import ServicesPage from "./pages/ServicesPage";
 import PaymentSuccess from "./pages/PaymentSuccess";
+import VideoPage from "./pages/VideoPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
             <Route path="/article/:id" element={<ArticlePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
+            <Route path="/video-analisis" element={<VideoPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

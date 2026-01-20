@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import { Button } from "./ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { Link } from "react-router-dom";
 import inbxOptions from "@/assets/inbx-options.png";
 import inbxStock from "@/assets/inbx-stock.png";
 import work4 from "@/assets/work-3.png";
@@ -178,6 +179,18 @@ const OurWork = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Video Button */}
+        <div className="flex justify-center mt-8">
+          <Link to="/video-analisis">
+            <Button 
+              className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-base font-semibold flex items-center gap-2"
+            >
+              <Play className="h-5 w-5" />
+              {t('ourwork.videoButton')}
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
