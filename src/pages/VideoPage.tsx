@@ -14,7 +14,7 @@ const VideoPage = () => {
       
       <main className="container mx-auto px-4 py-24">
         <div className="max-w-4xl mx-auto">
-          <Link to="/#our-work">
+          <Link to="/">
             <Button variant="ghost" className="mb-6 text-muted-foreground hover:text-foreground">
               <ArrowLeft className="mr-2 h-4 w-4" />
               {language === 'es' ? 'Volver' : 'Back'}
