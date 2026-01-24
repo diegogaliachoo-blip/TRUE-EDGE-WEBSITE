@@ -49,7 +49,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.cta': 'Únete Ahora',
     
     // About
-    'about.title': 'Sobre Mí',
+    'about.title': 'Sobre Nosotros',
     'about.name': 'Diego Galiacho',
     'about.p1': 'Comencé mi trayectoria estudiando finanzas en la Universidad Complutense de Madrid, donde mi pasión por los mercados se transformó en una verdadera obsesión por entender cómo funcionan y cómo generar rentabilidad en ellos. Más adelante, decidí mudarme a Silicon Valley para continuar mis estudios y llevar mi carrera al siguiente nivel.',
     'about.p2': 'Durante el verano pasado, realicé prácticas en ventas institucionales de renta variable en una de las principales empresas de gestión de activos de España, donde reforcé mis habilidades en equity research y profundicé mi conocimiento de Bloomberg, una herramienta esencial para analizar y filtrar flujos inusuales en los mercados.',
@@ -171,7 +171,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.cta': 'Join Now',
     
     // About
-    'about.title': 'About Me',
+    'about.title': 'About Us',
     'about.name': 'Diego Galiacho',
     'about.p1': 'I started my journey studying finance at the Complutense University of Madrid, where my passion for markets turned into a real obsession to understand how markets work and how to profit from them. Later, I made the decision to move to Silicon Valley to continue my studies and take my career to the next level.',
     'about.p2': 'During this last summer, I had an internship in institutional equity sales at one of the leading asset management firms in Spain, where I strengthened my equity research skills and reinforced my Bloomberg knowledge—one of the essential tools we use for analyzing and filtering unusual flow in the markets.',
