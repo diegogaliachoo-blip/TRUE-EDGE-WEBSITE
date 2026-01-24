@@ -18,70 +18,119 @@ const About = () => {
           </h2>
         </div>
 
-        <div className="max-w-6xl mx-auto mb-8">
-          {/* About Me Card */}
+        <div className="max-w-6xl mx-auto mb-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Diego's Card */}
           <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
             <CardContent className="p-6 md:p-8">
               <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
                 {t('about.name')}
               </h3>
                   
-                  <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
-                    <p>{t('about.p1')}</p>
-                    <p>{t('about.p2')}</p>
-                    <p>{t('about.p3')}</p>
-                    <p>{t('about.p4')}</p>
-                  </div>
+              <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
+                <p>{t('about.p1')}</p>
+                <p>{t('about.p2')}</p>
+                <p>{t('about.p3')}</p>
+                <p>{t('about.p4')}</p>
+              </div>
                   
-                  <div className="mt-6 flex gap-4">
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="border-primary/50 hover:bg-primary/10 hover:border-primary"
-                      asChild
-                    >
-                      <a
-                        href="https://www.linkedin.com/in/diego-l%C3%B3pez-galiacho-9a850526b/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="LinkedIn"
-                      >
-                        <Linkedin className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
-                      </a>
-                    </Button>
-                    
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="border-primary/50 hover:bg-primary/10 hover:border-primary"
-                      asChild
-                    >
-                      <a
-                        href="https://www.instagram.com/tradingthedge?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram"
-                      >
-                        <Instagram className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
-                      </a>
-                    </Button>
-                    
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      className="border-primary/50 hover:bg-primary/10 hover:border-primary"
-                      asChild
-                    >
-                      <a
-                        href="https://x.com/Diegofx_10"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="X (Twitter)"
-                      >
-                        <Twitter className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
-                      </a>
-                    </Button>
-                  </div>
+              <div className="mt-6 flex gap-4">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="border-primary/50 hover:bg-primary/10 hover:border-primary"
+                  asChild
+                >
+                  <a
+                    href="https://www.linkedin.com/in/diego-l%C3%B3pez-galiacho-9a850526b/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                  </a>
+                </Button>
+                
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="border-primary/50 hover:bg-primary/10 hover:border-primary"
+                  asChild
+                >
+                  <a
+                    href="https://www.instagram.com/tradingthedge?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                  >
+                    <Instagram className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                  </a>
+                </Button>
+                
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="border-primary/50 hover:bg-primary/10 hover:border-primary"
+                  asChild
+                >
+                  <a
+                    href="https://x.com/Diegofx_10"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="X (Twitter)"
+                  >
+                    <Twitter className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                  </a>
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Enrique's Card */}
+          <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
+            <CardContent className="p-6 md:p-8">
+              <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
+                Enrique Montanchez
+              </h3>
+                  
+              <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
+                <p>{t('about.enrique.p1')}</p>
+                <p>{t('about.enrique.p2')}</p>
+                <p>{t('about.enrique.p3')}</p>
+              </div>
+                  
+              <div className="mt-6 flex gap-4">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="border-primary/50 hover:bg-primary/10 hover:border-primary"
+                  asChild
+                >
+                  <a
+                    href="https://www.linkedin.com/in/enrique-m-a9334852/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn"
+                  >
+                    <Linkedin className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                  </a>
+                </Button>
+                
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="border-primary/50 hover:bg-primary/10 hover:border-primary"
+                  asChild
+                >
+                  <a
+                    href="https://www.instagram.com/ctc.desk/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                  >
+                    <Instagram className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                  </a>
+                </Button>
+              </div>
             </CardContent>
           </Card>
         </div>
