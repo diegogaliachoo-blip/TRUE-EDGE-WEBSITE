@@ -89,7 +89,7 @@ const About = () => {
           <Card className="bg-gradient-card border-primary/30 shadow-glow overflow-hidden">
             <CardContent className="p-6 md:p-8">
               <h3 className="text-2xl font-display font-semibold text-foreground mb-4">
-                Enrique Montanchez
+                Enrique Montánchez
               </h3>
                   
               <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
