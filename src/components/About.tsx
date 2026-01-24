@@ -8,7 +8,7 @@ import smbLogo from "@/assets/smb-logo.png";
 import cfaLogo from "@/assets/cfa-logo.png";
 
 const About = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   return (
     <section id="about" className="py-12 bg-gradient-to-b from-background to-card/30">
       <div className="container mx-auto px-6">
@@ -188,7 +188,7 @@ const About = () => {
               </div>
               <div className="min-h-[80px] flex flex-col items-center justify-center text-center">
                 <p className="text-sm font-medium text-foreground/90 leading-snug mb-1">
-                  Preparing for CFA Level 1
+                  {language === 'es' ? 'Candidato a Nivel 1' : 'CFA Level 1 Candidate'}
                 </p>
                 <p className="text-xs text-foreground/60">CFA Institute</p>
               </div>
