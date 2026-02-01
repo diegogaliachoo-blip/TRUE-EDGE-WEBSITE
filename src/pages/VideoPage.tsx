@@ -1,19 +1,48 @@
+import { useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Play } from "lucide-react";
 import { Link } from "react-router-dom";
+
+const videos = [
+  {
+    id: "iron-condor",
+    title: "Iron Condor 0DTE",
+    description: "Estrategia de opciones con vencimiento el mismo día",
+    videoId: "YOUR_VIDEO_ID_1", // Replace with actual YouTube ID
+  },
+  {
+    id: "cobre",
+    title: "Trade al Cobre con Opciones",
+    description: "Análisis y operativa con opciones sobre cobre",
+    videoId: "YOUR_VIDEO_ID_2", // Replace with actual YouTube ID
+  },
+  {
+    id: "oro-gamma",
+    title: "Posición Bajista contra el Oro",
+    description: "Monetizada con el gamma squeeze del 30 de enero",
+    videoId: "YOUR_VIDEO_ID_3", // Replace with actual YouTube ID
+  },
+  {
+    id: "resultados",
+    title: "Estrategia de Resultados",
+    description: "Operativa en torno a reportes de ganancias",
+    videoId: "YOUR_VIDEO_ID_4", // Replace with actual YouTube ID
+  },
+];
 
 const VideoPage = () => {
   const { language } = useLanguage();
+  const [selectedVideo, setSelectedVideo] = useState(videos[0]);
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
       
       <main className="container mx-auto px-4 py-24">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-6xl mx-auto">
           <Link to="/">
             <Button variant="ghost" className="mb-6 text-muted-foreground hover:text-foreground">
               <ArrowLeft className="mr-2 h-4 w-4" />
@@ -29,20 +58,55 @@ const VideoPage = () => {
           
           <p className="text-muted-foreground text-center mb-8">
             {language === 'es'
-              ? 'Descubre cómo analizamos el mercado y detectamos oportunidades de opciones.'
-              : 'Discover how we analyze the market and detect options opportunities.'}
+              ? 'Selecciona un video para ver nuestro análisis de mercado.'
+              : 'Select a video to watch our market analysis.'}
           </p>
+
+          {/* Video Selection Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            {videos.map((video) => (
+              <button
+                key={video.id}
+                onClick={() => setSelectedVideo(video)}
+                className={`p-4 rounded-xl border text-left transition-all duration-300 ${
+                  selectedVideo.id === video.id
+                    ? 'bg-primary/20 border-primary shadow-lg shadow-primary/20'
+                    : 'bg-card/50 border-primary/10 hover:bg-card/80 hover:border-primary/30'
+                }`}
+              >
+                <div className="flex items-center gap-2 mb-2">
+                  <Play className={`h-4 w-4 ${selectedVideo.id === video.id ? 'text-primary' : 'text-muted-foreground'}`} />
+                  <span className={`font-semibold text-sm ${selectedVideo.id === video.id ? 'text-primary' : 'text-foreground'}`}>
+                    {video.title}
+                  </span>
+                </div>
+                <p className="text-xs text-muted-foreground line-clamp-2">
+                  {video.description}
+                </p>
+              </button>
+            ))}
+          </div>
+
+          {/* Selected Video Title */}
+          <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-4 text-center">
+            {selectedVideo.title}
+          </h2>
           
+          {/* Video Player */}
           <div className="aspect-video w-full rounded-xl overflow-hidden bg-card/50 border border-primary/10 shadow-xl">
-            {/* Replace the src with your actual YouTube embed URL */}
             <iframe
               className="w-full h-full"
-              src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-              title="True Edge Analysis Video"
+              src={`https://www.youtube.com/embed/${selectedVideo.videoId}`}
+              title={selectedVideo.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
           </div>
+
+          {/* Video Description */}
+          <p className="text-muted-foreground text-center mt-4">
+            {selectedVideo.description}
+          </p>
         </div>
       </main>
       
