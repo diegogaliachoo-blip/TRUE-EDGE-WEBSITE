@@ -10,7 +10,7 @@ import work4 from "@/assets/work-3.png";
 import work5 from "@/assets/work-4.png";
 
 const OurWork = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [isPaused, setIsPaused] = useState(false);
   
   // INBX Carousel
@@ -181,17 +181,19 @@ const OurWork = () => {
           </div>
         </div>
 
-        {/* Video Button */}
-        <div className="flex justify-center mt-8">
-          <Link to="/video-analisis">
-            <Button 
-              className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-base font-semibold flex items-center gap-2"
-            >
-              <Play className="h-5 w-5" />
-              {t('ourwork.videoButton')}
-            </Button>
-          </Link>
-        </div>
+        {/* Video Button - Only show in Spanish */}
+        {language === 'es' && (
+          <div className="flex justify-center mt-8">
+            <Link to="/video-analisis">
+              <Button 
+                className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-base font-semibold flex items-center gap-2"
+              >
+                <Play className="h-5 w-5" />
+                {t('ourwork.videoButton')}
+              </Button>
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );
