@@ -25,8 +25,8 @@ const videos = [
     id: "oro-gamma",
     title: "Posición Bajista contra el Oro",
     description: "Monetizada con el gamma squeeze del 30 de enero",
-    videoSrc: "YOUR_VIDEO_ID_3", // Replace with actual YouTube ID
-    isLocal: false,
+    videoSrc: "/videos/posicion-bajista-oro.mp4",
+    isLocal: true,
   },
   {
     id: "resultados",
