@@ -18,8 +18,8 @@ const videos = [
     id: "cobre",
     title: "Trade al Cobre con Opciones",
     description: "Análisis y operativa con opciones sobre cobre",
-    videoSrc: "YOUR_VIDEO_ID_2", // Replace with actual YouTube ID
-    isLocal: false,
+    videoSrc: "/videos/trade-cobre-opciones.mp4",
+    isLocal: true,
   },
   {
     id: "oro-gamma",
