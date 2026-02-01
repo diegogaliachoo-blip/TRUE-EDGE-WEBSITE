@@ -166,7 +166,7 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Hero
     'hero.title': 'TRUE EDGE ACADEMY',
-    'hero.subtitle': 'Master Options | Decode Flow',
+    'hero.subtitle': 'Master Trading with Deep Research Insights',
     'hero.description': 'Specialize in options trading with True Edge Academy. Learn to profit in bullish, bearish, and stagnant markets through advanced strategies. Understand how to read unusual options flow, detect institutional volume, and trade with data-driven confidence.',
     'hero.cta': 'Join Now',
     
