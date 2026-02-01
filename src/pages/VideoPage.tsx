@@ -11,25 +11,29 @@ const videos = [
     id: "iron-condor",
     title: "Iron Condor 0DTE",
     description: "Estrategia de opciones con vencimiento el mismo día",
-    videoId: "YOUR_VIDEO_ID_1", // Replace with actual YouTube ID
+    videoSrc: "/videos/iron-condor-0dte.mp4",
+    isLocal: true,
   },
   {
     id: "cobre",
     title: "Trade al Cobre con Opciones",
     description: "Análisis y operativa con opciones sobre cobre",
-    videoId: "YOUR_VIDEO_ID_2", // Replace with actual YouTube ID
+    videoSrc: "YOUR_VIDEO_ID_2", // Replace with actual YouTube ID
+    isLocal: false,
   },
   {
     id: "oro-gamma",
     title: "Posición Bajista contra el Oro",
     description: "Monetizada con el gamma squeeze del 30 de enero",
-    videoId: "YOUR_VIDEO_ID_3", // Replace with actual YouTube ID
+    videoSrc: "YOUR_VIDEO_ID_3", // Replace with actual YouTube ID
+    isLocal: false,
   },
   {
     id: "resultados",
     title: "Estrategia de Resultados",
     description: "Operativa en torno a reportes de ganancias",
-    videoId: "YOUR_VIDEO_ID_4", // Replace with actual YouTube ID
+    videoSrc: "YOUR_VIDEO_ID_4", // Replace with actual YouTube ID
+    isLocal: false,
   },
 ];
 
@@ -94,13 +98,22 @@ const VideoPage = () => {
           
           {/* Video Player */}
           <div className="aspect-video w-full rounded-xl overflow-hidden bg-card/50 border border-primary/10 shadow-xl">
-            <iframe
-              className="w-full h-full"
-              src={`https://www.youtube.com/embed/${selectedVideo.videoId}`}
-              title={selectedVideo.title}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
+            {selectedVideo.isLocal ? (
+              <video
+                className="w-full h-full"
+                src={selectedVideo.videoSrc}
+                title={selectedVideo.title}
+                controls
+              />
+            ) : (
+              <iframe
+                className="w-full h-full"
+                src={`https://www.youtube.com/embed/${selectedVideo.videoSrc}`}
+                title={selectedVideo.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            )}
           </div>
 
           {/* Video Description */}
