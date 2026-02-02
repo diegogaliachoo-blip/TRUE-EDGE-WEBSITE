@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Calendar, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -137,6 +138,11 @@ const ArticlePage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { language } = useLanguage();
+  
+  // Scroll to top when article opens
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
   
   const article = id ? articles[id as keyof typeof articles] : null;
   const translatedContent = id && articleContent[language] && articleContent[language][id] 
