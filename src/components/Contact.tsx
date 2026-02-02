@@ -243,7 +243,7 @@ const Contact = () => {
                     asChild
                   >
                     <a
-                      href="https://www.youtube.com/channel/UCHJWu0kJ2OqPZV-fkw72gYA"
+                      href="https://www.youtube.com/@TrueEdgeInsights"
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="YouTube"
