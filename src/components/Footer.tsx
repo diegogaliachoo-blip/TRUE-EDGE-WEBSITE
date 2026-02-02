@@ -46,7 +46,7 @@ const Footer = () => {
               <Twitter className="h-5 w-5" />
             </a>
             <a
-              href="https://t.me/+Jw_qsew2qfBkZjQ0"
+              href="https://web.telegram.org/k/#@fcmeurope"
               target="_blank"
               rel="noopener noreferrer"
               className="text-muted-foreground hover:text-primary transition-colors"
