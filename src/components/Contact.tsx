@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Linkedin, Instagram, Twitter, Send, Mail } from "lucide-react";
+import { Linkedin, Instagram, Twitter, Send, Mail, Youtube } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -233,6 +233,22 @@ const Contact = () => {
                       aria-label="X (Twitter)"
                     >
                       <Twitter className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                    </a>
+                  </Button>
+                  
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
+                    asChild
+                  >
+                    <a
+                      href="https://www.youtube.com/channel/UCHJWu0kJ2OqPZV-fkw72gYA"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="YouTube"
+                    >
+                      <Youtube className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
                     </a>
                   </Button>
                   
