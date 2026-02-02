@@ -95,7 +95,7 @@ const translations: Record<Language, Record<string, string>> = {
     
     // Insights
     'insights.title': 'True Edge Insights',
-    'insights.subtitle': 'Análisis Diario del Mercado y Perspectivas Expertas de Trading',
+    'insights.subtitle': 'Artículos para entender de forma básica las opciones',
     'insights.article1.title': '¿Qué son las Opciones? Entendiendo los Contratos Call y Put',
     'insights.article1.description': 'Una introducción completa a las opciones, explicando cómo funcionan los contratos Call y Put y cómo los traders los usan para especular o protegerse en los mercados financieros.',
     'insights.article2.title': 'Las Greeks: Dominando el Riesgo y la Sensibilidad en el Trading de Opciones',
