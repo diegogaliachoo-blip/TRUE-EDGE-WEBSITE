@@ -37,7 +37,7 @@ const SpanishPromoPopup = () => {
     setIsVisible(false);
     sessionStorage.setItem('promo-popup-dismissed', 'true');
     
-    const element = document.querySelector("#ourwork");
+    const element = document.querySelector("#our-work");
     if (element) {
       element.scrollIntoView({
         behavior: "smooth",
