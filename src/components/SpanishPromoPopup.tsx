@@ -22,17 +22,21 @@ const SpanishPromoPopup = () => {
     return () => clearTimeout(timer);
   }, [language]);
 
-  // Hide popup when user scrolls
+  // Hide popup when user scrolls down, show when scrolls back up
   useEffect(() => {
+    if (language !== 'es') return;
+
     const handleScroll = () => {
       if (window.scrollY > 100) {
         setIsVisible(false);
+      } else {
+        setIsVisible(true);
       }
     };
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [language]);
 
   const handleClose = () => {
     setIsVisible(false);
