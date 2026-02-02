@@ -94,6 +94,10 @@ export default {
           "0%": { transform: "translateX(-100%)" },
           "100%": { transform: "translateX(0)" },
         },
+        "slide-in-left": {
+          "0%": { opacity: "0", transform: "translateX(-100%)" },
+          "100%": { opacity: "1", transform: "translateX(0)" },
+        },
         "glow": {
           "0%, 100%": { boxShadow: "0 0 20px hsl(210 100% 56% / 0.3)" },
           "50%": { boxShadow: "0 0 40px hsl(210 100% 56% / 0.6)" },
@@ -113,6 +117,7 @@ export default {
         "fade-in": "fade-in 0.6s ease-out",
         "fade-in-up": "fade-in-up 0.8s ease-out",
         "slide-in": "slide-in 0.5s ease-out",
+        "slide-in-left": "slide-in-left 0.4s ease-out",
         "glow": "glow 3s ease-in-out infinite",
         "float": "float 3s ease-in-out infinite",
         "candlestick": "candlestick 4s ease-in-out infinite",

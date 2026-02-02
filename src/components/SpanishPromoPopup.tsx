@@ -49,52 +49,39 @@ const SpanishPromoPopup = () => {
   if (!isVisible || language !== 'es') return null;
 
   return (
-    <>
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 animate-fade-in"
-        onClick={handleClose}
-      />
-      
-      {/* Popup */}
-      <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-md animate-scale-in">
-        <div className="relative bg-gradient-to-br from-card via-card to-primary/10 rounded-2xl border border-primary/30 p-6 md:p-8 shadow-2xl shadow-primary/20">
-          {/* Close Button */}
-          <button
-            onClick={handleClose}
-            className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors"
-            aria-label="Cerrar"
-          >
-            <X className="h-5 w-5" />
-          </button>
+    <div className="fixed bottom-4 left-4 z-50 w-72 animate-slide-in-left">
+      <div className="relative bg-card/95 backdrop-blur-sm rounded-xl border border-primary/30 p-4 shadow-lg shadow-primary/10">
+        {/* Close Button */}
+        <button
+          onClick={handleClose}
+          className="absolute top-2 right-2 text-muted-foreground hover:text-foreground transition-colors"
+          aria-label="Cerrar"
+        >
+          <X className="h-4 w-4" />
+        </button>
 
-          {/* Content */}
-          <div className="text-center">
-            <div className="flex justify-center mb-4">
-              <div className="bg-primary/20 rounded-full p-4">
-                <Play className="h-8 w-8 text-primary" />
-              </div>
-            </div>
-            
-            <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3">
+        {/* Content */}
+        <div className="flex items-start gap-3">
+          <div className="bg-primary/20 rounded-full p-2 shrink-0">
+            <Play className="h-4 w-4 text-primary" />
+          </div>
+          
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-medium text-foreground mb-2">
               ¿Quieres ver cómo operamos?
-            </h3>
-            
-            <p className="text-muted-foreground mb-6">
-              Descubre ejemplos reales de nuestras operaciones y análisis de mercado compartidos con la comunidad.
             </p>
             
             <Button 
               onClick={handleCTA}
-              size="lg" 
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-semibold shadow-glow animate-glow"
+              size="sm" 
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold"
             >
               ¡Míralo Ya!
             </Button>
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
