@@ -124,7 +124,7 @@ const translations: Record<Language, Record<string, string>> = {
     'ourwork.trade2.flow': 'Qué pasó: El 2 de octubre, nuestros analistas identificaron una inversión institucional de $233K en Critical Metals (CRML). Se trataba de una posición a largo plazo, un 30% fuera del dinero y con vencimiento en febrero de 2026. Esta apuesta inusualmente agresiva reflejaba convicción temprana sobre un futuro impulso alcista.',
     'ourwork.trade2.outcome': 'Resultado: El 13 de octubre, la administración Trump anunció una inversión significativa en metales estratégicos, confirmando el flujo inusual. La acción cerró en $29 y cerramos nuestra posición el 14 de octubre con un premium de $8.00, logrando un retorno extraordinario del +344.4% sobre las primas.',
     'ourwork.trade2.lesson': 'Lección clave: Observar flujos institucionales grandes y de largo plazo permite anticiparse a catalizadores que mueven significativamente el mercado, obteniendo ventajas antes que el resto de los traders.',
-    'ourwork.videoButton': 'Mira un Video de Análisis Clásico de True Edge',
+    'ourwork.videoButton': 'Mira los Videos de Análisis Clásicos de True Edge',
     
     // Portfolio Performance
     'portfolio.title': 'Portfolio Growth — Operaciones de Octubre de 2025',
