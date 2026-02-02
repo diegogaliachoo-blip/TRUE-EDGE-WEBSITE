@@ -14,12 +14,6 @@ const SpanishPromoPopup = () => {
       return;
     }
 
-    // Check if already dismissed in this session
-    const dismissed = sessionStorage.getItem('promo-popup-dismissed');
-    if (dismissed) {
-      return;
-    }
-
     // Show popup after 2 seconds
     const timer = setTimeout(() => {
       setIsVisible(true);
@@ -30,12 +24,10 @@ const SpanishPromoPopup = () => {
 
   const handleClose = () => {
     setIsVisible(false);
-    sessionStorage.setItem('promo-popup-dismissed', 'true');
   };
 
   const handleCTA = () => {
     setIsVisible(false);
-    sessionStorage.setItem('promo-popup-dismissed', 'true');
     
     const element = document.querySelector("#our-work");
     if (element) {
