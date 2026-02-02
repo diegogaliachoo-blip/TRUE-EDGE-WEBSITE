@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { MessageCircle, Users, UserCheck, ArrowLeft, Check } from "lucide-react";
+import { MessageCircle, UserCheck, ArrowLeft, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -27,32 +27,17 @@ const SERVICES = [
     }
   },
   {
-    id: "skool",
-    icon: Users,
-    priceId: "price_1SaqTJ9zjHapEJqJQBoRQzRu",
-    price: 75,
-    titleEn: "Skool + Discord",
-    titleEs: "Skool + Discord",
-    descriptionEn: "Complete curriculum plus Discord access",
-    descriptionEs: "Currículum completo más acceso a Discord",
-    features: {
-      en: ["Step-by-step curriculum", "All Discord benefits", "Structured learning path", "Course materials"],
-      es: ["Currículum paso a paso", "Todos los beneficios de Discord", "Ruta de aprendizaje estructurada", "Materiales del curso"]
-    },
-    popular: true
-  },
-  {
     id: "mentorship",
     icon: UserCheck,
-    priceId: null, // No Stripe checkout for mentorship
+    priceId: null,
     price: null,
     titleEn: "1:1 Mentorship",
     titleEs: "Mentoría 1:1",
     descriptionEn: "Personalized coaching with expert mentors",
     descriptionEs: "Coaching personalizado con mentores expertos",
     features: {
-      en: ["Personal mentor", "Custom trading plan", "Weekly 1:1 calls", "Priority support", "All Skool + Discord benefits"],
-      es: ["Mentor personal", "Plan de trading personalizado", "Llamadas 1:1 semanales", "Soporte prioritario", "Todos los beneficios de Skool + Discord"]
+      en: ["Personal mentor", "Custom trading plan", "Weekly 1:1 calls", "Priority support", "All Discord benefits"],
+      es: ["Mentor personal", "Plan de trading personalizado", "Llamadas 1:1 semanales", "Soporte prioritario", "Todos los beneficios de Discord"]
     },
     isContact: true
   }
@@ -120,19 +105,12 @@ const ServicesPage = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {SERVICES.map((service) => (
             <Card 
               key={service.id}
-              className={`bg-card border-border hover:border-primary/50 transition-all duration-300 relative ${
-                service.popular ? 'ring-2 ring-primary' : ''
-              }`}
-            >
-              {service.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-4 py-1 rounded-full text-sm font-medium">
-                  {language === 'es' ? 'Más Popular' : 'Most Popular'}
-                </div>
-              )}
+              className="bg-card border-border hover:border-primary/50 transition-all duration-300 relative"
+>
               
               <CardHeader className="text-center pt-8">
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
