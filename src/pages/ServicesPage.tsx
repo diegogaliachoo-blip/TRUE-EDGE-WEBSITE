@@ -44,8 +44,8 @@ const SERVICES = [
   {
     id: "mentorship",
     icon: UserCheck,
-    priceId: "price_1SaqTc9zjHapEJqJhXSvLkMt",
-    price: 300,
+    priceId: null, // No Stripe checkout for mentorship
+    price: null,
     titleEn: "1:1 Mentorship",
     titleEs: "Mentoría 1:1",
     descriptionEn: "Personalized coaching with expert mentors",
@@ -53,7 +53,8 @@ const SERVICES = [
     features: {
       en: ["Personal mentor", "Custom trading plan", "Weekly 1:1 calls", "Priority support", "All Skool + Discord benefits"],
       es: ["Mentor personal", "Plan de trading personalizado", "Llamadas 1:1 semanales", "Soporte prioritario", "Todos los beneficios de Skool + Discord"]
-    }
+    },
+    isContact: true
   }
 ];
 
@@ -140,10 +141,12 @@ const ServicesPage = () => {
                 <CardTitle className="text-2xl font-serif text-foreground">
                   {language === 'es' ? service.titleEs : service.titleEn}
                 </CardTitle>
-                <div className="mt-4">
-                  <span className="text-4xl font-bold text-foreground">${service.price}</span>
-                  <span className="text-muted-foreground">/{language === 'es' ? 'mes' : 'mo'}</span>
-                </div>
+                {service.price !== null && (
+                  <div className="mt-4">
+                    <span className="text-4xl font-bold text-foreground">${service.price}</span>
+                    <span className="text-muted-foreground">/{language === 'es' ? 'mes' : 'mo'}</span>
+                  </div>
+                )}
               </CardHeader>
               
               <CardContent className="pb-8">
@@ -160,16 +163,26 @@ const ServicesPage = () => {
                   ))}
                 </ul>
                 
-                <Button
-                  onClick={() => handleCheckout(service.priceId)}
-                  disabled={loading}
-                  className="w-full bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white"
-                  size="lg"
-                >
-                  {loading && selectedService === service.priceId
-                    ? (language === 'es' ? 'Procesando...' : 'Processing...')
-                    : (language === 'es' ? 'Suscribirse' : 'Subscribe')}
-                </Button>
+                {service.isContact ? (
+                  <Button
+                    onClick={() => window.open('https://calendly.com/trueedgeacademy', '_blank')}
+                    className="w-full bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white"
+                    size="lg"
+                  >
+                    {language === 'es' ? 'Contactar' : 'Contact'}
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={() => handleCheckout(service.priceId!)}
+                    disabled={loading}
+                    className="w-full bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white"
+                    size="lg"
+                  >
+                    {loading && selectedService === service.priceId
+                      ? (language === 'es' ? 'Procesando...' : 'Processing...')
+                      : (language === 'es' ? 'Suscribirse' : 'Subscribe')}
+                  </Button>
+                )}
               </CardContent>
             </Card>
           ))}
