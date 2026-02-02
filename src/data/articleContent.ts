@@ -3,7 +3,7 @@ export const articleContent = {
     "1": {
     title: "¿Qué son las Opciones? Entendiendo los Contratos Call y Put en el Trading",
     author: "Diego Galiacho",
-    backButton: "← Volver a Insights",
+    backButton: "Volver a Insights",
     content: `
       <h2>Opciones Call sobre Acciones</h2>
       
