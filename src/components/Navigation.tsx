@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Send } from "lucide-react";
+import { Menu, X, Send, Youtube } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -84,6 +84,9 @@ const Navigation = () => {
             <Link to="/services" className="hover:opacity-80 transition-opacity">
               <img src={discordLogo} alt="Discord" className="h-7 w-7" />
             </Link>
+            <a href="https://www.youtube.com/channel/UCHJWu0kJ2OqPZV-fkw72gYA" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+              <Youtube size={28} />
+            </a>
             <a href="https://t.me/+Jw_qsew2qfBkZjQ0" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
               <Send size={28} />
             </a>
