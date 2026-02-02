@@ -11,12 +11,16 @@ import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 
+// NOTA: Guardar para cuando el plan sea de pago
+// const DISCORD_PRICE_ID = "price_1SaqSf9zjHapEJqJAb0h4PBh";
+// const DISCORD_PRICE = 50;
+
 const SERVICES = [
   {
     id: "discord",
     icon: MessageCircle,
-    priceId: "price_1SaqSf9zjHapEJqJAb0h4PBh",
-    price: 50,
+    priceId: null, // Temporalmente gratis
+    price: null, // Temporalmente gratis
     titleEn: "Discord Community",
     titleEs: "Comunidad Discord",
     descriptionEn: "Daily signals, analysis, and live Q&A from analysts",
@@ -24,7 +28,9 @@ const SERVICES = [
     features: {
       en: ["Daily market signals", "Real-time analysis", "Live Q&A sessions", "Community chat", "Webinars", "Educational content: books and videos"],
       es: ["Señales diarias del mercado", "Análisis en tiempo real", "Sesiones Q&A en vivo", "Chat comunitario", "Webinars", "Contenido educativo: libros y videos"]
-    }
+    },
+    isFreeDiscord: true,
+    discordLink: "https://discord.gg/6zSTzr5K"
   },
   {
     id: "mentorship",
@@ -119,6 +125,18 @@ const ServicesPage = () => {
                 <CardTitle className="text-2xl font-serif text-foreground">
                   {language === 'es' ? service.titleEs : service.titleEn}
                 </CardTitle>
+{service.isFreeDiscord && (
+                  <div className="mt-4">
+                    <span className="text-lg font-semibold text-primary">
+                      {language === 'es' ? '¡Gratis temporalmente!' : 'Temporarily Free!'}
+                    </span>
+                    <p className="text-sm text-muted-foreground mt-2 max-w-xs mx-auto">
+                      {language === 'es' 
+                        ? 'Únete ya y recibe un descuento vitalicio cuando el plan sea de pago' 
+                        : 'Join now and get a lifetime discount when the plan becomes paid'}
+                    </p>
+                  </div>
+                )}
                 {service.price !== null && (
                   <div className="mt-4">
                     <span className="text-4xl font-bold text-foreground">${service.price}</span>
@@ -141,7 +159,7 @@ const ServicesPage = () => {
                   ))}
                 </ul>
                 
-                {service.isContact ? (
+{service.isContact ? (
                   <Button
                     onClick={() => window.open('https://calendly.com/truedgeacademy/30min', '_blank')}
                     className="w-full bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white"
@@ -149,7 +167,27 @@ const ServicesPage = () => {
                   >
                     {language === 'es' ? 'Contactar' : 'Contact'}
                   </Button>
+                ) : service.isFreeDiscord ? (
+                  <Button
+                    onClick={() => window.open(service.discordLink, '_blank')}
+                    className="w-full bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white"
+                    size="lg"
+                  >
+                    {language === 'es' ? 'Unirse Gratis' : 'Join Free'}
+                  </Button>
                 ) : (
+                  /* NOTA: Código de pago guardado para cuando el plan sea de pago
+                  <Button
+                    onClick={() => handleCheckout(service.priceId!)}
+                    disabled={loading}
+                    className="w-full bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white"
+                    size="lg"
+                  >
+                    {loading && selectedService === service.priceId
+                      ? (language === 'es' ? 'Procesando...' : 'Processing...')
+                      : (language === 'es' ? 'Suscribirse' : 'Subscribe')}
+                  </Button>
+                  */
                   <Button
                     onClick={() => handleCheckout(service.priceId!)}
                     disabled={loading}
