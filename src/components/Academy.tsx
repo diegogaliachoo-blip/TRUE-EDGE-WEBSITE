@@ -1,8 +1,9 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { TrendingUp, Target, BookOpen, Users, ArrowRight, Sparkles } from "lucide-react";
+import { TrendingUp, Target, BookOpen, Users, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useNavigate } from "react-router-dom";
+
 const features = [{
   icon: TrendingUp,
   titleKey: "academy.feature1.title",
@@ -20,18 +21,10 @@ const features = [{
   titleKey: "academy.feature4.title",
   descriptionKey: "academy.feature4.description"
 }];
+
 const Academy = () => {
-  const { t } = useLanguage();
-  
-  const scrollToContact = () => {
-    const element = document.querySelector("#contact");
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
-  };
+  const { t, language } = useLanguage();
+  const navigate = useNavigate();
   
   return <section id="academy" className="py-12 bg-gradient-to-b from-card/30 to-background">
       <div className="container mx-auto px-6">
@@ -82,13 +75,8 @@ const Academy = () => {
         </div>
 
         <div className="flex flex-col gap-4 justify-center items-center pt-8">
-          <Badge className="bg-primary/20 text-primary border-primary/50 px-4 py-2 text-sm md:text-base animate-pulse">
-            <Sparkles className="w-4 h-4 mr-2" />
-            50% OFF Inauguration Special - Limited Time Only!
-          </Badge>
-          
-          <Button onClick={scrollToContact} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-base group shadow-glow animate-glow">
-            Join Now
+          <Button onClick={() => navigate('/services')} size="lg" className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white px-6 py-4 text-base group shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg">
+            {language === 'es' ? 'Únete Ya' : 'Join Now'}
             <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>
         </div>
