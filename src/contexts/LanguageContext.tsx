@@ -45,7 +45,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Hero
     'hero.title': 'TRUE EDGE ACADEMY',
     'hero.subtitle': 'Domina las Opciones | Decodifica el Flujo',
-    'hero.description': 'Domina el trading de opciones con True Edge Academy. Aprende a identificar oportunidades reales donde otros solo ven ruido. Descubre cómo leer el volumen inusual y detectar la huella del dinero institucional para anticiparte al mercado. Diseña estrategias que te permitan ganar en entornos alcistas, bajistas o laterales, y aprende a operar como los traders profesionales.',
+    'hero.description': 'True Edge Academy se centra en el análisis del volumen inusual en opciones, la lectura del posicionamiento institucional dentro de las cadenas y la construcción de estrategias adaptables a distintos regímenes de mercado, con un enfoque profesional y basado en probabilidad.',
     'hero.cta': 'Únete Ahora',
     
     // About
