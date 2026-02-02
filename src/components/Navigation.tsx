@@ -84,7 +84,7 @@ const Navigation = () => {
             <Link to="/services" className="hover:opacity-80 transition-opacity">
               <img src={discordLogo} alt="Discord" className="h-7 w-7" />
             </Link>
-            <a href="https://www.youtube.com/channel/UCHJWu0kJ2OqPZV-fkw72gYA" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+            <a href="https://www.youtube.com/@TrueEdgeInsights" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
               <Youtube size={28} />
             </a>
             <a href="https://t.me/+Jw_qsew2qfBkZjQ0" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
