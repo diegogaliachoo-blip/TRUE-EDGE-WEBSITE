@@ -96,7 +96,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Insights
     'insights.title': 'True Edge Insights',
     'insights.subtitle': 'Análisis Diario del Mercado y Perspectivas Expertas de Trading',
-    'insights.article1.title': '¿Qué son las Opciones? Entendiendo los Contratos Call y Put en el Trading',
+    'insights.article1.title': '¿Qué son las Opciones? Entendiendo los Contratos Call y Put',
     'insights.article1.description': 'Una introducción completa a las opciones, explicando cómo funcionan los contratos Call y Put y cómo los traders los usan para especular o protegerse en los mercados financieros.',
     'insights.article2.title': 'Las Greeks: Dominando el Riesgo y la Sensibilidad en el Trading de Opciones',
     'insights.article2.description': 'Descubre cómo Delta, Gamma, Theta, Vega y Rho definen el comportamiento de tus opciones — y cómo los profesionales los usan para controlar el riesgo y el timing.',
@@ -218,7 +218,7 @@ const translations: Record<Language, Record<string, string>> = {
     // Insights
     'insights.title': 'True Edge Insights',
     'insights.subtitle': 'Expert knowledge to elevate your trading',
-    'insights.article1.title': 'What Are Options? Understanding Call and Put Contracts in Trading',
+    'insights.article1.title': 'What Are Options? Understanding Call and Put Contracts',
     'insights.article1.description': 'A complete introduction to options, explaining how Call and Put contracts work and how traders use them to speculate or hedge in financial markets.',
     'insights.article2.title': 'The Greeks: Mastering Risk and Sensitivity in Options Trading',
     'insights.article2.description': 'Discover how Delta, Gamma, Theta, Vega, and Rho define your option\'s behavior — and how professionals use them to control risk and timing.',
