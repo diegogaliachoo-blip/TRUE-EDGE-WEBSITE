@@ -84,7 +84,7 @@ const Navigation = () => {
             <Link to="/services" className="hover:opacity-80 transition-opacity">
               <img src={discordLogo} alt="Discord" className="h-7 w-7" />
             </Link>
-            <a href="https://t.me/your-telegram" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+            <a href="https://t.me/+Jw_qsew2qfBkZjQ0" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
               <Send size={28} />
             </a>
           </div>
