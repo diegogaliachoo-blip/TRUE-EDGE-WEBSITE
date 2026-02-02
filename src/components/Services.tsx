@@ -1,7 +1,7 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Users, MessageCircle, UserCheck, Sparkles } from "lucide-react";
+import { MessageCircle, UserCheck, Sparkles } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 
 const Services = () => {
@@ -9,12 +9,6 @@ const Services = () => {
   const navigate = useNavigate();
 
   const services = [
-    {
-      icon: Users,
-      titleKey: 'services.skool.title',
-      descriptionKey: 'services.skool.description',
-      clickable: false,
-    },
     {
       icon: MessageCircle,
       titleKey: 'services.discord.title',
@@ -41,7 +35,7 @@ const Services = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {services.map((service, index) => (
             <Card 
               key={index} 
