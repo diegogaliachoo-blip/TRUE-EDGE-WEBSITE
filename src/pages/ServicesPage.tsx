@@ -36,8 +36,8 @@ const SERVICES = [
     descriptionEn: "Personalized coaching with expert mentors",
     descriptionEs: "Coaching personalizado con mentores expertos",
     features: {
-      en: ["Personal mentor", "Custom trading plan", "Weekly 1:1 calls", "Priority support", "Interviews with managers and PMs", "Webinars", "All Discord benefits"],
-      es: ["Mentor personal", "Plan de trading personalizado", "Llamadas 1:1 semanales", "Soporte prioritario", "Entrevistas a gestores y PM", "Webinars", "Todos los beneficios de Discord"]
+      en: ["Personal mentor", "Custom trading plan", "Weekly 1:1 calls", "Priority support", "Interviews with managers, VC analysts and Global Markets analysts", "Webinars", "All Discord benefits"],
+      es: ["Mentor personal", "Plan de trading personalizado", "Llamadas 1:1 semanales", "Soporte prioritario", "Entrevistas a gestores, analistas de Venture Capital y Global Markets", "Webinars", "Todos los beneficios de Discord"]
     },
     isContact: true
   }
