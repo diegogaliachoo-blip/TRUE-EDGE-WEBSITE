@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, Play } from "lucide-react";
+import { X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 
@@ -8,24 +8,16 @@ const SpanishPromoPopup = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Only show in Spanish
-    if (language !== 'es') {
-      setIsVisible(false);
-      return;
-    }
-
-    // Show popup after 2 seconds
+    // Show popup after 2 seconds (for both languages now)
     const timer = setTimeout(() => {
       setIsVisible(true);
     }, 2000);
 
     return () => clearTimeout(timer);
-  }, [language]);
+  }, []);
 
   // Hide popup when user scrolls down, show when scrolls back up
   useEffect(() => {
-    if (language !== 'es') return;
-
     const handleScroll = () => {
       if (window.scrollY > 100) {
         setIsVisible(false);
@@ -36,7 +28,7 @@ const SpanishPromoPopup = () => {
 
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [language]);
+  }, []);
 
   const handleClose = () => {
     setIsVisible(false);
@@ -44,26 +36,19 @@ const SpanishPromoPopup = () => {
 
   const handleCTA = () => {
     setIsVisible(false);
-    
-    const element = document.querySelector("#our-work");
-    if (element) {
-      element.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
-    }
+    window.open('https://discord.gg/6zSTzr5K', '_blank');
   };
 
-  if (!isVisible || language !== 'es') return null;
+  if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 z-50 w-72 animate-slide-in-left">
+    <div className="fixed bottom-4 left-4 z-50 w-80 animate-slide-in-left">
       <div className="relative bg-card/95 backdrop-blur-sm rounded-xl border border-primary/30 p-4 shadow-lg shadow-primary/10">
         {/* Close Button */}
         <button
           onClick={handleClose}
           className="absolute top-2 right-2 text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Cerrar"
+          aria-label={language === 'es' ? 'Cerrar' : 'Close'}
         >
           <X className="h-4 w-4" />
         </button>
@@ -71,20 +56,25 @@ const SpanishPromoPopup = () => {
         {/* Content */}
         <div className="flex items-start gap-3">
           <div className="bg-primary/20 rounded-full p-2 shrink-0">
-            <Play className="h-4 w-4 text-primary" />
+            <MessageCircle className="h-4 w-4 text-primary" />
           </div>
           
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-foreground mb-2">
-              ¿Quieres ver cómo operamos?
+            <p className="text-sm font-semibold text-primary mb-1">
+              {language === 'es' ? '¡Canal gratuito temporalmente!' : 'Temporarily Free Channel!'}
+            </p>
+            <p className="text-xs text-muted-foreground mb-3">
+              {language === 'es' 
+                ? 'Únete ya y recibe un descuento vitalicio cuando el plan sea de pago' 
+                : 'Join now and get a lifetime discount when the plan becomes paid'}
             </p>
             
             <Button 
               onClick={handleCTA}
               size="sm" 
-              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold"
+              className="w-full bg-[#5865F2] hover:bg-[#4752C4] text-white text-xs font-semibold"
             >
-              ¡Míralo Ya!
+              {language === 'es' ? '¡Únete al Discord!' : 'Join Discord!'}
             </Button>
           </div>
         </div>

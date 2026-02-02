@@ -14,6 +14,7 @@ const Services = () => {
       titleKey: 'services.discord.title',
       descriptionKey: 'services.discord.description',
       clickable: true,
+      isFreeDiscord: true,
     },
     {
       icon: UserCheck,
@@ -43,12 +44,24 @@ const Services = () => {
               onClick={service.clickable ? () => navigate('/services') : undefined}
             >
               <CardHeader className="flex-1 flex flex-col items-center justify-center text-center pt-8">
-                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-6">
+                <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                   <service.icon className="w-8 h-8 text-primary" />
                 </div>
                 <CardTitle className="text-2xl font-serif text-foreground">
                   {t(service.titleKey)}
                 </CardTitle>
+                {service.isFreeDiscord && (
+                  <div className="mt-3">
+                    <span className="text-sm font-semibold text-primary">
+                      {language === 'es' ? '¡Gratis temporalmente!' : 'Temporarily Free!'}
+                    </span>
+                    <p className="text-xs text-muted-foreground mt-1 max-w-[200px]">
+                      {language === 'es' 
+                        ? 'Únete ya y recibe un descuento vitalicio cuando el plan sea de pago' 
+                        : 'Join now and get a lifetime discount when paid'}
+                    </p>
+                  </div>
+                )}
               </CardHeader>
               <CardContent className="text-center pb-8">
                 <p className="text-muted-foreground leading-relaxed">
