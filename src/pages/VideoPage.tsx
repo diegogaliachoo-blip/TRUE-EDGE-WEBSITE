@@ -125,8 +125,8 @@ const VideoPage = () => {
             </div>
             <h3 className="text-xl md:text-2xl font-bold text-foreground mb-3">
               {language === 'es' 
-                ? 'Nuestra Estrategia de Volúmenes Inusuales Previo a Resultados' 
-                : 'Our Unusual Volume Strategy Before Earnings'}
+                ? 'Nuestra Estrategia de Volúmenes Inusuales' 
+                : 'Our Unusual Volume Strategy'}
             </h3>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
               {language === 'es'
