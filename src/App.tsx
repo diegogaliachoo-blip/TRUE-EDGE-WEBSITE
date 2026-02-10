@@ -9,6 +9,7 @@ import ArticlePage from "./pages/ArticlePage";
 import ServicesPage from "./pages/ServicesPage";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import VideoPage from "./pages/VideoPage";
+import ScrollToTop from "./components/ScrollToTop";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +21,7 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
+          <ScrollToTop />
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/article/:id" element={<ArticlePage />} />
