@@ -17,11 +17,11 @@ const Hero = () => {
       
       <div className="relative z-10 container mx-auto px-6 text-center">
         <div className="max-w-4xl mx-auto space-y-4 animate-fade-in-up">
-          <h1 className="text-3xl md:text-5xl font-serif font-bold text-foreground leading-tight">
+          <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground leading-tight">
             {t('hero.title')}
           </h1>
           
-          <h2 className="text-xl md:text-2xl font-semibold text-foreground">
+          <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
             {t('hero.subtitle')}
           </h2>
           
