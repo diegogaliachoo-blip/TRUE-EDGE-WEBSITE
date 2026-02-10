@@ -14,10 +14,6 @@ const SpanishPromoPopup = () => {
       setIsDiscordVisible(true);
     }, 2000);
 
-    // Show Work popup after 3.5 seconds
-    const workTimer = setTimeout(() => {
-      setIsWorkVisible(true);
-    }, 3500);
 
     return () => {
       clearTimeout(discordTimer);
