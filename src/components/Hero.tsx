@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
 import CandlestickBackground from "./CandlestickBackground";
@@ -29,10 +29,19 @@ const Hero = () => {
             {t('hero.description')}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4">
+          <div className="flex flex-col gap-3 justify-center items-center pt-4">
             <Button onClick={goToServices} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-6 py-4 text-base group shadow-glow animate-glow">
               {t('hero.cta')}
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+            </Button>
+            <Button onClick={() => {
+              const element = document.querySelector("#our-work");
+              if (element) {
+                element.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }} size="lg" className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white px-6 py-4 text-base group shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg">
+              {t('hero.title').includes('Domina') ? 'Mira Cómo Operamos' : 'See How We Trade'}
+              <Play className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
           </div>
         </div>
