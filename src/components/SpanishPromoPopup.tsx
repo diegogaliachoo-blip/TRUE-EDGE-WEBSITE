@@ -17,7 +17,6 @@ const SpanishPromoPopup = () => {
 
     return () => {
       clearTimeout(discordTimer);
-      clearTimeout(workTimer);
     };
   }, []);
 
