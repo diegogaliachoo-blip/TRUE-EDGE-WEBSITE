@@ -6,7 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 const SpanishPromoPopup = () => {
   const { language } = useLanguage();
   const [isDiscordVisible, setIsDiscordVisible] = useState(false);
-  const [isWorkVisible, setIsWorkVisible] = useState(false);
+  const [isWorkVisible] = useState(false);
 
   useEffect(() => {
     // Show Discord popup after 2 seconds
