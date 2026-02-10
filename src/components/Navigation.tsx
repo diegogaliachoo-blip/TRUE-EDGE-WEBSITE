@@ -131,9 +131,9 @@ const Navigation = () => {
       </div>
 
       {/* Mobile Full-Screen Menu */}
-      <div className={`md:hidden fixed inset-0 z-40 transition-all duration-500 ease-out ${mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
-        {/* Blurred backdrop */}
-        <div className="absolute inset-0 bg-background" onClick={() => setMobileMenuOpen(false)} />
+      <div className={`md:hidden fixed inset-0 z-[100] transition-all duration-500 ease-out ${mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
+        {/* Solid background */}
+        <div className="absolute inset-0 bg-background" />
         
         {/* Menu content - full screen, evenly spaced */}
         <div className="relative z-10 flex flex-col items-center justify-between h-full pt-24 pb-12 px-8">
