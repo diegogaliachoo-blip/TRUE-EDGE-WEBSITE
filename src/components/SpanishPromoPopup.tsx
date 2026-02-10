@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, MessageCircle, Play } from "lucide-react";
+import { X, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 
