@@ -100,7 +100,7 @@ const Navigation = () => {
         </div>
 
         {/* Mobile: Hamburger top-left + Logo center */}
-        <div className="flex md:hidden items-center justify-between py-2">
+        <div className={`flex md:hidden items-center justify-between py-2 ${mobileMenuOpen ? 'bg-background' : ''}`}>
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
             className="text-foreground z-50 p-1"
