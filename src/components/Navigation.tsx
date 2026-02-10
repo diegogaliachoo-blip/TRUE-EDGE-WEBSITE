@@ -133,24 +133,28 @@ const Navigation = () => {
       {/* Mobile Full-Screen Menu */}
       <div className={`md:hidden fixed inset-0 z-40 transition-all duration-500 ease-out ${mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
         {/* Blurred backdrop */}
-        <div className="absolute inset-0 bg-background/60 backdrop-blur-xl" onClick={() => setMobileMenuOpen(false)} />
+        <div className="absolute inset-0 bg-background/80 backdrop-blur-2xl" onClick={() => setMobileMenuOpen(false)} />
         
-        {/* Menu content */}
-        <div className="relative z-10 flex flex-col justify-center items-center h-full gap-8 px-8">
-          {navLinks.map((link, index) => (
-            <button 
-              key={link.name} 
-              onClick={() => handleNavClick(link)} 
-              className={`text-foreground text-3xl font-display font-bold tracking-wide hover:text-primary transition-all duration-500 ${mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-              style={{ transitionDelay: mobileMenuOpen ? `${100 + index * 80}ms` : '0ms' }}
-            >
-              {link.name}
-            </button>
-          ))}
+        {/* Menu content - full screen, evenly spaced */}
+        <div className="relative z-10 flex flex-col items-center justify-between h-full pt-24 pb-12 px-8">
+          {/* Navigation links */}
+          <div className="flex flex-col items-center gap-7 flex-1 justify-center">
+            {navLinks.map((link, index) => (
+              <button 
+                key={link.name} 
+                onClick={() => handleNavClick(link)} 
+                className={`text-foreground text-2xl font-display font-bold tracking-wide hover:text-primary transition-all duration-500 ${mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+                style={{ transitionDelay: mobileMenuOpen ? `${100 + index * 80}ms` : '0ms' }}
+              >
+                {link.name}
+              </button>
+            ))}
+          </div>
           
-          {/* Social icons in mobile menu */}
-          <div className="flex gap-5 mt-6 pt-6 border-t border-border/30">
-            <Link to="/services" className="hover:opacity-80 transition-opacity">
+          {/* Social icons at bottom */}
+          <div className={`flex gap-6 pt-6 border-t border-foreground/10 transition-all duration-500 ${mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+               style={{ transitionDelay: mobileMenuOpen ? `${100 + navLinks.length * 80}ms` : '0ms' }}>
+            <Link to="/services" className="hover:opacity-80 transition-opacity" onClick={() => setMobileMenuOpen(false)}>
               <img src={discordLogo} alt="Discord" className="h-6 w-6" />
             </Link>
             <a href="https://www.youtube.com/@TrueEdgeInsights" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
