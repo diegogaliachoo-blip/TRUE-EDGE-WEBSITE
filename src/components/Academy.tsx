@@ -26,7 +26,7 @@ const Academy = () => {
   const { t, language } = useLanguage();
   const navigate = useNavigate();
   
-  return <section id="academy" className="py-12 bg-gradient-to-b from-card/30 to-background">
+  return <section id="academy" className="py-16 bg-gradient-to-b from-card/30 to-background">
       <div className="container mx-auto px-6">
         <div className="text-center mb-8 animate-fade-in">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3 py-0 mx-0 px-0">
