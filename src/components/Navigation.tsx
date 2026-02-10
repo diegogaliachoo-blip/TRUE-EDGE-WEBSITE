@@ -131,14 +131,18 @@ const Navigation = () => {
       </div>
 
       {/* Mobile Full-Screen Menu */}
-      <div className={`md:hidden fixed inset-0 bg-background/98 backdrop-blur-md z-40 transition-all duration-300 ease-out ${mobileMenuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-full pointer-events-none'}`}>
-        <div className="flex flex-col justify-center items-center h-full gap-6 px-8">
+      <div className={`md:hidden fixed inset-0 z-40 transition-all duration-500 ease-out ${mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}>
+        {/* Blurred backdrop */}
+        <div className="absolute inset-0 bg-background/60 backdrop-blur-xl" onClick={() => setMobileMenuOpen(false)} />
+        
+        {/* Menu content */}
+        <div className="relative z-10 flex flex-col justify-center items-center h-full gap-8 px-8">
           {navLinks.map((link, index) => (
             <button 
               key={link.name} 
               onClick={() => handleNavClick(link)} 
-              className="text-foreground text-2xl font-display font-semibold hover:text-primary transition-all duration-300"
-              style={{ transitionDelay: mobileMenuOpen ? `${index * 50}ms` : '0ms' }}
+              className={`text-foreground text-3xl font-display font-bold tracking-wide hover:text-primary transition-all duration-500 ${mobileMenuOpen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+              style={{ transitionDelay: mobileMenuOpen ? `${100 + index * 80}ms` : '0ms' }}
             >
               {link.name}
             </button>
