@@ -132,9 +132,11 @@ const Navigation = () => {
         </div>
       </div>
 
-      {/* Mobile Full-Screen Menu - outside the padded container */}
-      {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-[200] bg-background">
+      {/* Mobile Full-Screen Menu - always mounted, toggled via opacity */}
+      <div 
+        className={`md:hidden fixed inset-0 z-[200] flex flex-col transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'}`}
+        style={{ backgroundColor: 'hsl(210, 50%, 12%)' }}
+      >
           {/* Header row inside overlay */}
           <div className="flex items-center justify-between px-4 py-3">
             <button 
