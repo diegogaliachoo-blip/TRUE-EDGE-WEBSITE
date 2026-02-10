@@ -12,7 +12,7 @@ const Hero = () => {
     navigate('/services');
   };
   
-  return <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+  return <section id="home" className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
       <CandlestickBackground />
       
       <div className="relative z-10 container mx-auto px-6 text-center">
