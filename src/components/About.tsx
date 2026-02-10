@@ -98,6 +98,8 @@ const About = () => {
                 <p>{t('about.enrique.p1')}</p>
                 <p>{t('about.enrique.p2')}</p>
                 <p>{t('about.enrique.p3')}</p>
+                <p>{t('about.enrique.p4')}</p>
+                <p>{t('about.enrique.p5')}</p>
               </div>
                   
               <div className="mt-6 flex gap-4">
