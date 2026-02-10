@@ -74,8 +74,8 @@ const OurWork = () => {
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            {/* INBX Carousel */}
-            <div className="relative">
+            {/* INBX Carousel - hidden on mobile */}
+            <div className="relative hidden md:block">
               <div className="overflow-hidden rounded-xl" ref={inbxRef}>
                 <div className="flex">
                   {inbxImages.map((image) => (
