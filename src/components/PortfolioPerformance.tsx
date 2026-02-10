@@ -26,7 +26,7 @@ const PortfolioPerformance = () => {
   };
 
   return (
-    <section className="py-16 bg-background">
+    <section className="py-16 bg-background hidden md:block">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
