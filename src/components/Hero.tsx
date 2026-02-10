@@ -12,20 +12,20 @@ const Hero = () => {
     navigate('/services');
   };
   
-  return <section id="home" className="relative min-h-screen flex items-end justify-center overflow-hidden pb-24">
+  return <section id="home" className="relative min-h-screen flex items-center md:items-end justify-center overflow-hidden pb-12 md:pb-24 pt-20 md:pt-0">
       <CandlestickBackground />
       
       <div className="relative z-10 container mx-auto px-6 text-center">
         <div className="max-w-4xl mx-auto animate-fade-in-up">
-          <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground leading-tight mb-10">
+          <h1 className="text-3xl md:text-6xl font-serif font-bold text-foreground leading-tight mb-6 md:mb-10">
             {t('hero.title')}
           </h1>
           
-          <h2 className="text-2xl md:text-3xl font-semibold text-foreground">
+          <h2 className="text-lg md:text-3xl font-semibold text-foreground">
             {t('hero.subtitle')}
           </h2>
           
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed mx-auto my-4">
+          <p className="text-sm md:text-lg text-muted-foreground max-w-2xl leading-relaxed mx-auto my-4">
             {t('hero.description')}
           </p>
 
