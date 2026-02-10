@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import CandlestickBackground from "./CandlestickBackground";
 
 const Hero = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   
   const goToServices = () => {
