@@ -108,7 +108,7 @@ const Navigation = () => {
             {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
           <Link to="/" className="absolute left-1/2 -translate-x-1/2">
-            <img src={logo} alt="True-Edge Academy" className="h-10 w-auto brightness-0 invert" />
+            <img src={logo} alt="True-Edge Academy" className="h-14 w-auto brightness-0 invert" />
           </Link>
           <LanguageSwitcher />
         </div>
