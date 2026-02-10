@@ -30,7 +30,6 @@ const About = () => {
                 <p>{t('about.p1')}</p>
                 <p>{t('about.p2')}</p>
                 <p>{t('about.p3')}</p>
-                <p>{t('about.p4')}</p>
                 <p>{t('about.p5')}</p>
                 <p>{t('about.p6')}</p>
               </div>
