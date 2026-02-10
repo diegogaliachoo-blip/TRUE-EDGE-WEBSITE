@@ -1,8 +1,10 @@
+import { useState, useCallback } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { TrendingUp, Target, BookOpen, Users, ArrowRight, Play } from "lucide-react";
+import { TrendingUp, Target, BookOpen, Users, ArrowRight, Play, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
+import useEmblaCarousel from "embla-carousel-react";
 
 const features = [{
   icon: TrendingUp,
@@ -25,19 +27,24 @@ const features = [{
 const Academy = () => {
   const { t, language } = useLanguage();
   const navigate = useNavigate();
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'center' });
+
+  const scrollPrev = useCallback(() => { emblaApi?.scrollPrev(); }, [emblaApi]);
+  const scrollNext = useCallback(() => { emblaApi?.scrollNext(); }, [emblaApi]);
   
-  return <section id="academy" className="py-16 bg-gradient-to-b from-card/30 to-background">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-8 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3 py-0 mx-0 px-0">
+  return <section id="academy" className="py-10 md:py-16 bg-gradient-to-b from-card/30 to-background">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="text-center mb-6 md:mb-8 animate-fade-in">
+          <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground mb-2 md:mb-3">
             {t('academy.section.title')}
           </h2>
-          <p className="text-base text-muted-foreground max-w-2xl leading-relaxed mx-auto">
+          <p className="text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed mx-auto">
             {t('academy.section.subtitle')}
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto mb-8">
+        {/* Intro card - hidden on mobile for cleaner look */}
+        <div className="hidden md:block max-w-4xl mx-auto mb-8">
           <Card className="bg-gradient-card border-primary/30 shadow-glow">
             <CardContent className="p-6 md:p-8">
               <p className="text-sm text-foreground/90 leading-relaxed">
@@ -50,7 +57,47 @@ const Academy = () => {
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Mobile: Carousel */}
+        <div className="md:hidden relative">
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex">
+              {features.map((feature, index) => (
+                <div key={index} className="flex-[0_0_85%] min-w-0 px-2">
+                  <Card className="bg-card border-border transition-all duration-300 group h-full">
+                    <CardContent className="p-5">
+                      <div className="flex items-start space-x-3">
+                        <div className="flex-shrink-0">
+                          <div className="p-2 bg-primary/10 rounded-lg">
+                            <feature.icon className="h-5 w-5 text-primary" />
+                          </div>
+                        </div>
+                        <div className="flex-1">
+                          <h3 className="text-sm font-display font-semibold text-foreground mb-1.5">
+                            {t(feature.titleKey)}
+                          </h3>
+                          <p className="text-xs text-muted-foreground leading-relaxed">
+                            {t(feature.descriptionKey)}
+                          </p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="flex justify-center gap-4 mt-4">
+            <button onClick={scrollPrev} className="bg-card/80 border border-primary/20 rounded-full p-2 transition-all">
+              <ChevronLeft className="h-4 w-4 text-foreground" />
+            </button>
+            <button onClick={scrollNext} className="bg-card/80 border border-primary/20 rounded-full p-2 transition-all">
+              <ChevronRight className="h-4 w-4 text-foreground" />
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop: Grid */}
+        <div className="hidden md:grid grid-cols-2 gap-6">
           {features.map((feature, index) => <Card key={index} className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-glow group" style={{
           animationDelay: `${index * 0.1}s`
         }}>
@@ -74,7 +121,7 @@ const Academy = () => {
             </Card>)}
         </div>
 
-        <div className="flex flex-col gap-3 justify-center items-center pt-8">
+        <div className="flex flex-col gap-3 justify-center items-center pt-6 md:pt-8">
           <Button onClick={() => navigate('/services')} size="lg" className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white px-6 py-4 text-base group shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg">
             {language === 'es' ? 'Únete Ya' : 'Join Now'}
             <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />

@@ -17,6 +17,8 @@ const OurWork = () => {
   const [inbxRef, inbxApi] = useEmblaCarousel({ loop: true });
   // CRML Carousel
   const [crmlRef, crmlApi] = useEmblaCarousel({ loop: true });
+  // Mobile trade breakdown carousel
+  const [tradeRef, tradeApi] = useEmblaCarousel({ loop: true, align: 'center' });
 
   const scrollInbxPrev = useCallback(() => {
     if (inbxApi) inbxApi.scrollPrev();
@@ -33,6 +35,14 @@ const OurWork = () => {
   const scrollCrmlNext = useCallback(() => {
     if (crmlApi) crmlApi.scrollNext();
   }, [crmlApi]);
+
+  const scrollTradePrev = useCallback(() => {
+    if (tradeApi) tradeApi.scrollPrev();
+  }, [tradeApi]);
+
+  const scrollTradeNext = useCallback(() => {
+    if (tradeApi) tradeApi.scrollNext();
+  }, [tradeApi]);
 
   useEffect(() => {
     if (!inbxApi || !crmlApi || isPaused) return;
@@ -53,29 +63,46 @@ const OurWork = () => {
     { id: 4, alt: "Critical Metals Stock Performance", src: work5 },
   ];
 
+  const trades = [
+    {
+      titleKey: 'ourwork.trade1.title',
+      subtitleKey: 'ourwork.trade1.subtitle',
+      flowKey: 'ourwork.trade1.flow',
+      outcomeKey: 'ourwork.trade1.outcome',
+      lessonKey: 'ourwork.trade1.lesson',
+    },
+    {
+      titleKey: 'ourwork.trade2.title',
+      subtitleKey: 'ourwork.trade2.subtitle',
+      flowKey: 'ourwork.trade2.flow',
+      outcomeKey: 'ourwork.trade2.outcome',
+      lessonKey: 'ourwork.trade2.lesson',
+    },
+  ];
+
   return (
-    <section id="our-work" className="py-12 bg-background">
+    <section id="our-work" className="py-10 md:py-12 bg-background">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center mb-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
+        <div className="text-center mb-6 md:mb-8">
+          <h2 className="text-2xl md:text-4xl font-bold text-white mb-2 md:mb-3">
             {t('ourwork.title')}
           </h2>
-          <p className="text-muted-foreground text-base max-w-3xl mx-auto">
+          <p className="text-muted-foreground text-sm md:text-base max-w-3xl mx-auto">
             {t('ourwork.subtitle')}
           </p>
         </div>
 
-        {/* Two-column Layout: Carousels + Trade Breakdown */}
-        <div className="grid lg:grid-cols-2 gap-6 max-w-7xl mx-auto items-start">
+        {/* Desktop: Two-column Layout */}
+        <div className="hidden md:grid lg:grid-cols-2 gap-6 max-w-7xl mx-auto items-start">
           {/* Left: Two Carousels stacked */}
           <div 
             className="space-y-4"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >
-            {/* INBX Carousel - hidden on mobile */}
-            <div className="relative hidden md:block">
+            {/* INBX Carousel */}
+            <div className="relative">
               <div className="overflow-hidden rounded-xl" ref={inbxRef}>
                 <div className="flex">
                   {inbxImages.map((image) => (
@@ -150,45 +177,103 @@ const OurWork = () => {
             <h3 className="text-3xl font-bold text-foreground mb-8">{t('ourwork.tradeBreakdown')}</h3>
             
             <div className="space-y-8">
-              {/* Trade Example 1 */}
-              <div className="space-y-3">
-                <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
-                  <span className="text-yellow-500">💥</span>
-                  <span className="font-mono">{t('ourwork.trade1.title')}</span>
-                </h4>
-                <p className="text-primary font-semibold">{t('ourwork.trade1.subtitle')}</p>
-                <div className="text-muted-foreground space-y-2 leading-relaxed">
-                  <p>{t('ourwork.trade1.flow')}</p>
-                  <p>{t('ourwork.trade1.outcome')}</p>
-                  <p className="text-sm italic text-foreground">{t('ourwork.trade1.lesson')}</p>
+              {trades.map((trade, index) => (
+                <div key={index} className={`space-y-3 ${index > 0 ? 'pt-6 border-t border-primary/10' : ''}`}>
+                  <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
+                    <span className="text-yellow-500">💥</span>
+                    <span className="font-mono">{t(trade.titleKey)}</span>
+                  </h4>
+                  <p className="text-primary font-semibold">{t(trade.subtitleKey)}</p>
+                  <div className="text-muted-foreground space-y-2 leading-relaxed">
+                    <p>{t(trade.flowKey)}</p>
+                    <p>{t(trade.outcomeKey)}</p>
+                    <p className="text-sm italic text-foreground">{t(trade.lessonKey)}</p>
+                  </div>
                 </div>
-              </div>
+              ))}
+            </div>
+          </div>
+        </div>
 
-              {/* Trade Example 2 */}
-              <div className="space-y-3 pt-6 border-t border-primary/10">
-                <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
-                  <span className="text-yellow-500">💥</span>
-                  <span className="font-mono">{t('ourwork.trade2.title')}</span>
-                </h4>
-                <p className="text-primary font-semibold">{t('ourwork.trade2.subtitle')}</p>
-                <div className="text-muted-foreground space-y-2 leading-relaxed">
-                  <p>{t('ourwork.trade2.flow')}</p>
-                  <p>{t('ourwork.trade2.outcome')}</p>
-                  <p className="text-sm italic text-foreground">{t('ourwork.trade2.lesson')}</p>
-                </div>
+        {/* Mobile: CRML carousel + Trade carousel */}
+        <div className="md:hidden space-y-6">
+          {/* CRML Carousel only */}
+          <div className="relative">
+            <div className="overflow-hidden rounded-xl" ref={crmlRef}>
+              <div className="flex">
+                {crmlImages.map((image) => (
+                  <div key={image.id} className="flex-[0_0_100%] min-w-0">
+                    <div className="relative group overflow-hidden rounded-xl shadow-lg">
+                      <img
+                        src={image.src}
+                        alt={image.alt}
+                        className="w-full h-[240px] object-contain rounded-xl"
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
+            </div>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={scrollCrmlPrev}
+              className="absolute left-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm border-primary/20 h-7 w-7"
+            >
+              <ChevronLeft className="h-3 w-3" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={scrollCrmlNext}
+              className="absolute right-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm border-primary/20 h-7 w-7"
+            >
+              <ChevronRight className="h-3 w-3" />
+            </Button>
+          </div>
+
+          {/* Trade Breakdown Carousel */}
+          <div className="relative">
+            <h3 className="text-lg font-bold text-foreground mb-4 text-center">{t('ourwork.tradeBreakdown')}</h3>
+            <div className="overflow-hidden" ref={tradeRef}>
+              <div className="flex">
+                {trades.map((trade, index) => (
+                  <div key={index} className="flex-[0_0_90%] min-w-0 px-2">
+                    <div className="bg-card/50 backdrop-blur-sm rounded-xl p-5 border border-primary/10 shadow-lg">
+                      <h4 className="text-base font-semibold text-foreground flex items-center gap-2 mb-2">
+                        <span className="text-yellow-500">💥</span>
+                        <span className="font-mono text-sm">{t(trade.titleKey)}</span>
+                      </h4>
+                      <p className="text-primary font-semibold text-sm mb-2">{t(trade.subtitleKey)}</p>
+                      <div className="text-muted-foreground space-y-1.5 leading-relaxed text-xs">
+                        <p>{t(trade.flowKey)}</p>
+                        <p>{t(trade.outcomeKey)}</p>
+                        <p className="italic text-foreground">{t(trade.lessonKey)}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="flex justify-center gap-4 mt-3">
+              <button onClick={scrollTradePrev} className="bg-card/80 border border-primary/20 rounded-full p-2 transition-all">
+                <ChevronLeft className="h-4 w-4 text-foreground" />
+              </button>
+              <button onClick={scrollTradeNext} className="bg-card/80 border border-primary/20 rounded-full p-2 transition-all">
+                <ChevronRight className="h-4 w-4 text-foreground" />
+              </button>
             </div>
           </div>
         </div>
 
         {/* Video Button - Only show in Spanish */}
         {language === 'es' && (
-          <div className="flex justify-center mt-8">
+          <div className="flex justify-center mt-6 md:mt-8">
             <Link to="/video-analisis">
               <Button 
-                className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-base font-semibold flex items-center gap-2"
+                className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm md:text-base font-semibold flex items-center gap-2"
               >
-                <Play className="h-5 w-5" />
+                <Play className="h-4 w-4 md:h-5 md:w-5" />
                 {t('ourwork.videoButton')}
               </Button>
             </Link>

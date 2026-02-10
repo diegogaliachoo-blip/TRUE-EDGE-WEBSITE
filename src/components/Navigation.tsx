@@ -34,13 +34,11 @@ const Navigation = () => {
   const handleNavClick = (link: { href: string; section: string | null }) => {
     setMobileMenuOpen(false);
     
-    // If it's a direct route (like /services), navigate there
     if (!link.section) {
       navigate(link.href);
       return;
     }
     
-    // If we're on the home page, scroll to section
     if (location.pathname === "/") {
       const element = document.querySelector(link.section);
       if (element) {
@@ -50,12 +48,10 @@ const Navigation = () => {
         });
       }
     } else {
-      // Navigate to home page with the section hash
       navigate(link.href + link.section);
     }
   };
   
-  // Handle hash scrolling when coming from another page
   useEffect(() => {
     if (location.pathname === "/" && location.hash) {
       setTimeout(() => {
@@ -69,12 +65,22 @@ const Navigation = () => {
       }, 100);
     }
   }, [location]);
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [mobileMenuOpen]);
   
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "opacity-0 -translate-y-full" : "opacity-100 translate-y-0"}`}>
-      <div className="w-full px-[33px] py-[10px]">
-        {/* Logo and Social Icons Row */}
-        <div className="flex items-start justify-between mb-4">
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled && !mobileMenuOpen ? "opacity-0 -translate-y-full" : "opacity-100 translate-y-0"}`}>
+      <div className="w-full px-4 md:px-[33px] py-[10px]">
+        {/* Desktop: Logo and Social Icons Row */}
+        <div className="hidden md:flex items-start justify-between mb-4">
           <div className="flex-1" />
           <Link to="/">
             <img src={logo} alt="True-Edge Academy" className="h-16 w-auto brightness-0 invert cursor-pointer" />
@@ -93,10 +99,23 @@ const Navigation = () => {
           </div>
         </div>
 
-        {/* Navigation Links Row - Centered */}
-        <div className={`flex items-center justify-center mx-[333px] my-[3px] transition-all duration-300 ${scrolled ? 'opacity-0 h-0 overflow-hidden' : 'opacity-100'}`}>
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+        {/* Mobile: Hamburger top-left + Logo center */}
+        <div className="flex md:hidden items-center justify-between py-2">
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
+            className="text-foreground z-50 p-1"
+          >
+            {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+          <Link to="/" className="absolute left-1/2 -translate-x-1/2">
+            <img src={logo} alt="True-Edge Academy" className="h-10 w-auto brightness-0 invert" />
+          </Link>
+          <LanguageSwitcher />
+        </div>
+
+        {/* Desktop Navigation Links Row */}
+        <div className={`hidden md:flex items-center justify-center mx-[333px] my-[3px] transition-all duration-300 ${scrolled ? 'opacity-0 h-0 overflow-hidden' : 'opacity-100'}`}>
+          <div className="flex items-center space-x-8">
             {navLinks.map(link => (
               <button 
                 key={link.name} 
@@ -108,29 +127,36 @@ const Navigation = () => {
               </button>
             ))}
           </div>
-
-          {/* Mobile Menu Button */}
-          <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden text-foreground">
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
+      </div>
 
-        {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 animate-fade-in">
-            <div className="flex flex-col space-y-4">
-              {navLinks.map(link => (
-                <button 
-                  key={link.name} 
-                  onClick={() => handleNavClick(link)} 
-                  className="text-muted-foreground hover:text-primary transition-colors text-left"
-                >
-                  {link.name}
-                </button>
-              ))}
-            </div>
+      {/* Mobile Full-Screen Menu */}
+      <div className={`md:hidden fixed inset-0 bg-background/98 backdrop-blur-md z-40 transition-all duration-300 ease-out ${mobileMenuOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-full pointer-events-none'}`}>
+        <div className="flex flex-col justify-center items-center h-full gap-6 px-8">
+          {navLinks.map((link, index) => (
+            <button 
+              key={link.name} 
+              onClick={() => handleNavClick(link)} 
+              className="text-foreground text-2xl font-display font-semibold hover:text-primary transition-all duration-300"
+              style={{ transitionDelay: mobileMenuOpen ? `${index * 50}ms` : '0ms' }}
+            >
+              {link.name}
+            </button>
+          ))}
+          
+          {/* Social icons in mobile menu */}
+          <div className="flex gap-5 mt-6 pt-6 border-t border-border/30">
+            <Link to="/services" className="hover:opacity-80 transition-opacity">
+              <img src={discordLogo} alt="Discord" className="h-6 w-6" />
+            </Link>
+            <a href="https://www.youtube.com/@TrueEdgeInsights" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+              <Youtube size={24} />
+            </a>
+            <a href="https://t.me/+Jw_qsew2qfBkZjQ0" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+              <Send size={24} />
+            </a>
           </div>
-        )}
+        </div>
       </div>
     </nav>
   );
