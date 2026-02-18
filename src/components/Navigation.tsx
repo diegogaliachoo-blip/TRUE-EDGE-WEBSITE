@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import { Send, Youtube } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
 import logo from "@/assets/te-logo-white.png";
-import discordLogo from "@/assets/discord-logo.png";
+
 
 const Navigation = () => {
   const { t } = useLanguage();
@@ -74,15 +73,6 @@ const Navigation = () => {
           </Link>
           <div className="flex-1 flex justify-end items-start gap-3 pt-2">
             <LanguageSwitcher />
-            <Link to="/services" className="hover:opacity-80 transition-opacity">
-              <img src={discordLogo} alt="Discord" className="h-7 w-7" />
-            </Link>
-            <a href="https://www.youtube.com/@TrueEdgeInsights" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-              <Youtube size={28} />
-            </a>
-            <a href="https://t.me/+Jw_qsew2qfBkZjQ0" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-              <Send size={28} />
-            </a>
           </div>
         </div>
 
