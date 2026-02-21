@@ -161,8 +161,8 @@ const OurWork = () => {
             <div className="space-y-6">
               {trades.map((trade, index) => (
                 <div key={index} className={`space-y-3 ${index > 0 ? 'pt-5 border-t border-primary/10' : ''}`}>
-                  <div className="bg-background/50 rounded-lg p-3 inline-block">
-                    <img src={trade.tickerImg} alt={trade.tickerAlt} className="h-16 md:h-20 object-contain" />
+                  <div className="bg-background/50 rounded-lg p-3 w-full">
+                    <img src={trade.tickerImg} alt={trade.tickerAlt} className="w-full h-auto object-cover rounded" />
                   </div>
                   <h4 className="text-base font-semibold text-foreground flex items-start gap-2">
                     <span className="text-yellow-500 shrink-0">💥</span>
@@ -177,20 +177,20 @@ const OurWork = () => {
                 </div>
               ))}
             </div>
+
+            {/* Video Button inside trades card */}
+            {isEs && (
+              <div className="flex justify-center mt-6 pt-5 border-t border-primary/10">
+                <Link to="/video-analisis">
+                  <Button className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm font-semibold flex items-center gap-2">
+                    <Play className="h-4 w-4" />
+                    {t('ourwork.videoButton')}
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
         </div>
-
-        {/* Video Button - Spanish only */}
-        {isEs && (
-          <div className="flex justify-center mt-6 md:mt-8">
-            <Link to="/video-analisis">
-              <Button className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm md:text-base font-semibold flex items-center gap-2">
-                <Play className="h-4 w-4 md:h-5 md:w-5" />
-                {t('ourwork.videoButton')}
-              </Button>
-            </Link>
-          </div>
-        )}
       </div>
 
       {/* Lightbox */}
