@@ -53,9 +53,9 @@ const Insights = () => {
   ];
   
   return (
-    <section id="insights" className="pt-4 pb-12 bg-gradient-to-b from-background to-card/30 hidden md:block">
+    <section id="insights-full" className="pt-4 pb-12 bg-gradient-to-b from-background to-card/30 hidden md:block">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-8 mt-40 animate-fade-in">
+        <div className="text-center mb-8 mt-16 animate-fade-in">
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
             {t('insights.title')}
           </h2>
