@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X, Target, TrendingUp, Shield, Zap, BarChart3, Layers } from "lucide-react";
 import { Button } from "./ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
@@ -13,6 +13,17 @@ import discordSpx from "@/assets/discord-spx-iron-condor.png";
 import discordSpy from "@/assets/discord-spy-call.png";
 import discordIntc from "@/assets/discord-intc-call.png";
 import discordPcg from "@/assets/discord-pcg-call.png";
+
+const DISCORD_LINK = "https://discord.gg/6zSTzr5K";
+
+const strategies = [
+  { icon: Target, labelEs: "SPY 0DTE Options (Cero Días a Expiración)", labelEn: "SPY 0DTE Options (Zero Days to Expiration)" },
+  { icon: TrendingUp, labelEs: "Señales en Movimientos Estructurales del Mercado", labelEn: "Structural Market Movement Signals" },
+  { icon: Shield, labelEs: "Estrategias con Track Record Previo", labelEn: "Strategies with Proven Track Record" },
+  { icon: Zap, labelEs: "Setups Especializados en Biofarma", labelEn: "Specialized Biopharma Setups" },
+  { icon: BarChart3, labelEs: "Operativas de Alto Riesgo y Alto Retorno", labelEn: "High Risk / High Return Strategies" },
+  { icon: Layers, labelEs: "Estrategias Multi-Leg: Iron Condor, Butterfly, Straddle", labelEn: "Multi-Leg Strategies: Iron Condor, Butterfly, Straddle" },
+];
 
 const discordImages = [
   { id: 1, alt: "SPX Iron Condor Setup", src: discordSpx },
@@ -32,7 +43,6 @@ const OurWork = () => {
   const isEs = language === "es";
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
-
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
@@ -50,7 +60,7 @@ const OurWork = () => {
     { titleKey: 'ourwork.trade2.title', subtitleKey: 'ourwork.trade2.subtitle', flowKey: 'ourwork.trade2.flow', outcomeKey: 'ourwork.trade2.outcome', lessonKey: 'ourwork.trade2.lesson' },
   ];
 
-  const cardClass = "bg-card/50 backdrop-blur-sm rounded-xl border border-primary/10 shadow-xl flex flex-col";
+  const cardClass = "bg-card/50 backdrop-blur-sm rounded-xl border border-primary/10 shadow-xl";
 
   return (
     <section id="our-work" className="py-10 md:py-12 bg-background">
@@ -63,27 +73,24 @@ const OurWork = () => {
 
         {/* Two equal cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-7xl mx-auto">
-          {/* LEFT: Nuestra Comunidad */}
-          <div className={`${cardClass} p-5 md:p-6 min-h-[520px] md:min-h-[600px]`}>
+
+          {/* LEFT: Nuestra Comunidad — carousel + strategies + CTA */}
+          <div className={`${cardClass} p-5 md:p-6`}>
             <h3 className="text-xl md:text-2xl font-bold text-foreground mb-4">
               {isEs ? "Nuestra Comunidad" : "Our Community"}
             </h3>
 
             {/* Carousel */}
-            <div className="relative flex-1 mb-4">
-              <div className="overflow-hidden rounded-lg h-full" ref={emblaRef}>
-                <div className="flex h-full">
+            <div className="relative mb-4">
+              <div className="overflow-hidden rounded-lg" ref={emblaRef}>
+                <div className="flex">
                   {discordImages.map((img) => (
                     <div key={img.id} className="flex-[0_0_100%] min-w-0">
                       <div
-                        className="relative group overflow-hidden rounded-lg border border-primary/5 cursor-pointer h-full flex items-center justify-center bg-card/30"
+                        className="relative group overflow-hidden rounded-lg border border-primary/5 cursor-pointer flex items-center justify-center bg-card/30"
                         onClick={() => setLightboxSrc(img.src)}
                       >
-                        <img
-                          src={img.src}
-                          alt={img.alt}
-                          className="w-full h-[320px] md:h-[400px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110"
-                        />
+                        <img src={img.src} alt={img.alt} className="w-full h-[240px] md:h-[300px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110" />
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                           <span className="text-xs text-foreground/70 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full">
                             {isEs ? "Click para ampliar" : "Click to enlarge"}
@@ -103,28 +110,53 @@ const OurWork = () => {
             </div>
 
             {/* Dots */}
-            <div className="flex justify-center gap-1.5 mb-3">
+            <div className="flex justify-center gap-1.5 mb-4">
               {discordImages.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => emblaApi?.scrollTo(i)}
-                  className={`h-1.5 rounded-full transition-all ${i === selectedIndex ? 'w-5 bg-primary' : 'w-1.5 bg-muted-foreground/30'}`}
-                />
+                <button key={i} onClick={() => emblaApi?.scrollTo(i)} className={`h-1.5 rounded-full transition-all ${i === selectedIndex ? 'w-5 bg-primary' : 'w-1.5 bg-muted-foreground/30'}`} />
               ))}
             </div>
 
-            <p className="text-muted-foreground text-xs text-center">
+            {/* Intro text */}
+            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
               {isEs
-                ? "Ejemplos reales compartidos en tiempo real dentro de nuestra comunidad."
-                : "Real examples shared in real time within our community."}
+                ? "En True Edge operamos en tiempo real junto a nuestra comunidad, compartiendo estrategias profesionales y setups con enfoque institucional."
+                : "At True Edge we trade in real time alongside our community, sharing professional strategies and setups with an institutional approach."}
             </p>
+
+            {/* Strategy list */}
+            <ul className="space-y-2.5 mb-4">
+              {strategies.map((s, i) => {
+                const Icon = s.icon;
+                return (
+                  <li key={i} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                    <Icon className="h-4 w-4 mt-0.5 text-primary shrink-0" />
+                    <span>{isEs ? s.labelEs : s.labelEn}</span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <p className="text-muted-foreground text-xs leading-relaxed mb-3">
+              {isEs
+                ? "Todas estas estrategias pueden verse y seguirse dentro de nuestro canal de Discord, donde compartimos análisis en tiempo real y educación práctica."
+                : "All these strategies can be followed inside our Discord channel, where we share real-time analysis and practical education."}
+            </p>
+
+            <p className="text-primary font-semibold text-sm mb-4">
+              {isEs ? "Acceso gratuito por tiempo limitado." : "Free access for a limited time."}
+            </p>
+
+            <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer">
+              <Button className="w-full bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm font-semibold">
+                {isEs ? "Únete al Discord" : "Join Discord"}
+              </Button>
+            </a>
           </div>
 
           {/* RIGHT: Trades Destacados */}
-          <div className={`${cardClass} p-5 md:p-6 min-h-[520px] md:min-h-[600px] overflow-y-auto scrollbar-thin`}>
+          <div className={`${cardClass} p-5 md:p-6`}>
             <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">{t('ourwork.tradeBreakdown')}</h3>
-
-            <div className="space-y-6 flex-1">
+            <div className="space-y-6">
               {trades.map((trade, index) => (
                 <div key={index} className={`space-y-2 ${index > 0 ? 'pt-5 border-t border-primary/10' : ''}`}>
                   <h4 className="text-base font-semibold text-foreground flex items-start gap-2">
