@@ -31,22 +31,22 @@ const Hero = () => {
             TRUE EDGE ACADEMY
           </h1>
           
-          {/* Refined separator */}
+          {/* Gradient separator */}
           <div className="flex items-center justify-center gap-3 mb-5 md:mb-7">
-            <div className="w-12 h-[1px] bg-white/25" />
-            <div className="w-1.5 h-1.5 rounded-full bg-primary/50" />
-            <div className="w-12 h-[1px] bg-white/25" />
+            <div className="w-14 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
+            <div className="w-1 h-1 rounded-full bg-primary/40" />
+            <div className="w-14 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
           </div>
           
-          {/* Subtitle — higher contrast */}
-          <p className="text-[11px] md:text-sm lg:text-base text-white/65 tracking-[0.25em] uppercase font-sans font-light max-w-3xl mx-auto leading-relaxed mb-8 md:mb-10">
+          {/* Subtitle — boosted contrast & size */}
+          <p className="text-xs md:text-base lg:text-lg text-white/75 tracking-[0.25em] uppercase font-sans font-light max-w-3xl mx-auto leading-relaxed mb-8 md:mb-10">
             {language === 'es'
               ? 'Opciones\u00A0\u00A0·\u00A0\u00A0Futuros\u00A0\u00A0·\u00A0\u00A0Análisis Institucional'
               : 'Options\u00A0\u00A0·\u00A0\u00A0Futures\u00A0\u00A0·\u00A0\u00A0Institutional Analysis'}
           </p>
 
-          {/* Long description */}
-          <p className="text-xs md:text-sm text-white/45 font-sans font-light max-w-2xl mx-auto leading-relaxed mb-10 md:mb-14">
+          {/* Long description — wider max-w */}
+          <p className="text-xs md:text-sm text-white/45 font-sans font-light max-w-3xl mx-auto leading-relaxed mb-10 md:mb-14">
             {language === 'es' ? descriptionEs : descriptionEn}
           </p>
 
