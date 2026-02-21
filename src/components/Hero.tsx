@@ -26,32 +26,33 @@ const Hero = () => {
       
       <div className="relative z-10 container mx-auto px-6 text-center">
         <div className="max-w-5xl mx-auto animate-hero-scale-in">
-          {/* Title with Playfair Display */}
-          <h1 className="text-4xl md:text-7xl lg:text-[5.5rem] font-display font-bold text-white leading-none mb-6 md:mb-8 tracking-[0.08em] uppercase">
+          {/* Title — Cormorant Garamond, reduced ~12%, wider tracking */}
+          <h1 className="text-3xl md:text-6xl lg:text-[4.75rem] font-display font-semibold text-white leading-none mb-5 md:mb-7 tracking-[0.14em] uppercase">
             TRUE EDGE ACADEMY
           </h1>
           
-          {/* Decorative separator */}
-          <div className="flex items-center justify-center gap-4 mb-6 md:mb-8">
-            <div className="w-16 h-[1px] bg-white/20" />
-            <div className="w-2 h-2 rounded-full bg-primary/60" />
-            <div className="w-16 h-[1px] bg-white/20" />
+          {/* Refined separator */}
+          <div className="flex items-center justify-center gap-3 mb-5 md:mb-7">
+            <div className="w-12 h-[1px] bg-white/25" />
+            <div className="w-1.5 h-1.5 rounded-full bg-primary/50" />
+            <div className="w-12 h-[1px] bg-white/25" />
           </div>
           
-          {/* Bilingual subtitle line */}
-          <p className="text-[10px] md:text-xs lg:text-sm text-white/50 tracking-[0.3em] uppercase font-sans font-light max-w-3xl mx-auto leading-relaxed mb-8 md:mb-10">
+          {/* Subtitle — higher contrast */}
+          <p className="text-[11px] md:text-sm lg:text-base text-white/65 tracking-[0.25em] uppercase font-sans font-light max-w-3xl mx-auto leading-relaxed mb-8 md:mb-10">
             {language === 'es'
               ? 'Opciones\u00A0\u00A0·\u00A0\u00A0Futuros\u00A0\u00A0·\u00A0\u00A0Análisis Institucional'
               : 'Options\u00A0\u00A0·\u00A0\u00A0Futures\u00A0\u00A0·\u00A0\u00A0Institutional Analysis'}
           </p>
 
-          {/* Long description - language dependent */}
+          {/* Long description */}
           <p className="text-xs md:text-sm text-white/45 font-sans font-light max-w-2xl mx-auto leading-relaxed mb-10 md:mb-14">
             {language === 'es' ? descriptionEs : descriptionEn}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-            <Button onClick={goToServices} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-4 text-sm group shadow-glow animate-glow tracking-widest uppercase font-sans">
+          {/* Buttons — solid primary + outline secondary */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Button onClick={goToServices} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 text-sm group shadow-glow animate-glow tracking-[0.15em] uppercase font-sans font-medium">
               {t('hero.cta')}
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
@@ -61,7 +62,7 @@ const Hero = () => {
                 if (element) {
                   element.scrollIntoView({ behavior: "smooth", block: "start" });
                 }
-              }} size="lg" className="bg-primary/20 hover:bg-primary/30 text-white border border-primary/30 px-8 py-4 text-sm group shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg tracking-widest uppercase font-sans">
+              }} size="lg" variant="outline" className="border-white/25 hover:border-white/40 text-white/80 hover:text-white bg-transparent hover:bg-white/5 px-10 py-4 text-sm group transition-all duration-300 tracking-[0.15em] uppercase font-sans font-medium">
                 Mira Cómo Operamos
                 <Play className="ml-2 group-hover:translate-x-1 transition-transform" />
               </Button>
