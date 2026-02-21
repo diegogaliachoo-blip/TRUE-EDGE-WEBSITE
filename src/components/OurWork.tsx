@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
-import { ChevronLeft, ChevronRight, Play, Target, TrendingUp, Shield, Zap, BarChart3, Layers } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { Button } from "./ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
@@ -14,17 +14,6 @@ import discordSpy from "@/assets/discord-spy-call.png";
 import discordIntc from "@/assets/discord-intc-call.png";
 import discordPcg from "@/assets/discord-pcg-call.png";
 
-const DISCORD_LINK = "https://discord.gg/6zSTzr5K";
-
-const strategies = [
-  { icon: Target, labelEs: "SPY 0DTE Options (Cero Días a Expiración)", labelEn: "SPY 0DTE Options (Zero Days to Expiration)" },
-  { icon: TrendingUp, labelEs: "Señales en Movimientos Estructurales del Mercado", labelEn: "Structural Market Movement Signals" },
-  { icon: Shield, labelEs: "Estrategias con Track Record Previo", labelEn: "Strategies with Proven Track Record" },
-  { icon: Zap, labelEs: "Setups Especializados en Biofarma", labelEn: "Specialized Biopharma Setups" },
-  { icon: BarChart3, labelEs: "Operativas de Alto Riesgo y Alto Retorno", labelEn: "High Risk / High Return Strategies" },
-  { icon: Layers, labelEs: "Estrategias Multi-Leg: Iron Condor, Butterfly, Straddle", labelEn: "Multi-Leg Strategies: Iron Condor, Butterfly, Straddle" },
-];
-
 const discordImages = [
   { id: 1, alt: "SPX Iron Condor Setup", src: discordSpx },
   { id: 2, alt: "SPY 0DTE Call Analysis", src: discordSpy },
@@ -35,15 +24,12 @@ const discordImages = [
 const OurWork = () => {
   const { t, language } = useLanguage();
   const [isPaused, setIsPaused] = useState(false);
+  const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const isEs = language === "es";
 
-  // INBX Carousel
   const [inbxRef, inbxApi] = useEmblaCarousel({ loop: true });
-  // CRML Carousel
   const [crmlRef, crmlApi] = useEmblaCarousel({ loop: true });
-  // Mobile trade breakdown carousel
   const [tradeRef, tradeApi] = useEmblaCarousel({ loop: true, align: 'center' });
-  // Discord screenshots carousel
   const [discordRef, discordApi] = useEmblaCarousel({ loop: true });
 
   const scrollInbxPrev = useCallback(() => inbxApi?.scrollPrev(), [inbxApi]);
@@ -74,35 +60,21 @@ const OurWork = () => {
     { id: 1, alt: "INBX Options Flow Analysis", src: inbxOptions },
     { id: 2, alt: "Inhibrx Biosciences Stock Performance", src: inbxStock },
   ];
-
   const crmlImages = [
     { id: 3, alt: "CRML Options Chart", src: work4 },
     { id: 4, alt: "Critical Metals Stock Performance", src: work5 },
   ];
-
   const trades = [
-    {
-      titleKey: 'ourwork.trade1.title',
-      subtitleKey: 'ourwork.trade1.subtitle',
-      flowKey: 'ourwork.trade1.flow',
-      outcomeKey: 'ourwork.trade1.outcome',
-      lessonKey: 'ourwork.trade1.lesson',
-    },
-    {
-      titleKey: 'ourwork.trade2.title',
-      subtitleKey: 'ourwork.trade2.subtitle',
-      flowKey: 'ourwork.trade2.flow',
-      outcomeKey: 'ourwork.trade2.outcome',
-      lessonKey: 'ourwork.trade2.lesson',
-    },
+    { titleKey: 'ourwork.trade1.title', subtitleKey: 'ourwork.trade1.subtitle', flowKey: 'ourwork.trade1.flow', outcomeKey: 'ourwork.trade1.outcome', lessonKey: 'ourwork.trade1.lesson' },
+    { titleKey: 'ourwork.trade2.title', subtitleKey: 'ourwork.trade2.subtitle', flowKey: 'ourwork.trade2.flow', outcomeKey: 'ourwork.trade2.outcome', lessonKey: 'ourwork.trade2.lesson' },
   ];
 
-  const CarouselNav = ({ onPrev, onNext, className = "" }: { onPrev: () => void; onNext: () => void; className?: string }) => (
+  const CarouselNav = ({ onPrev, onNext }: { onPrev: () => void; onNext: () => void }) => (
     <>
-      <Button variant="outline" size="icon" onClick={onPrev} className={`absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8 ${className}`}>
+      <Button variant="outline" size="icon" onClick={onPrev} className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8">
         <ChevronLeft className="h-4 w-4" />
       </Button>
-      <Button variant="outline" size="icon" onClick={onNext} className={`absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8 ${className}`}>
+      <Button variant="outline" size="icon" onClick={onNext} className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8">
         <ChevronRight className="h-4 w-4" />
       </Button>
     </>
@@ -113,25 +85,21 @@ const OurWork = () => {
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="text-center mb-6 md:mb-8">
-          <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-2 md:mb-3">
-            {t('ourwork.title')}
-          </h2>
-          <p className="text-muted-foreground text-sm md:text-base max-w-3xl mx-auto">
-            {t('ourwork.subtitle')}
-          </p>
+          <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-2 md:mb-3">{t('ourwork.title')}</h2>
+          <p className="text-muted-foreground text-sm md:text-base max-w-3xl mx-auto">{t('ourwork.subtitle')}</p>
         </div>
 
-        {/* ===== ORIGINAL: Desktop Two-column (Carousels + Trades) ===== */}
-        <div className="hidden md:grid lg:grid-cols-2 gap-6 max-w-7xl mx-auto items-start">
+        {/* ===== Desktop: 3-column layout ===== */}
+        <div className="hidden md:grid lg:grid-cols-3 gap-6 max-w-7xl mx-auto items-start">
+          {/* Col 1: INBX + CRML Carousels */}
           <div className="space-y-4" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
-            {/* INBX Carousel */}
             <div className="relative">
               <div className="overflow-hidden rounded-xl" ref={inbxRef}>
                 <div className="flex">
-                  {inbxImages.map((image) => (
-                    <div key={image.id} className="flex-[0_0_100%] min-w-0">
+                  {inbxImages.map((img) => (
+                    <div key={img.id} className="flex-[0_0_100%] min-w-0">
                       <div className="relative group overflow-hidden rounded-xl shadow-2xl">
-                        <img src={image.src} alt={image.alt} className="w-full h-[380px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl" />
+                        <img src={img.src} alt={img.alt} className="w-full h-[320px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl" />
                       </div>
                     </div>
                   ))}
@@ -139,14 +107,13 @@ const OurWork = () => {
               </div>
               <CarouselNav onPrev={scrollInbxPrev} onNext={scrollInbxNext} />
             </div>
-            {/* CRML Carousel */}
             <div className="relative">
               <div className="overflow-hidden rounded-xl" ref={crmlRef}>
                 <div className="flex">
-                  {crmlImages.map((image) => (
-                    <div key={image.id} className="flex-[0_0_100%] min-w-0">
+                  {crmlImages.map((img) => (
+                    <div key={img.id} className="flex-[0_0_100%] min-w-0">
                       <div className="relative group overflow-hidden rounded-xl shadow-2xl">
-                        <img src={image.src} alt={image.alt} className="w-full h-[380px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl" />
+                        <img src={img.src} alt={img.alt} className="w-full h-[320px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl" />
                       </div>
                     </div>
                   ))}
@@ -156,37 +123,71 @@ const OurWork = () => {
             </div>
           </div>
 
-          {/* Trade Breakdown Panel */}
-          <div className="bg-card/50 backdrop-blur-sm rounded-xl p-8 border border-primary/10 shadow-xl">
-            <h3 className="text-3xl font-bold text-foreground mb-8">{t('ourwork.tradeBreakdown')}</h3>
-            <div className="space-y-8">
+          {/* Col 2: Trade Breakdown */}
+          <div className="bg-card/50 backdrop-blur-sm rounded-xl p-6 border border-primary/10 shadow-xl">
+            <h3 className="text-2xl font-bold text-foreground mb-6">{t('ourwork.tradeBreakdown')}</h3>
+            <div className="space-y-6">
               {trades.map((trade, index) => (
-                <div key={index} className={`space-y-3 ${index > 0 ? 'pt-6 border-t border-primary/10' : ''}`}>
-                  <h4 className="text-xl font-semibold text-foreground flex items-center gap-2">
-                    <span className="text-yellow-500">💥</span>
-                    <span className="font-mono">{t(trade.titleKey)}</span>
+                <div key={index} className={`space-y-2 ${index > 0 ? 'pt-5 border-t border-primary/10' : ''}`}>
+                  <h4 className="text-base font-semibold text-foreground flex items-start gap-2">
+                    <span className="text-yellow-500 shrink-0">💥</span>
+                    <span className="font-mono text-sm">{t(trade.titleKey)}</span>
                   </h4>
-                  <p className="text-primary font-semibold">{t(trade.subtitleKey)}</p>
-                  <div className="text-muted-foreground space-y-2 leading-relaxed">
+                  <p className="text-primary font-semibold text-sm">{t(trade.subtitleKey)}</p>
+                  <div className="text-muted-foreground space-y-1.5 leading-relaxed text-xs">
                     <p>{t(trade.flowKey)}</p>
                     <p>{t(trade.outcomeKey)}</p>
-                    <p className="text-sm italic text-foreground">{t(trade.lessonKey)}</p>
+                    <p className="italic text-foreground">{t(trade.lessonKey)}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
+
+          {/* Col 3: Discord Screenshots Carousel */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-bold text-foreground text-center">
+              {isEs ? "Capturas del Canal" : "Channel Screenshots"}
+            </h3>
+            <div className="relative">
+              <div className="overflow-hidden rounded-xl" ref={discordRef}>
+                <div className="flex">
+                  {discordImages.map((img) => (
+                    <div key={img.id} className="flex-[0_0_100%] min-w-0">
+                      <div
+                        className="relative group overflow-hidden rounded-xl shadow-2xl border border-primary/10 cursor-pointer"
+                        onClick={() => setLightboxSrc(img.src)}
+                      >
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          className="w-full h-[660px] object-contain bg-card/30 transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl"
+                        />
+                        <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/5 transition-colors duration-300 rounded-xl flex items-center justify-center">
+                          <span className="opacity-0 group-hover:opacity-100 transition-opacity text-xs text-foreground/70 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                            {isEs ? "Click para ampliar" : "Click to enlarge"}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <CarouselNav onPrev={scrollDiscordPrev} onNext={scrollDiscordNext} />
+            </div>
+          </div>
         </div>
 
-        {/* ===== ORIGINAL: Mobile (CRML + Trade carousel) ===== */}
+        {/* ===== Mobile ===== */}
         <div className="md:hidden space-y-6">
+          {/* CRML carousel */}
           <div className="relative">
             <div className="overflow-hidden rounded-xl" ref={crmlRef}>
               <div className="flex">
-                {crmlImages.map((image) => (
-                  <div key={image.id} className="flex-[0_0_100%] min-w-0">
+                {crmlImages.map((img) => (
+                  <div key={img.id} className="flex-[0_0_100%] min-w-0">
                     <div className="relative group overflow-hidden rounded-xl shadow-lg">
-                      <img src={image.src} alt={image.alt} className="w-full h-[240px] object-contain rounded-xl" />
+                      <img src={img.src} alt={img.alt} className="w-full h-[240px] object-contain rounded-xl" />
                     </div>
                   </div>
                 ))}
@@ -200,6 +201,7 @@ const OurWork = () => {
             </Button>
           </div>
 
+          {/* Trade Breakdown Carousel */}
           <div className="relative">
             <h3 className="text-lg font-bold text-foreground mb-4 text-center">{t('ourwork.tradeBreakdown')}</h3>
             <div className="overflow-hidden" ref={tradeRef}>
@@ -223,76 +225,37 @@ const OurWork = () => {
               </div>
             </div>
             <div className="flex justify-center gap-4 mt-3">
-              <button onClick={scrollTradePrev} className="bg-card/80 border border-primary/20 rounded-full p-2 transition-all">
-                <ChevronLeft className="h-4 w-4 text-foreground" />
-              </button>
-              <button onClick={scrollTradeNext} className="bg-card/80 border border-primary/20 rounded-full p-2 transition-all">
-                <ChevronRight className="h-4 w-4 text-foreground" />
-              </button>
+              <button onClick={scrollTradePrev} className="bg-card/80 border border-primary/20 rounded-full p-2"><ChevronLeft className="h-4 w-4 text-foreground" /></button>
+              <button onClick={scrollTradeNext} className="bg-card/80 border border-primary/20 rounded-full p-2"><ChevronRight className="h-4 w-4 text-foreground" /></button>
             </div>
           </div>
-        </div>
 
-        {/* ===== NEW: Discord Screenshots + Community Card ===== */}
-        <div className="mt-10 md:mt-14 flex flex-col lg:grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto items-start">
-          {/* Discord Screenshots Carousel */}
-          <div className="relative w-full">
+          {/* Discord Screenshots (mobile) */}
+          <div className="relative">
+            <h3 className="text-base font-bold text-foreground mb-3 text-center">
+              {isEs ? "Capturas del Canal" : "Channel Screenshots"}
+            </h3>
             <div className="overflow-hidden rounded-xl" ref={discordRef}>
               <div className="flex">
-                {discordImages.map((image) => (
-                  <div key={image.id} className="flex-[0_0_100%] min-w-0">
-                    <div className="relative group overflow-hidden rounded-xl shadow-2xl border border-primary/10">
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        className="w-full h-[280px] md:h-[420px] object-contain bg-card/30 transition-all duration-500 group-hover:scale-105 group-hover:brightness-110 rounded-xl"
-                      />
+                {discordImages.map((img) => (
+                  <div key={img.id} className="flex-[0_0_100%] min-w-0">
+                    <div className="rounded-xl shadow-lg border border-primary/10 cursor-pointer" onClick={() => setLightboxSrc(img.src)}>
+                      <img src={img.src} alt={img.alt} className="w-full h-[300px] object-contain bg-card/30 rounded-xl" />
                     </div>
                   </div>
                 ))}
               </div>
             </div>
-            <CarouselNav onPrev={scrollDiscordPrev} onNext={scrollDiscordNext} />
-          </div>
-
-          {/* Community Card */}
-          <div className="bg-card/50 backdrop-blur-sm rounded-xl p-6 md:p-8 border border-primary/10 shadow-xl">
-            <h3 className="text-xl md:text-2xl font-bold text-foreground mb-4">
-              {isEs ? "Únete a Nuestra Comunidad" : "Join Our Community"}
-            </h3>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-              {isEs
-                ? "En True Edge operamos en tiempo real junto a nuestra comunidad, compartiendo estrategias profesionales y setups con enfoque institucional."
-                : "At True Edge we trade in real time alongside our community, sharing professional strategies and setups with an institutional approach."}
-            </p>
-            <ul className="space-y-3 mb-5">
-              {strategies.map((s, i) => {
-                const Icon = s.icon;
-                return (
-                  <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
-                    <Icon className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-                    <span>{isEs ? s.labelEs : s.labelEn}</span>
-                  </li>
-                );
-              })}
-            </ul>
-            <p className="text-muted-foreground text-xs leading-relaxed mb-4">
-              {isEs
-                ? "Todas estas estrategias pueden verse y seguirse dentro de nuestro canal de Discord, donde compartimos análisis en tiempo real y educación práctica."
-                : "All these strategies can be followed inside our Discord channel, where we share real-time analysis and practical education."}
-            </p>
-            <p className="text-primary font-semibold text-sm mb-5">
-              {isEs ? "Acceso gratuito por tiempo limitado." : "Free access for a limited time."}
-            </p>
-            <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer">
-              <Button className="w-full bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm md:text-base font-semibold">
-                {isEs ? "Únete al Discord" : "Join Discord"}
-              </Button>
-            </a>
+            <Button variant="outline" size="icon" onClick={scrollDiscordPrev} className="absolute left-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm border-primary/20 h-7 w-7">
+              <ChevronLeft className="h-3 w-3" />
+            </Button>
+            <Button variant="outline" size="icon" onClick={scrollDiscordNext} className="absolute right-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm border-primary/20 h-7 w-7">
+              <ChevronRight className="h-3 w-3" />
+            </Button>
           </div>
         </div>
 
-        {/* Video Button - Only show in Spanish */}
+        {/* Video Button - Spanish only */}
         {isEs && (
           <div className="flex justify-center mt-6 md:mt-8">
             <Link to="/video-analisis">
@@ -304,6 +267,16 @@ const OurWork = () => {
           </div>
         )}
       </div>
+
+      {/* Lightbox */}
+      {lightboxSrc && (
+        <div className="fixed inset-0 z-50 bg-background/90 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setLightboxSrc(null)}>
+          <button className="absolute top-4 right-4 text-foreground/70 hover:text-foreground transition-colors" onClick={() => setLightboxSrc(null)}>
+            <X className="h-8 w-8" />
+          </button>
+          <img src={lightboxSrc} alt="Enlarged screenshot" className="max-w-full max-h-[90vh] object-contain rounded-xl shadow-2xl" onClick={(e) => e.stopPropagation()} />
+        </div>
+      )}
     </section>
   );
 };
