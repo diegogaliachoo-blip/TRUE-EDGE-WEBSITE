@@ -624,8 +624,43 @@ const ArticlePage = () => {
                   </Button>
                 </div>
               </>
+            ) : translatedContent?.content ? (
+              // Translated content (Spanish or other language from articleContent)
+              <>
+                <div 
+                  className="article-content space-y-6 text-white/90 text-lg leading-relaxed [&_h2]:font-serif [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mb-8 [&_h2]:pb-4 [&_h2]:border-b [&_h2]:border-white/20 [&_h2]:tracking-tight [&_h2]:leading-tight [&_h2]:mt-16 [&_h3]:font-serif [&_h3]:text-3xl [&_h3]:font-bold [&_h3]:text-white [&_h3]:mb-6 [&_h3]:mt-10 [&_h3]:tracking-tight [&_h4]:font-serif [&_h4]:text-3xl [&_h4]:font-bold [&_h4]:text-white/70 [&_h4]:mt-10 [&_h4]:mb-4 [&_h4]:italic"
+                  dangerouslySetInnerHTML={{ __html: translatedContent.content }}
+                />
+
+                {/* Options Diagram */}
+                <div className="my-20 flex justify-center">
+                  <div className="max-w-2xl bg-white/5 p-6 rounded-lg border border-white/10">
+                    <img 
+                      src={callPutDiagram} 
+                      alt="Call and Put Options Diagram - Profit/Loss Scenarios" 
+                      className="w-full h-auto rounded-lg"
+                    />
+                  </div>
+                </div>
+
+                {/* Call to Action */}
+                <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
+                  <h3 className="text-3xl font-serif font-bold text-white mb-4">
+                    {language === 'es' ? '¿Listo para mejorar tu trading?' : 'Ready to Level Up Your Trading?'}
+                  </h3>
+                  <p className="text-white/70 mb-6 text-lg leading-relaxed">
+                    {language === 'es' ? 'Únete a True Edge Academy y accede a análisis diarios, señales de expertos y una comunidad de traders exitosos.' : 'Join True Edge Academy and get access to daily market analysis, expert signals, and a community of successful traders.'}
+                  </p>
+                  <Button 
+                    onClick={() => navigate("/#contact")}
+                    className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all"
+                  >
+                    {language === 'es' ? 'Únete a la Comunidad' : 'Join the Community'}
+                  </Button>
+                </div>
+              </>
             ) : (
-              // Original Article 1 Layout
+              // Original Article 1 Layout (English fallback)
               <>
             {/* Call Options Section */}
             <section>
