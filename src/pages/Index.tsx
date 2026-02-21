@@ -9,6 +9,7 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SpanishPromoPopup from "@/components/SpanishPromoPopup";
+import AnimatedSection from "@/components/AnimatedSection";
 
 const Index = () => {
   return (
@@ -17,13 +18,27 @@ const Index = () => {
       <Navigation />
       <main>
         <Hero />
-        <Insights />
-        <Academy />
-        <OurWork />
-        <PortfolioPerformance />
-        <About />
-        <Services />
-        <Contact />
+        <AnimatedSection>
+          <Insights />
+        </AnimatedSection>
+        <AnimatedSection delay={50}>
+          <Academy />
+        </AnimatedSection>
+        <AnimatedSection delay={50}>
+          <OurWork />
+        </AnimatedSection>
+        <AnimatedSection delay={50}>
+          <PortfolioPerformance />
+        </AnimatedSection>
+        <AnimatedSection delay={50}>
+          <About />
+        </AnimatedSection>
+        <AnimatedSection delay={50}>
+          <Services />
+        </AnimatedSection>
+        <AnimatedSection delay={50}>
+          <Contact />
+        </AnimatedSection>
       </main>
       <Footer />
     </div>
