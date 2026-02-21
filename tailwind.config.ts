@@ -15,8 +15,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
-        display: ['Playfair Display', 'serif'],
-        serif: ['Playfair Display', 'serif'],
+        display: ['Cormorant Garamond', 'Playfair Display', 'serif'],
+        serif: ['Cormorant Garamond', 'Playfair Display', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
