@@ -13,6 +13,8 @@ import discordSpx from "@/assets/discord-spx-iron-condor.png";
 import discordSpy from "@/assets/discord-spy-call.png";
 import discordIntc from "@/assets/discord-intc-call.png";
 import discordPcg from "@/assets/discord-pcg-call.png";
+import inbxTicker from "@/assets/inbx-ticker.png";
+import crmlTicker from "@/assets/crml-ticker.png";
 
 const DISCORD_LINK = "https://discord.gg/6zSTzr5K";
 
@@ -56,8 +58,8 @@ const OurWork = () => {
   }, [emblaApi]);
 
   const trades = [
-    { titleKey: 'ourwork.trade1.title', subtitleKey: 'ourwork.trade1.subtitle', flowKey: 'ourwork.trade1.flow', outcomeKey: 'ourwork.trade1.outcome', lessonKey: 'ourwork.trade1.lesson' },
-    { titleKey: 'ourwork.trade2.title', subtitleKey: 'ourwork.trade2.subtitle', flowKey: 'ourwork.trade2.flow', outcomeKey: 'ourwork.trade2.outcome', lessonKey: 'ourwork.trade2.lesson' },
+    { tickerImg: inbxTicker, tickerAlt: "INBX Inhibrx Biosciences", titleKey: 'ourwork.trade1.title', subtitleKey: 'ourwork.trade1.subtitle', flowKey: 'ourwork.trade1.flow', outcomeKey: 'ourwork.trade1.outcome', lessonKey: 'ourwork.trade1.lesson' },
+    { tickerImg: crmlTicker, tickerAlt: "CRML Critical Metals", titleKey: 'ourwork.trade2.title', subtitleKey: 'ourwork.trade2.subtitle', flowKey: 'ourwork.trade2.flow', outcomeKey: 'ourwork.trade2.outcome', lessonKey: 'ourwork.trade2.lesson' },
   ];
 
   const cardClass = "bg-card/50 backdrop-blur-sm rounded-xl border border-primary/10 shadow-xl";
@@ -158,7 +160,10 @@ const OurWork = () => {
             <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">{t('ourwork.tradeBreakdown')}</h3>
             <div className="space-y-6">
               {trades.map((trade, index) => (
-                <div key={index} className={`space-y-2 ${index > 0 ? 'pt-5 border-t border-primary/10' : ''}`}>
+                <div key={index} className={`space-y-3 ${index > 0 ? 'pt-5 border-t border-primary/10' : ''}`}>
+                  <div className="bg-background/50 rounded-lg p-3 inline-block">
+                    <img src={trade.tickerImg} alt={trade.tickerAlt} className="h-16 md:h-20 object-contain" />
+                  </div>
                   <h4 className="text-base font-semibold text-foreground flex items-start gap-2">
                     <span className="text-yellow-500 shrink-0">💥</span>
                     <span className="font-mono text-sm">{t(trade.titleKey)}</span>
