@@ -5,95 +5,43 @@ export const articleContent = {
     author: "Diego Galiacho",
     backButton: "Volver a Insights",
     content: `
-      <h2>Opciones Call sobre Acciones</h2>
+      <h2>Call Options sobre Acciones</h2>
       
-      <p>Básicamente, una opción call es una apuesta a que el precio de una acción subirá por encima de su precio de ejercicio antes de la fecha de vencimiento. El comprador de una opción call obtiene el derecho a comprar 100 acciones del activo subyacente al precio de ejercicio antes de que la opción expire, a cambio de pagar una prima. El comprador adquiere este derecho, pero no la obligación de comprar las acciones.</p>
+      <p>Esencialmente, una Call option es una apuesta a que el precio de una acción subirá por encima de su strike antes del vencimiento. El comprador de una Call recibe el derecho a comprar 100 acciones del activo subyacente al precio de strike antes de que la opción expire, a cambio de pagar una prima (premium). El comprador obtiene este derecho, pero no está obligado a comprar las acciones. El vendedor, por su parte, recibe la prima por asumir ese riesgo.</p>
       
-      <p>El vendedor, por otro lado, recibe la prima por asumir ese riesgo.</p>
+      <p>Cuando alguien vende una Call option, acepta tomar el lado opuesto de la apuesta alcista del comprador. A cambio, el vendedor cobra una prima por adelantado — un ingreso inmediato en efectivo. A cambio de ese ingreso, el vendedor acepta la obligación de vender 100 acciones al precio de strike si el comprador decide ejercer la opción. Esta prima representa la ganancia máxima del vendedor, mientras que su pérdida potencial puede ser significativa si la acción sube con fuerza por encima del strike.</p>
       
-      <p>Cuando alguien vende una opción call, acepta tomar el lado opuesto de la apuesta alcista del comprador. A cambio, el vendedor de la call cobra una prima por adelantado — un pago en efectivo que representa un ingreso inmediato. A cambio, el vendedor asume la obligación de vender 100 acciones al precio de ejercicio si el comprador decide ejercer la opción.</p>
+      <p>Si el comprador acierta y la acción supera el precio de strike, puede ejercer la opción, comprar las acciones al precio más bajo y venderlas al precio de mercado más alto. Si se equivoca y la acción no sube, la opción expira sin valor y el vendedor se queda con la prima como beneficio.</p>
       
-      <p>Esta prima representa la ganancia máxima del vendedor, mientras que su pérdida potencial puede ser significativa si la acción sube bruscamente por encima del precio de ejercicio.</p>
+      <h3>Ejemplo de Call Option</h3>
       
-      <p>Si el comprador acierta y la acción sube por encima del precio de ejercicio, puede ejercer la opción, comprar las acciones al precio más bajo y venderlas al precio de mercado más alto.</p>
+      <p>Supongamos que el 1 de mayo Apple (AAPL) cotiza a $175. Un trader cree que Apple subirá en los próximos meses y decide comprar la Call con strike $180 y vencimiento el 30 de junio. Al revisar la cadena de opciones, ve que la Call 180 cotiza a $3.50.</p>
       
-      <p>Si se equivoca y la acción no sube, la opción expira sin valor — y el vendedor conserva la prima como ganancia.</p>
+      <p>Como cada contrato representa 100 acciones, el coste total (prima) es $350. Esto le da el derecho a comprar 100 acciones de Apple a $180, independientemente de cuánto suba el precio.</p>
       
-      <h3>Ejemplo de Opción Call</h3>
+      <p>Ahora imaginemos que Apple sube a $190 antes del vencimiento. El trader puede ejercer su Call, comprar a $180 y vender inmediatamente a $190, obteniendo $10 por acción, es decir, $1.000 en total. Restando la prima pagada ($350), su beneficio neto es $650. Arriesgó $350 para ganar $650, aproximadamente una relación 2:1.</p>
       
-      <p>Supongamos que el 1 de mayo, las acciones de Apple (AAPL) cotizan a $175.</p>
+      <h3>¿Y si Apple cae?</h3>
       
-      <p>Un trader cree que Apple subirá en los próximos meses y decide comprar la opción call con strike en $180 que expira el 30 de junio.</p>
+      <p>Si el 30 de junio Apple cotiza a $160, la opción expira sin valor. Nadie compraría a $180 cuando puede hacerlo a $160 en mercado. El vendedor se queda con los $350 de prima.</p>
       
-      <p>Al revisar la cadena de opciones de junio 30, encuentra que la call 180 se cotiza a $3.50.</p>
+      <h2>Put Options sobre Acciones</h2>
       
-      <p>Como cada contrato de opciones representa 100 acciones, el costo total (la prima) es de $350. Esto le da al trader el derecho a comprar 100 acciones de Apple a $180, sin importar cuánto suba la acción.</p>
+      <p>Esencialmente, una Put option es una apuesta a que el precio de una acción caerá por debajo de su strike antes del vencimiento. El comprador de una Put recibe el derecho a vender 100 acciones al precio de strike antes de que la opción expire, pagando una prima por ese derecho. No está obligado a vender. El vendedor recibe la prima por asumir ese riesgo.</p>
       
-      <p>Ahora imagina que Apple sube a $190 antes de que la opción expire.</p>
+      <p>Cuando alguien vende una Put option, toma el lado contrario de la apuesta bajista del comprador. A cambio de la prima recibida, el vendedor acepta la obligación de comprar 100 acciones al precio de strike si el comprador ejerce la opción. La prima representa la ganancia máxima del vendedor, mientras que su pérdida puede ser significativa si la acción cae con fuerza.</p>
       
-      <p>El trader puede ejercer su call, comprar las acciones a $180 y venderlas inmediatamente a $190 — ganando $10 por acción, o $1,000 en total.</p>
+      <p>Si el comprador acierta y la acción cae por debajo del strike, puede ejercer la Put, vender las acciones al precio más alto del strike y recomprarlas a menor precio en mercado. Si se equivoca y la acción sube, la opción expira sin valor y el vendedor conserva la prima.</p>
       
-      <p>Después de restar la prima de $350 que pagó, su ganancia neta es de $650.</p>
+      <h3>Ejemplo de Put Option</h3>
       
-      <p>En este caso, arriesgó $350 para ganar $650 — casi una proporción 2:1 de recompensa a riesgo.</p>
+      <p>Supongamos que el 1 de mayo Tesla (TSLA) cotiza a $250. Un trader cree que Tesla caerá y decide comprar la Put con strike $240 y vencimiento el 30 de junio. La Put 240 cotiza a $5.</p>
       
-      <p>¿Pero qué pasa si Apple cae en lugar de subir?</p>
+      <p>Cada contrato representa 100 acciones, por lo que el coste total es $500. Esto le da el derecho a vender 100 acciones a $240.</p>
       
-      <p>Si para el 30 de junio Apple cotiza a $160, la opción expirará sin valor.</p>
+      <p>Si Tesla cae a $220 antes del vencimiento, el trader puede ejercer la Put, vender a $240 y recomprar a $220, ganando $20 por acción ($2.000). Tras restar la prima de $500, su beneficio neto es $1.500, una relación 3:1.</p>
       
-      <p>Al fin y al cabo, nadie querría comprar acciones a $180 cuando puede adquirirlas en el mercado por $160.</p>
-      
-      <p>El vendedor de la call simplemente conserva la prima de $350, y la operación termina ahí.</p>
-      
-      <h2>Opciones Put sobre Acciones</h2>
-      
-      <p>Básicamente, una opción put es una apuesta a que el precio de una acción caerá por debajo de su precio de ejercicio antes de la fecha de vencimiento.</p>
-      
-      <p>El comprador de una opción put obtiene el derecho a vender 100 acciones del activo subyacente al precio de ejercicio antes de que la opción expire, a cambio de pagar una prima.</p>
-      
-      <p>El comprador adquiere este derecho, pero no la obligación de vender las acciones.</p>
-      
-      <p>El vendedor, por otro lado, recibe la prima por asumir ese riesgo.</p>
-      
-      <p>Cuando alguien vende una opción put, acepta tomar el lado opuesto de la apuesta bajista del comprador.</p>
-      
-      <p>A cambio, el vendedor de la put cobra una prima por adelantado — un pago en efectivo que representa un ingreso inmediato.</p>
-      
-      <p>En contraparte, el vendedor asume la obligación de comprar 100 acciones al precio de ejercicio si el comprador decide ejercer la opción.</p>
-      
-      <p>Esa prima representa la ganancia máxima del vendedor, mientras que su pérdida potencial puede ser considerable si la acción cae bruscamente por debajo del precio de ejercicio.</p>
-      
-      <p>Si el comprador acierta y la acción cae por debajo del precio de ejercicio, puede ejercer la opción, vender las acciones al precio más alto del strike y recomprarlas al precio de mercado más bajo.</p>
-      
-      <p>Si se equivoca y la acción sube, la opción expira sin valor — y el vendedor conserva la prima como ganancia.</p>
-      
-      <h3>Ejemplo de Opción Put</h3>
-      
-      <p>Supongamos que el 1 de mayo, las acciones de Tesla (TSLA) cotizan a $250.</p>
-      
-      <p>Un trader cree que Tesla bajará en los próximos meses y decide comprar la opción put con strike en $240 que expira el 30 de junio.</p>
-      
-      <p>Al revisar la cadena de opciones de junio 30, encuentra que la put 240 se cotiza a $5.</p>
-      
-      <p>Como cada contrato representa 100 acciones, el costo total (la prima) es de $500.</p>
-      
-      <p>Esto le da al trader el derecho a vender 100 acciones de Tesla a $240, sin importar cuánto caiga la acción.</p>
-      
-      <p>Ahora imagina que Tesla cae a $220 antes de que la opción expire.</p>
-      
-      <p>El trader puede ejercer la put, vender las acciones a $240 y recomprarlas a $220 — ganando $20 por acción, o $2,000 en total.</p>
-      
-      <p>Después de restar la prima de $500, su ganancia neta es de $1,500.</p>
-      
-      <p>En este caso, arriesgó $500 para ganar $1,500 — una proporción 3:1 de recompensa a riesgo.</p>
-      
-      <p>¿Pero qué pasa si Tesla sube en lugar de caer?</p>
-      
-      <p>Si para el 30 de junio Tesla cotiza a $270, la opción expirará sin valor.</p>
-      
-      <p>Nadie ejercería el derecho a vender acciones por $240 cuando puede venderlas en el mercado por $270.</p>
-      
-      <p>El vendedor de la put conserva la prima de $500, y la operación termina ahí.</p>
+      <p>Si Tesla sube a $270, la opción expira sin valor y el vendedor se queda con la prima de $500.</p>
     `
     }
   },
