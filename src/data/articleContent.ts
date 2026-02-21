@@ -43,6 +43,59 @@ export const articleContent = {
       
       <p>Si Tesla sube a $270, la opción expira sin valor y el vendedor se queda con la prima de $500.</p>
     `
+    },
+    "2": {
+      title: "The Greeks: Dominando el Riesgo y la Sensibilidad en el Trading de Opciones",
+      author: "Diego Galiacho",
+      backButton: "Volver a Insights",
+      content: `
+        <p>El trading de opciones ofrece oportunidades únicas de rentabilidad, pero también implica complejidades que requieren una comprensión profunda del riesgo. Entre las herramientas más importantes para gestionar estas complejidades se encuentran los Greeks — un conjunto de métricas que miden la sensibilidad del precio de una opción frente a distintos factores del mercado. Dominar los Greeks permite a los traders tomar decisiones informadas, gestionar el riesgo y optimizar estrategias en mercados alcistas, bajistas o laterales.</p>
+
+        <h2>¿Qué son los Greeks?</h2>
+        <p>En el trading de opciones, el término "Greeks" hace referencia a una serie de indicadores clave que cuantifican los distintos tipos de riesgo asociados a una posición en opciones. Cada Greek se enfoca en un factor específico que afecta el valor de la opción: el precio del activo subyacente, el tiempo, la volatilidad o los tipos de interés.</p>
+        <p>Los Greeks más utilizados son: Delta, Gamma, Theta, Vega y Rho.</p>
+
+        <h2>Delta (Δ) – Sensibilidad al Precio</h2>
+        <p>Delta mide cuánto se espera que cambie el precio de una opción ante un movimiento de $1 en el precio del activo subyacente.</p>
+        <p>En las Call options, Delta varía entre 0 y 1. En las Put options, varía entre -1 y 0.</p>
+        <p>Por ejemplo, una Call con Delta 0.6 implica que si la acción sube $1, la opción aumentará aproximadamente $0.60.</p>
+        <p>Delta también se utiliza para estimar la probabilidad de que una opción termine in-the-money y para construir estrategias Delta-neutral para cubrir riesgo direccional.</p>
+
+        <h2>Gamma (Γ) – Velocidad de Cambio de Delta</h2>
+        <p>Gamma mide la velocidad a la que cambia Delta cuando se mueve el precio del subyacente.</p>
+        <p>Un Gamma alto indica que Delta es muy sensible a los movimientos del precio, lo que puede provocar cambios rápidos en el perfil de riesgo de la posición.</p>
+        <p>Los traders utilizan Gamma para evaluar la estabilidad de coberturas Delta y anticipar cómo reaccionarán sus posiciones en entornos de alta volatilidad.</p>
+
+        <h2>Theta (Θ) – Decaimiento Temporal</h2>
+        <p>Theta cuantifica el impacto del paso del tiempo en el valor de una opción.</p>
+        <p>A medida que se acerca el vencimiento, las opciones pierden valor debido a la reducción de la probabilidad de movimientos favorables en el precio.</p>
+        <p>Para compradores de opciones, Theta suele ser negativo. Para vendedores, Theta es positivo, ya que se benefician del paso del tiempo.</p>
+        <p>Comprender Theta es fundamental para gestionar el riesgo temporal dentro de una estrategia.</p>
+
+        <h2>Vega (ν) – Sensibilidad a la Volatilidad</h2>
+        <p>Vega mide la sensibilidad del precio de una opción frente a cambios en la volatilidad implícita del activo subyacente.</p>
+        <p>Un aumento en la volatilidad incrementa el valor tanto de Calls como de Puts. Una disminución en la volatilidad reduce su valor.</p>
+        <p>Vega es especialmente importante en estrategias que buscan beneficiarse de cambios en volatilidad, como Straddles, Strangles y posiciones protectoras.</p>
+
+        <h2>Rho (ρ) – Sensibilidad a los Tipos de Interés</h2>
+        <p>Rho mide cuánto cambia el precio de una opción ante variaciones en los tipos de interés.</p>
+        <p>Aunque suele tener menor impacto en el trading de corto plazo, Rho cobra mayor relevancia en opciones de largo vencimiento o en periodos de cambios en política monetaria.</p>
+
+        <h2>¿Por qué son importantes los Greeks?</h2>
+        <p>Los Greeks proporcionan un marco estructurado para entender la relación entre riesgo y rentabilidad en el trading de opciones. Permiten:</p>
+        <ul>
+          <li>Cuantificar el impacto de los movimientos del subyacente.</li>
+          <li>Evaluar el efecto del decaimiento temporal.</li>
+          <li>Analizar la sensibilidad frente a cambios en volatilidad.</li>
+          <li>Ajustar la exposición ante variaciones en tipos de interés.</li>
+          <li>Construir coberturas y estrategias optimizadas según el entorno de mercado.</li>
+        </ul>
+
+        <h2>Uso práctico de los Greeks</h2>
+        <p>Los traders profesionales no analizan los Greeks de forma aislada, sino en conjunto.</p>
+        <p>Por ejemplo: se monitoriza Delta para medir exposición direccional, se analiza Gamma para anticipar cambios en esa exposición, y se combinan Theta y Vega para equilibrar el impacto del tiempo y la volatilidad.</p>
+        <p>Dominar los Greeks permite tener mayor control sobre estrategias complejas, desde Covered Calls y Protective Puts hasta estructuras avanzadas multi-leg como spreads, straddles e Iron Condors.</p>
+      `
     }
   },
   en: {

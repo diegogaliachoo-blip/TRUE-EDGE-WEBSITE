@@ -223,7 +223,25 @@ const ArticlePage = () => {
 
           {/* Article Body - Professional Finance Layout */}
           <div className="space-y-12 pb-24">
-            {article.showGreeksTable ? (
+            {article.showGreeksTable && translatedContent?.content ? (
+              // Greeks Article - Translated
+              <>
+                <div 
+                  className="article-content space-y-6 text-white/90 text-lg leading-relaxed [&_h2]:font-serif [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mb-8 [&_h2]:pb-4 [&_h2]:border-b [&_h2]:border-white/20 [&_h2]:tracking-tight [&_h2]:leading-tight [&_h2]:mt-16 [&_h3]:font-serif [&_h3]:text-3xl [&_h3]:font-bold [&_h3]:text-white [&_h3]:mb-6 [&_h3]:mt-10 [&_h3]:tracking-tight [&_ul]:list-disc [&_ul]:list-inside [&_ul]:space-y-3 [&_ul]:ml-4"
+                  dangerouslySetInnerHTML={{ __html: translatedContent.content }}
+                />
+                <div className="my-20 flex justify-center">
+                  <div className="max-w-4xl bg-white/5 p-6 rounded-lg border border-white/10">
+                    <img src={greeksTable} alt="Tabla de Referencia de los Greeks" className="w-full h-auto rounded-lg" />
+                  </div>
+                </div>
+                <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
+                  <h3 className="text-3xl font-serif font-bold text-white mb-4">¿Listo para llevar tu trading al siguiente nivel?</h3>
+                  <p className="text-white/70 mb-6 text-lg leading-relaxed">Únete a True Edge Academy y accede a análisis diario de mercado, señales profesionales y una comunidad activa de traders.</p>
+                  <Button onClick={() => navigate("/#contact")} className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all">Únete a la Comunidad</Button>
+                </div>
+              </>
+            ) : article.showGreeksTable ? (
               // Greeks Article Layout
               <>
                 <section>
