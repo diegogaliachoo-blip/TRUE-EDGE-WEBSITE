@@ -1,24 +1,9 @@
 import { useState, useEffect } from "react";
-import { useLanguage } from "@/contexts/LanguageContext";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
 import logo from "@/assets/te-logo-white.png";
 
-
 const Navigation = () => {
-  const { t } = useLanguage();
-  const location = useLocation();
-  const navigate = useNavigate();
-  
-  const navLinks = [
-    { name: t('nav.home'), href: "/", section: "#home" },
-    { name: t('nav.insights'), href: "/", section: "#insights" },
-    { name: t('nav.academy'), href: "/", section: "#academy" },
-    { name: t('nav.about'), href: "/", section: "#about" },
-    { name: t('nav.services'), href: "/services", section: null },
-    { name: t('nav.contact'), href: "/", section: "#contact" }
-  ];
-  
   const [scrolled, setScrolled] = useState(false);
   
   useEffect(() => {
@@ -29,76 +14,14 @@ const Navigation = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   
-  const handleNavClick = (link: { href: string; section: string | null }) => {
-    if (!link.section) {
-      navigate(link.href);
-      return;
-    }
-    
-    if (location.pathname === "/") {
-      const element = document.querySelector(link.section);
-      if (element) {
-        element.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
-    } else {
-      navigate(link.href + link.section);
-    }
-  };
-  
-  useEffect(() => {
-    if (location.pathname === "/" && location.hash) {
-      setTimeout(() => {
-        const element = document.querySelector(location.hash);
-        if (element) {
-          element.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
-        }
-      }, 100);
-    }
-  }, [location]);
-  
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-[110] transition-all duration-300 ${scrolled ? "opacity-0 -translate-y-full" : "opacity-100 translate-y-0"}`}>
-      <div className="w-full px-4 md:px-[33px] py-[10px]">
-        {/* Desktop: Logo and Social Icons Row */}
-        <div className="hidden md:flex items-start justify-between mb-4">
-          <div className="flex-1" />
+    <nav className={`fixed top-0 left-0 right-0 z-[110] transition-all duration-500 ${scrolled ? "opacity-0 -translate-y-full" : "opacity-100 translate-y-0"}`}>
+      <div className="w-full px-6 md:px-10 py-4">
+        <div className="flex items-center justify-between">
           <Link to="/">
-            <img src={logo} alt="True-Edge Academy" className="h-16 w-auto brightness-0 invert cursor-pointer" />
-          </Link>
-          <div className="flex-1 flex justify-end items-start gap-3 pt-2">
-            <LanguageSwitcher />
-          </div>
-        </div>
-
-        {/* Mobile: Logo center + Language switcher (no hamburger) */}
-        <div className="flex md:hidden items-center justify-between py-2">
-          <div className="w-8" />
-          <Link to="/" className="absolute left-1/2 -translate-x-1/2">
-            <img src={logo} alt="True-Edge Academy" className="h-14 w-auto brightness-0 invert" />
+            <img src={logo} alt="True-Edge Academy" className="h-10 md:h-12 w-auto brightness-0 invert cursor-pointer" />
           </Link>
           <LanguageSwitcher />
-        </div>
-
-        {/* Desktop Navigation Links Row */}
-        <div className={`hidden md:flex items-center justify-center mx-[333px] my-[3px] transition-all duration-300 ${scrolled ? 'opacity-0 h-0 overflow-hidden' : 'opacity-100'}`}>
-          <div className="flex items-center space-x-8">
-            {navLinks.map(link => (
-              <button 
-                key={link.name} 
-                onClick={() => handleNavClick(link)} 
-                className="text-muted-foreground hover:text-primary transition-colors relative group"
-              >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-300" />
-              </button>
-            ))}
-          </div>
         </div>
       </div>
     </nav>
