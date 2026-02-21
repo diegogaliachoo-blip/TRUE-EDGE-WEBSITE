@@ -96,6 +96,55 @@ export const articleContent = {
         <p>Por ejemplo: se monitoriza Delta para medir exposición direccional, se analiza Gamma para anticipar cambios en esa exposición, y se combinan Theta y Vega para equilibrar el impacto del tiempo y la volatilidad.</p>
         <p>Dominar los Greeks permite tener mayor control sobre estrategias complejas, desde Covered Calls y Protective Puts hasta estructuras avanzadas multi-leg como spreads, straddles e Iron Condors.</p>
       `
+    },
+    "3": {
+      title: "Construyendo una Ventaja: Estrategias Clave de Opciones que Todo Trader Debe Conocer",
+      author: "Diego Galiacho",
+      backButton: "Volver a Insights",
+      content: `
+        <p>El trading de opciones ofrece flexibilidad, apalancamiento y oportunidades para generar beneficios en mercados alcistas, bajistas o laterales. Para construir una ventaja sostenible, los traders deben dominar un conjunto de estrategias fundamentales que equilibren riesgo y rentabilidad. A continuación, presentamos algunas de las estrategias más esenciales, con ejemplos reales y posibles resultados.</p>
+
+        <h2>Covered Calls</h2>
+        <p>El covered call es una de las estrategias más populares para generar ingresos. Consiste en poseer la acción subyacente y vender una Call contra esa posición.</p>
+        <p>Esta estrategia permite cobrar primas mientras se limita el potencial alcista si la acción supera el strike. Es ideal para inversores que buscan ingresos adicionales en mercados neutrales o moderadamente alcistas sin perder la propiedad del activo.</p>
+        <p><strong>Ejemplo:</strong> Supongamos que posees 100 acciones de Apple (AAPL) a $175. Vendes una Call con strike $180 y vencimiento en un mes por una prima de $3, cobrando $300. Si AAPL sube a $182, tus acciones se venden a $180, generando $500 en ganancias por las acciones más $300 por la opción, es decir, $800 en total. Si la acción permanece por debajo de $180, conservas la prima como ingreso.</p>
+
+        <h2>Selling Puts</h2>
+        <p>La venta de Puts permite generar ingresos o adquirir acciones a un precio más bajo.</p>
+        <p>Al vender una Put, el trader cobra una prima y asume la obligación de comprar la acción al precio de strike si es asignado. Funciona bien en mercados neutrales o alcistas y es una forma eficiente de entrar en una posición con descuento.</p>
+        <p><strong>Ejemplo:</strong> Tesla (TSLA) cotiza a $250. Vendes una Put con strike $240 por $5, cobrando $500. Si TSLA se mantiene por encima de $240, la opción expira sin valor y conservas los $500. Si cae a $220, puedes ser asignado y comprar a $240, pagando efectivamente $235 tras considerar la prima.</p>
+
+        <h2>Iron Condor</h2>
+        <p>El iron condor es una estrategia neutral que obtiene beneficios cuando el activo se mantiene dentro de un rango determinado.</p>
+        <p>Consiste en vender una Call y una Put fuera del dinero y comprar opciones más alejadas para limitar el riesgo. Ofrece una relación riesgo-beneficio definida.</p>
+        <p><strong>Ejemplo:</strong> Microsoft (MSFT) cotiza a $300. Vendes la Call $310 y la Put $290, y compras la Call $315 y la Put $285. Si MSFT permanece entre $290 y $310, todas las opciones expiran sin valor y conservas la prima neta (por ejemplo, $400). Si sale del rango, las pérdidas quedan limitadas.</p>
+
+        <h2>Butterfly Spread</h2>
+        <p>El butterfly spread es una estrategia diseñada para beneficiarse cuando el precio finaliza cerca de un nivel específico.</p>
+        <p>Combina la compra y venta de múltiples opciones con strikes distintos, ofreciendo riesgo limitado y alto potencial si el precio se mantiene cerca del strike central.</p>
+        <p><strong>Ejemplo:</strong> Amazon (AMZN) cotiza a $150. Compras una Call $145, vendes dos Call $150 y compras una Call $155. Si AMZN cierra en $150, la estrategia alcanza su beneficio máximo (por ejemplo, $500). Si se aleja mucho, las pérdidas se limitan al coste inicial.</p>
+
+        <h2>Option Spreads</h2>
+        <p>Los option spreads consisten en comprar y vender opciones sobre el mismo activo con diferentes strikes o vencimientos.</p>
+        <p>Incluyen spreads verticales, horizontales y diagonales, permitiendo personalizar el perfil riesgo-beneficio y reducir el capital requerido.</p>
+        <p><strong>Ejemplo:</strong> Nvidia (NVDA) cotiza a $200. Compras una Call $205 y vendes una Call $210 por un débito neto de $2. Si NVDA sube a $210, el spread gana $3 por acción, generando $100 netos. La pérdida máxima queda limitada al coste inicial.</p>
+
+        <h2>0DTE Options y Delta 70</h2>
+        <p>Las opciones 0DTE (Zero Days to Expiration) ofrecen oportunidades de corto plazo con alto apalancamiento.</p>
+        <p>Muchos traders se enfocan en opciones con Delta cercano a 0.70, ya que proporcionan exposición direccional significativa con control de riesgo.</p>
+        <p>Estas operaciones requieren precisión, disciplina y comprensión profunda de los Greeks.</p>
+        <p><strong>Ejemplo:</strong> El índice SPX cotiza en 4700. Compras una Call 0DTE con Delta 0.70 por $15. Si el SPX sube a 4720 durante el día, la opción puede ganar entre $12 y $15, generando beneficios rápidos. Errores en timing pueden provocar pérdidas aceleradas, por lo que la gestión del riesgo es clave.</p>
+
+        <h2>Domina Estrategias Avanzadas</h2>
+        <p>En nuestro curso avanzado profundizamos en:</p>
+        <ul>
+          <li>Operaciones 0DTE</li>
+          <li>Posicionamiento con Delta alto</li>
+          <li>Spreads multi-leg</li>
+          <li>Combinaciones estratégicas</li>
+        </ul>
+        <p>Aprenderás a maximizar el potencial manteniendo el control del riesgo en distintos entornos de mercado.</p>
+      `
     }
   },
   en: {
