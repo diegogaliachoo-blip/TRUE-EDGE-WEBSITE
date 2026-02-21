@@ -1,7 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import SectionBreak from "@/components/SectionBreak";
-import InsightsTeaser from "@/components/InsightsTeaser";
 import Insights from "@/components/Insights";
 import Academy from "@/components/Academy";
 import OurWork from "@/components/OurWork";
@@ -24,9 +23,6 @@ const Index = () => {
         <Hero />
         <SectionBreak />
         <AnimatedSection>
-          <InsightsTeaser />
-        </AnimatedSection>
-        <AnimatedSection delay={50}>
           <Insights />
         </AnimatedSection>
         <AnimatedSection delay={50}>
