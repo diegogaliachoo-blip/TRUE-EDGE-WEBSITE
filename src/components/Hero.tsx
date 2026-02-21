@@ -39,11 +39,10 @@ const Hero = () => {
           </div>
           
           {/* Bilingual subtitle line */}
-          <p className="text-[10px] md:text-xs lg:text-sm text-white/50 tracking-[0.3em] uppercase font-sans font-light max-w-3xl mx-auto leading-relaxed">
-            Derivatives&nbsp;&nbsp;·&nbsp;&nbsp;Options&nbsp;&nbsp;·&nbsp;&nbsp;Futures&nbsp;&nbsp;·&nbsp;&nbsp;Institutional Analysis
-          </p>
-          <p className="text-[10px] md:text-xs lg:text-sm text-white/35 tracking-[0.3em] uppercase font-sans font-light max-w-3xl mx-auto leading-relaxed mt-1.5 mb-8 md:mb-10">
-            Derivados&nbsp;&nbsp;·&nbsp;&nbsp;Opciones&nbsp;&nbsp;·&nbsp;&nbsp;Futuros&nbsp;&nbsp;·&nbsp;&nbsp;Análisis Institucional
+          <p className="text-[10px] md:text-xs lg:text-sm text-white/50 tracking-[0.3em] uppercase font-sans font-light max-w-3xl mx-auto leading-relaxed mb-8 md:mb-10">
+            {language === 'es'
+              ? 'Opciones\u00A0\u00A0·\u00A0\u00A0Futuros\u00A0\u00A0·\u00A0\u00A0Análisis Institucional'
+              : 'Options\u00A0\u00A0·\u00A0\u00A0Futures\u00A0\u00A0·\u00A0\u00A0Institutional Analysis'}
           </p>
 
           {/* Long description - language dependent */}
