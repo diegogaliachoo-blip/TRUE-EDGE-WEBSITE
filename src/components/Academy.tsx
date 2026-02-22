@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { Mail } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { TrendingUp, Target, BookOpen, Users, ArrowRight, Play, ChevronLeft, ChevronRight } from "lucide-react";
@@ -32,7 +33,17 @@ const Academy = () => {
   const scrollPrev = useCallback(() => { emblaApi?.scrollPrev(); }, [emblaApi]);
   const scrollNext = useCallback(() => { emblaApi?.scrollNext(); }, [emblaApi]);
   
-  return <section id="academy" className="py-10 md:py-16 bg-gradient-to-b from-card/30 to-background">
+  return <section id="academy" className="relative py-10 md:py-16 bg-gradient-to-b from-card/30 to-background">
+      {/* Mini newsletter badge */}
+      <a
+        href="#contact"
+        className="absolute top-3 left-3 md:top-4 md:left-6 z-10 flex items-center gap-1.5 bg-primary/90 hover:bg-primary text-primary-foreground px-3 py-1.5 rounded-full shadow-lg transition-all duration-300 hover:scale-105 cursor-pointer group"
+      >
+        <Mail className="h-3 w-3" />
+        <span className="text-[10px] md:text-xs font-medium tracking-wide">
+          {language === 'es' ? 'Suscríbete al Newsletter' : 'Subscribe to Newsletter'}
+        </span>
+      </a>
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-6 md:mb-8 animate-fade-in">
           <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground mb-2 md:mb-3">
