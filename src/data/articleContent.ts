@@ -145,6 +145,67 @@ export const articleContent = {
         </ul>
         <p>Aprenderás a maximizar el potencial manteniendo el control del riesgo en distintos entornos de mercado.</p>
       `
+    },
+    "4": {
+      title: "Descifrando el Unusual Options Flow: El Enfoque Analítico de True Edge Academy",
+      author: "Diego Galiacho",
+      backButton: "Volver a Insights",
+      content: `
+        <p>En True Edge Academy, nuestro propósito es transformar a los traders minoristas en participantes informados del mercado, con el conocimiento y las herramientas utilizadas por profesionales. El mercado de opciones puede parecer abrumador al principio — pero cuando entiendes cómo y por qué el capital institucional se posiciona, las oportunidades se vuelven claras.</p>
+
+        <p>Ofrecemos un ecosistema completo de aprendizaje y ejecución diseñado para llevarte desde los fundamentos iniciales hasta estrategias avanzadas de nivel institucional.</p>
+
+        <h2>Educación Integral en Options</h2>
+        <p>Nuestro plan formativo paso a paso comienza con lo esencial:</p>
+        <ul>
+          <li>Comprender calls, puts, strikes y expiraciones</li>
+          <li>Los Greeks y cómo funciona realmente el pricing</li>
+          <li>Gestión del riesgo y optimización del reward</li>
+        </ul>
+        <p>A medida que avanzas, profundizamos en:</p>
+        <ul>
+          <li>Estrategias multi-leg y trading de volatilidad</li>
+          <li>Coberturas y protección de capital</li>
+          <li>Identificación de regímenes de mercado y adaptación estratégica</li>
+          <li>Análisis de institutional options flow como modelo de toma de decisiones</li>
+        </ul>
+        <p>Todo el contenido se imparte mediante videos de alta calidad dentro de nuestra plataforma Skool, permitiéndote aprender a tu propio ritmo mientras construyes una base sólida sobre el funcionamiento real del mercado.</p>
+
+        <h2>Una Comunidad Privada de Trading</h2>
+        <p>El verdadero progreso ocurre en conjunto.</p>
+        <p>Nuestra comunidad exclusiva en Discord es donde la educación se une con la ejecución:</p>
+        <ul>
+          <li>Análisis diario de mercado</li>
+          <li>Sesiones de preguntas y respuestas en vivo</li>
+          <li>Desglose detallado de operaciones</li>
+          <li>Un entorno enfocado en el crecimiento y la responsabilidad</li>
+        </ul>
+        <p>Aquí te mantienes conectado con traders experimentados y con compañeros que comparten los mismos objetivos de aprendizaje.</p>
+
+        <h2>Nuestra Ventaja: Unusual Options Flow</h2>
+        <p>Las instituciones mueven el mercado — y dejan señales.</p>
+        <p>A través de nuestro enfoque propio, rastreamos volumen inusual en opciones, permitiendo a nuestros miembros:</p>
+        <ul>
+          <li>Detectar dónde se está posicionando el capital institucional</li>
+          <li>Entender el sentimiento antes de movimientos relevantes</li>
+          <li>Recibir ideas de trading respaldadas por datos y con razonamiento claro</li>
+        </ul>
+        <p>Este conocimiento se convierte en tu ventaja táctica: seguir al smart money de forma estructurada, no emocional.</p>
+
+        <h2>Aprende. Aplica. Crece.</h2>
+        <p>True Edge Academy te proporciona:</p>
+        <p>✅ <strong>Educación</strong> — Construye confianza y criterio propio</p>
+        <p>✅ <strong>Herramientas</strong> — Obtén visión clara del comportamiento del mercado</p>
+        <p>✅ <strong>Señales</strong> — Actúa con estructura y disciplina</p>
+        <p>Guiamos a nuestros miembros en la ejecución de operaciones utilizando brokers accesibles — recomendamos Robinhood por su simplicidad y facilidad de uso.</p>
+        <p>Al finalizar el programa, los miembros poseen:</p>
+        <p>📌 Una base completa de conocimiento en options trading</p>
+        <p>📌 Un blueprint repetible para rastrear y ejecutar setups impulsados por flujo institucional</p>
+
+        <h2>Opera con Ventaja</h2>
+        <p>Si tu objetivo es elevar tu nivel, mejorar tu toma de decisiones y abordar el mercado con una mentalidad profesional — estás en el lugar correcto.</p>
+        <p><strong>Únete a True Edge Academy y desbloquea la ventaja que separa a los traders de los espectadores.</strong></p>
+      `
     }
   },
   en: {
