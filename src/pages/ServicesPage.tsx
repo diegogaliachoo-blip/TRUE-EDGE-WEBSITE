@@ -30,7 +30,7 @@ const SERVICES = [
       es: ["Señales diarias del mercado", "Análisis en tiempo real", "Sesiones Q&A en vivo", "Chat comunitario", "Webinars", "Contenido educativo: libros y videos"]
     },
     isFreeDiscord: true,
-    discordLink: "https://discord.gg/sGqAsQCyKV"
+    discordLink: "https://discord.gg/gBEMzChrAa"
   },
   {
     id: "mentorship",
