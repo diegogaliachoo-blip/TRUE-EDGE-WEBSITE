@@ -16,7 +16,7 @@ import discordPcg from "@/assets/discord-pcg-call.png";
 import inbxTicker from "@/assets/inbx-ticker.png";
 import crmlTicker from "@/assets/crml-ticker.png";
 
-const DISCORD_LINK = "https://discord.gg/6zSTzr5K";
+const DISCORD_LINK = "https://discord.gg/sGqAsQCyKV";
 
 const strategies = [
   { icon: Target, labelEs: "SPY 0DTE Options (Cero Días a Expiración)", labelEn: "SPY 0DTE Options (Zero Days to Expiration)" },
