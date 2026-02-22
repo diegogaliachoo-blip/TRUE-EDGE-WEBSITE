@@ -42,11 +42,16 @@ const OurWork = () => {
   const { t, language } = useLanguage();
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [tradeIndex, setTradeIndex] = useState(0);
   const isEs = language === "es";
 
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
+  const [tradeEmblaRef, tradeEmblaApi] = useEmblaCarousel({ loop: true });
+
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+  const tradeScrollPrev = useCallback(() => tradeEmblaApi?.scrollPrev(), [tradeEmblaApi]);
+  const tradeScrollNext = useCallback(() => tradeEmblaApi?.scrollNext(), [tradeEmblaApi]);
 
   useEffect(() => {
     if (!emblaApi) return;
@@ -56,6 +61,14 @@ const OurWork = () => {
     const autoplay = setInterval(() => emblaApi.scrollNext(), 4500);
     return () => { clearInterval(autoplay); emblaApi.off("select", onSelect); };
   }, [emblaApi]);
+
+  useEffect(() => {
+    if (!tradeEmblaApi) return;
+    const onSelect = () => setTradeIndex(tradeEmblaApi.selectedScrollSnap());
+    tradeEmblaApi.on("select", onSelect);
+    onSelect();
+    return () => { tradeEmblaApi.off("select", onSelect); };
+  }, [tradeEmblaApi]);
 
   const trades = [
     { tickerImg: inbxTicker, tickerAlt: "INBX Inhibrx Biosciences", titleKey: 'ourwork.trade1.title', subtitleKey: 'ourwork.trade1.subtitle', flowKey: 'ourwork.trade1.flow', outcomeKey: 'ourwork.trade1.outcome', lessonKey: 'ourwork.trade1.lesson' },
@@ -158,7 +171,9 @@ const OurWork = () => {
           {/* RIGHT: Trades Destacados */}
           <div className={`${cardClass} p-5 md:p-6`}>
             <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">{t('ourwork.tradeBreakdown')}</h3>
-            <div className="space-y-6">
+
+            {/* Desktop: stacked */}
+            <div className="hidden md:block space-y-6">
               {trades.map((trade, index) => (
                 <div key={index} className={`space-y-3 ${index > 0 ? 'pt-5 border-t border-primary/10' : ''}`}>
                   <div className="bg-background/50 rounded-lg p-3 w-full">
@@ -176,6 +191,44 @@ const OurWork = () => {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Mobile: carousel */}
+            <div className="md:hidden relative">
+              <div className="overflow-hidden rounded-lg" ref={tradeEmblaRef}>
+                <div className="flex">
+                  {trades.map((trade, index) => (
+                    <div key={index} className="flex-[0_0_100%] min-w-0 px-1">
+                      <div className="space-y-3">
+                        <div className="bg-background/50 rounded-lg p-3 w-full">
+                          <img src={trade.tickerImg} alt={trade.tickerAlt} className="w-full h-auto object-cover rounded" />
+                        </div>
+                        <h4 className="text-base font-semibold text-foreground flex items-start gap-2">
+                          <span className="text-yellow-500 shrink-0">💥</span>
+                          <span className="font-mono text-sm">{t(trade.titleKey)}</span>
+                        </h4>
+                        <p className="text-primary font-semibold text-sm">{t(trade.subtitleKey)}</p>
+                        <div className="text-muted-foreground space-y-1.5 leading-relaxed text-xs">
+                          <p>{t(trade.flowKey)}</p>
+                          <p>{t(trade.outcomeKey)}</p>
+                          <p className="italic text-foreground">{t(trade.lessonKey)}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <Button variant="outline" size="icon" onClick={tradeScrollPrev} className="absolute left-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8">
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <Button variant="outline" size="icon" onClick={tradeScrollNext} className="absolute right-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8">
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+              <div className="flex justify-center gap-1.5 mt-3">
+                {trades.map((_, i) => (
+                  <button key={i} onClick={() => tradeEmblaApi?.scrollTo(i)} className={`h-1.5 rounded-full transition-all ${i === tradeIndex ? 'w-5 bg-primary' : 'w-1.5 bg-muted-foreground/30'}`} />
+                ))}
+              </div>
             </div>
 
             {/* Video Button inside trades card */}
