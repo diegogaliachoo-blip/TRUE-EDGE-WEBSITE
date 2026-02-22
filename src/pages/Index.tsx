@@ -12,6 +12,7 @@ import Footer from "@/components/Footer";
 import SpanishPromoPopup from "@/components/SpanishPromoPopup";
 import NewsletterPopup from "@/components/NewsletterPopup";
 import AnimatedSection from "@/components/AnimatedSection";
+import MobileNewsletterBanner from "@/components/MobileNewsletterBanner";
 
 const Index = () => {
   return (
@@ -25,6 +26,7 @@ const Index = () => {
         <AnimatedSection>
           <Insights />
         </AnimatedSection>
+        <MobileNewsletterBanner />
         <AnimatedSection delay={50}>
           <Academy />
         </AnimatedSection>

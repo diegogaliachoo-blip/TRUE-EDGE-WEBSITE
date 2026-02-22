@@ -77,7 +77,9 @@ const NewsletterPopup = () => {
     }
   };
 
-  if (!isVisible) return null;
+  // Hide on mobile — mobile uses MobileNewsletterBanner instead
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  if (!isVisible || isMobile) return null;
 
   const benefits = language === "es"
     ? [
