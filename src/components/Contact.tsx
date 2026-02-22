@@ -100,22 +100,23 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-12 bg-gradient-to-b from-card/30 to-background">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-8 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-3">
+    <section id="contact" className="py-8 md:py-12 bg-gradient-to-b from-card/30 to-background">
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="text-center mb-6 md:mb-8 animate-fade-in">
+          <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground mb-2 md:mb-3">
             {t('contact.title')}
           </h2>
-          <p className="text-base text-muted-foreground">
+          <p className="text-sm md:text-base text-muted-foreground">
             {t('contact.subtitle')}
           </p>
         </div>
 
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-4 md:gap-6">
           <Card className="bg-gradient-card border-primary/30 shadow-glow">
-            <CardContent className="p-8 md:p-12">
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
+            <CardContent className="p-5 md:p-12">
+              <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
+                {/* Name field — hidden on mobile */}
+                <div className="hidden md:block space-y-2">
                   <Label htmlFor="name" className="text-foreground">
                     {t('contact.name')} *
                   </Label>
@@ -126,12 +127,11 @@ const Contact = () => {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="bg-background border-border focus:border-primary"
-                    required
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-foreground">
+                  <Label htmlFor="email" className="text-foreground text-sm">
                     {t('contact.email')} *
                   </Label>
                   <Input
@@ -140,13 +140,13 @@ const Contact = () => {
                     placeholder={t('contact.email')}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="bg-background border-border focus:border-primary"
+                    className="bg-background border-border focus:border-primary h-10"
                     required
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="message" className="text-foreground">
+                  <Label htmlFor="message" className="text-foreground text-sm">
                     {t('contact.message')}
                   </Label>
                   <Textarea
@@ -154,22 +154,22 @@ const Contact = () => {
                     placeholder={t('contact.messagePlaceholder')}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="bg-background border-border focus:border-primary min-h-[120px]"
-                    rows={4}
+                    className="bg-background border-border focus:border-primary min-h-[80px] md:min-h-[120px]"
+                    rows={3}
                   />
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg group shadow-glow"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 md:py-6 text-sm md:text-lg group shadow-glow"
                 >
                   {t('contact.send')}
-                  <Send className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+                  <Send className="ml-2 h-4 w-4 md:h-5 md:w-5 group-hover:translate-x-1 transition-transform" />
                 </Button>
 
                 <Button
                   type="button"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg mt-4 shadow-glow"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 md:py-6 text-sm md:text-lg mt-2 md:mt-4 shadow-glow"
                   asChild
                 >
                   <a
@@ -182,8 +182,8 @@ const Contact = () => {
                 </Button>
               </form>
 
-              <div className="mt-12 pt-8 border-t border-border">
-                <p className="text-center text-muted-foreground mb-6">
+              <div className="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-border">
+                <p className="text-center text-muted-foreground text-sm mb-4 md:mb-6">
                   {t('contact.social')}
                 </p>
                 
@@ -273,19 +273,19 @@ const Contact = () => {
           </Card>
 
           <Card className="bg-gradient-card border-primary/30 shadow-glow">
-            <CardContent className="p-8 md:p-12">
-              <div className="text-center mb-6">
-                <h3 className="text-2xl md:text-3xl font-display font-bold text-foreground mb-3">
+            <CardContent className="p-5 md:p-12">
+              <div className="text-center mb-4 md:mb-6">
+                <h3 className="text-xl md:text-3xl font-display font-bold text-foreground mb-2 md:mb-3">
                   {t('contact.newsletter.title')}
                 </h3>
-                <p className="text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {t('contact.newsletter.description')}
                 </p>
               </div>
 
-              <form onSubmit={handleNewsletterSubmit} className="space-y-6">
+              <form onSubmit={handleNewsletterSubmit} className="space-y-4 md:space-y-6">
                 <div className="space-y-2">
-                  <Label htmlFor="newsletter-email" className="text-foreground">
+                  <Label htmlFor="newsletter-email" className="text-foreground text-sm">
                     {t('contact.newsletter.email')} *
                   </Label>
                   <Input
@@ -294,17 +294,17 @@ const Contact = () => {
                     placeholder={t('contact.newsletter.email')}
                     value={newsletterEmail}
                     onChange={(e) => setNewsletterEmail(e.target.value)}
-                    className="bg-background border-border focus:border-primary"
+                    className="bg-background border-border focus:border-primary h-10"
                     required
                   />
                 </div>
 
                 <Button
                   type="submit"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 text-lg group shadow-glow"
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 md:py-6 text-sm md:text-lg group shadow-glow"
                 >
                   {t('contact.newsletter.subscribe')}
-                  <Mail className="ml-2 h-5 w-5 group-hover:scale-110 transition-transform" />
+                  <Mail className="ml-2 h-4 w-4 md:h-5 md:w-5 group-hover:scale-110 transition-transform" />
                 </Button>
               </form>
             </CardContent>
