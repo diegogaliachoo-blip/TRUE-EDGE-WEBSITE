@@ -6,7 +6,7 @@ import { MessageCircle, UserCheck, Sparkles, ChevronLeft, ChevronRight } from "l
 import { Link, useNavigate } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
 
-const DISCORD_LINK = "https://discord.gg/sGqAsQCyKV";
+const DISCORD_LINK = "https://discord.gg/gBEMzChrAa";
 
 const Services = () => {
   const { t, language } = useLanguage();

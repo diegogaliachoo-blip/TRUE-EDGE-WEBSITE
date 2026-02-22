@@ -36,7 +36,7 @@ const SpanishPromoPopup = () => {
 
   const handleDiscordCTA = () => {
     setIsDiscordVisible(false);
-    window.open('https://discord.gg/sGqAsQCyKV', '_blank');
+    window.open('https://discord.gg/gBEMzChrAa', '_blank');
   };
 
   return (
