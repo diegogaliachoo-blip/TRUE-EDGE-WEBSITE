@@ -42,7 +42,7 @@ const SpanishPromoPopup = () => {
   return (
     <>
       {isDiscordVisible && (
-        <div className="fixed bottom-4 left-4 z-50 w-80 animate-slide-in-left">
+        <div className="fixed bottom-4 left-4 z-50 w-80 animate-slide-in-left hidden md:block">
           <div className="relative bg-card/95 backdrop-blur-sm rounded-xl border border-primary/30 p-4 shadow-lg shadow-primary/10">
             <button
               onClick={handleCloseDiscord}
