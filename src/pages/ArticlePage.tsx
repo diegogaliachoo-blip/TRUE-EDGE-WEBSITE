@@ -478,8 +478,21 @@ const ArticlePage = () => {
                   </Button>
                 </div>
               </>
+            ) : article.content === 'article4Content' && translatedContent?.content ? (
+              // Article 4 - Translated (Spanish)
+              <>
+                <div 
+                  className="article-content space-y-6 text-white/90 text-lg leading-relaxed [&_h2]:font-serif [&_h2]:text-4xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:mb-8 [&_h2]:pb-4 [&_h2]:border-b [&_h2]:border-white/20 [&_h2]:tracking-tight [&_h2]:leading-tight [&_h2]:mt-16 [&_ul]:list-disc [&_ul]:list-inside [&_ul]:space-y-3 [&_ul]:ml-4 [&_ul]:my-4"
+                  dangerouslySetInnerHTML={{ __html: translatedContent.content }}
+                />
+                <div className="mt-20 p-10 bg-gradient-to-r from-[#1f3c88]/30 to-[#1f3c88]/10 border-l-4 border-[#1f3c88] rounded-r-lg">
+                  <h3 className="text-3xl font-serif font-bold text-white mb-4">¿Listo para comenzar tu camino?</h3>
+                  <p className="text-white/70 mb-6 text-lg leading-relaxed">Contáctanos para conocer más sobre cómo unirte a True Edge Academy y obtener acceso a nuestra formación integral, comunidad privada y análisis de nivel institucional.</p>
+                  <Button onClick={() => navigate("/#contact")} className="bg-[#1f3c88] hover:bg-[#1f3c88]/80 text-white font-semibold px-8 py-6 text-lg shadow-lg hover:shadow-xl transition-all">Únete a la Comunidad</Button>
+                </div>
+              </>
             ) : article.content === 'article4Content' ? (
-              // Article 4 - True Edge Academy
+              // Article 4 - English
               <>
                 <section>
                   <p className="text-white/90 text-lg leading-relaxed mb-8">
