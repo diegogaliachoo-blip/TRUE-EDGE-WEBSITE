@@ -29,8 +29,8 @@ const About = () => {
               <div className="space-y-3 text-foreground/90 leading-relaxed text-sm">
                 <p>{t('about.p1')}</p>
                 <p>{t('about.p2')}</p>
-                <p>{t('about.p3')}</p>
-                <p>{t('about.p5')}</p>
+                <p className="hidden md:block">{t('about.p3')}</p>
+                <p className="hidden md:block">{t('about.p5')}</p>
                 <p>{t('about.p6')}</p>
               </div>
                   
