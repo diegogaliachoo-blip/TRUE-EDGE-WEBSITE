@@ -49,7 +49,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.cta': 'Únete Ahora',
     
     // About
-    'about.title': 'Sobre Nosotros',
+    'about.title': 'Academia',
     'about.name': 'Diego López-Galiacho',
     'about.p1': 'Comencé mi trayectoria en finanzas estudiando el grado en Administración y Dirección de Empresas en la Universidad Complutense de Madrid, utilizando los mercados como una herramienta práctica para canalizar un interés previo y autodidacta por entender cómo funcionan las compañías, la economía y el comportamiento de las personas. Más que un punto de partida, los estudios fueron un marco estructurado para profundizar y monetizar esa curiosidad natural.',
     'about.p2': 'Con el objetivo de especializarme en mercados financieros, me trasladé posteriormente a Palo Alto, en Silicon Valley, donde actualmente curso un major en Finanzas, ampliando mi formación en análisis, inversión y gestión de carteras en un entorno altamente profesional, enfocado principalmente en operativas intradía en futuros y opciones y en una inversión de largo plazo en el mercado de compraventa de acciones tradicional.',
