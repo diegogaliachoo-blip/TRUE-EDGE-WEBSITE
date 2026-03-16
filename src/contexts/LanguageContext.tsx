@@ -38,7 +38,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Inicio',
     'nav.insights': 'True Edge Insights',
     'nav.academy': 'Academia',
-    'nav.about': 'Sobre Nosotros',
+    'nav.about': 'Academia',
     'nav.services': 'Servicios',
     'nav.contact': 'Contacto',
     
@@ -49,7 +49,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.cta': 'Únete Ahora',
     
     // About
-    'about.title': 'Sobre Nosotros',
+    'about.title': 'Academia',
     'about.name': 'Diego López-Galiacho',
     'about.p1': 'Comencé mi trayectoria en finanzas estudiando el grado en Administración y Dirección de Empresas en la Universidad Complutense de Madrid, utilizando los mercados como una herramienta práctica para canalizar un interés previo y autodidacta por entender cómo funcionan las compañías, la economía y el comportamiento de las personas. Más que un punto de partida, los estudios fueron un marco estructurado para profundizar y monetizar esa curiosidad natural.',
     'about.p2': 'Con el objetivo de especializarme en mercados financieros, me trasladé posteriormente a Palo Alto, en Silicon Valley, donde actualmente curso un major en Finanzas, ampliando mi formación en análisis, inversión y gestión de carteras en un entorno altamente profesional, enfocado principalmente en operativas intradía en futuros y opciones y en una inversión de largo plazo en el mercado de compraventa de acciones tradicional.',
@@ -163,7 +163,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Home',
     'nav.insights': 'True Edge Insights',
     'nav.academy': 'Academy',
-    'nav.about': 'About',
+    'nav.about': 'Academy',
     'nav.services': 'Services',
     'nav.contact': 'Contact',
     
@@ -174,7 +174,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.cta': 'Join Now',
     
     // About
-    'about.title': 'About Us',
+    'about.title': 'Academy',
     'about.name': 'Diego López-Galiacho',
     'about.p1': 'I began my journey in finance studying a degree in Business Administration at the Complutense University of Madrid, using the markets as a practical tool to channel a prior, self-taught interest in understanding how companies, the economy, and human behavior work. More than a starting point, my studies provided a structured framework to deepen and monetize that natural curiosity.',
     'about.p2': 'With the goal of specializing in financial markets, I later moved to Palo Alto, in Silicon Valley, where I am currently pursuing a major in Finance, expanding my training in analysis, investment, and portfolio management in a highly professional environment, primarily focused on intraday futures and options trading and long-term investment in traditional equity markets.',
