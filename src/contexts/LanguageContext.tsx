@@ -163,7 +163,7 @@ const translations: Record<Language, Record<string, string>> = {
     'nav.home': 'Home',
     'nav.insights': 'True Edge Insights',
     'nav.academy': 'Academy',
-    'nav.about': 'About',
+    'nav.about': 'Academy',
     'nav.services': 'Services',
     'nav.contact': 'Contact',
     
