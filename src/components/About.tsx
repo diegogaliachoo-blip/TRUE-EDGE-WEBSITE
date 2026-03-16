@@ -1,8 +1,3 @@
-import { useCallback, useEffect, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Linkedin, Instagram, Twitter, ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import edhecLogo from "@/assets/edhec-logo.png";
 import bloombergLogo from "@/assets/bloomberg-logo.png";
@@ -11,19 +6,6 @@ import cfaLogo from "@/assets/cfa-logo.png";
 
 const About = () => {
   const { t, language } = useLanguage();
-  const [aboutIndex, setAboutIndex] = useState(0);
-  const [aboutEmblaRef, aboutEmblaApi] = useEmblaCarousel({ loop: true });
-
-  const scrollPrev = useCallback(() => aboutEmblaApi?.scrollPrev(), [aboutEmblaApi]);
-  const scrollNext = useCallback(() => aboutEmblaApi?.scrollNext(), [aboutEmblaApi]);
-
-  useEffect(() => {
-    if (!aboutEmblaApi) return;
-    const onSelect = () => setAboutIndex(aboutEmblaApi.selectedScrollSnap());
-    aboutEmblaApi.on("select", onSelect);
-    onSelect();
-    return () => { aboutEmblaApi.off("select", onSelect); };
-  }, [aboutEmblaApi]);
 
   return (
     <section id="about" className="py-12 bg-gradient-to-b from-background to-card/30">
@@ -36,54 +18,6 @@ const About = () => {
 
         {/* Certifications — visible on all devices */}
         <div className="max-w-7xl mx-auto">
-          <h3 className="text-2xl font-display font-semibold text-foreground mb-8 text-center">
-            {t('about.certifications')}
-          </h3>
-          
-          <div className="flex flex-wrap justify-center gap-8 md:gap-12">
-            <div className="flex flex-col items-center group animate-fade-in w-48">
-              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
-                <img src={edhecLogo} alt="EDHEC Business School" className="w-full h-full object-contain" />
-              </div>
-              <div className="min-h-[80px] flex flex-col items-center justify-center text-center">
-                <p className="text-sm font-medium text-foreground/90 leading-snug mb-1">Introduction to Portfolio Construction and Analysis with Python</p>
-                <p className="text-xs text-foreground/60">EDHEC Business School</p>
-              </div>
-            </div>
-            <div className="flex flex-col items-center group animate-fade-in w-48">
-              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
-                <img src={bloombergLogo} alt="Bloomberg" className="w-full h-full object-contain" />
-              </div>
-              <div className="min-h-[80px] flex flex-col items-center justify-center text-center">
-                <p className="text-sm font-medium text-foreground/90 leading-snug mb-1">Bloomberg Market Concepts (BMC) Certification</p>
-                <p className="text-xs text-foreground/60">Bloomberg</p>
-              </div>
-            </div>
-            <div className="flex flex-col items-center group animate-fade-in w-48">
-              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
-                <img src={smbLogo} alt="SMB Capital" className="w-full h-full object-contain" />
-              </div>
-              <div className="min-h-[80px] flex flex-col items-center justify-center text-center">
-                <p className="text-sm font-medium text-foreground/90 leading-snug mb-1">Options Trading Intensive</p>
-                <p className="text-xs text-foreground/60">SMB Capital</p>
-              </div>
-            </div>
-            <div className="flex flex-col items-center group animate-fade-in w-48">
-              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/30 shadow-glow p-5 flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-105 group-hover:border-primary/60 group-hover:shadow-xl">
-                <img src={cfaLogo} alt="CFA Institute" className="w-full h-full object-contain" />
-              </div>
-              <div className="min-h-[80px] flex flex-col items-center justify-center text-center">
-                <p className="text-sm font-medium text-foreground/90 leading-snug mb-1">
-                  {language === 'es' ? 'Candidato a Nivel 1' : 'CFA Level 1 Candidate'}
-                </p>
-                <p className="text-xs text-foreground/60">CFA Institute</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
           <h3 className="text-2xl font-display font-semibold text-foreground mb-8 text-center">
             {t('about.certifications')}
           </h3>
