@@ -174,7 +174,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.cta': 'Join Now',
     
     // About
-    'about.title': 'About Us',
+    'about.title': 'Academy',
     'about.name': 'Diego López-Galiacho',
     'about.p1': 'I began my journey in finance studying a degree in Business Administration at the Complutense University of Madrid, using the markets as a practical tool to channel a prior, self-taught interest in understanding how companies, the economy, and human behavior work. More than a starting point, my studies provided a structured framework to deepen and monetize that natural curiosity.',
     'about.p2': 'With the goal of specializing in financial markets, I later moved to Palo Alto, in Silicon Valley, where I am currently pursuing a major in Finance, expanding my training in analysis, investment, and portfolio management in a highly professional environment, primarily focused on intraday futures and options trading and long-term investment in traditional equity markets.',
