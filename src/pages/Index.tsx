@@ -10,8 +10,8 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SpanishPromoPopup from "@/components/SpanishPromoPopup";
-import NewsletterPopup from "@/components/NewsletterPopup";
 import AnimatedSection from "@/components/AnimatedSection";
+import TestimonialsSection from "@/components/TestimonialsSection";
 import MobileNewsletterBanner from "@/components/MobileNewsletterBanner";
 
 const Index = () => {
