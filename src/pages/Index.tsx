@@ -10,15 +10,13 @@ import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import SpanishPromoPopup from "@/components/SpanishPromoPopup";
-import NewsletterPopup from "@/components/NewsletterPopup";
 import AnimatedSection from "@/components/AnimatedSection";
-import MobileNewsletterBanner from "@/components/MobileNewsletterBanner";
+import TestimonialsSection from "@/components/TestimonialsSection";
 
 const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <SpanishPromoPopup />
-      <NewsletterPopup />
       <Navigation />
       <main>
         <Hero />
@@ -26,7 +24,6 @@ const Index = () => {
         <AnimatedSection>
           <Insights />
         </AnimatedSection>
-        <MobileNewsletterBanner />
         <AnimatedSection delay={50}>
           <Academy />
         </AnimatedSection>
@@ -38,6 +35,9 @@ const Index = () => {
         </AnimatedSection>
         <AnimatedSection delay={50}>
           <About />
+        </AnimatedSection>
+        <AnimatedSection delay={50}>
+          <TestimonialsSection />
         </AnimatedSection>
         <AnimatedSection delay={50}>
           <Services />
