@@ -1,10 +1,13 @@
-import { useState, useEffect, useCallback } from "react";
-import { Star } from "lucide-react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { Star, Quote } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { Separator } from "@/components/ui/separator";
 
 interface Testimonial {
   name: string;
   role: string;
+  roleEs: string;
   rating: number;
   content: string;
   spanish: string;
@@ -14,6 +17,7 @@ const testimonials: Testimonial[] = [
   {
     name: "TOM",
     role: "Private Investor",
+    roleEs: "Inversor Privado",
     rating: 5,
     content:
       "Thanks to True Edge Academy, I finally understood financial derivatives, especially options. More importantly, I discovered the unusual volume strategy, which allows me to anticipate institutional positioning before the market reacts.",
@@ -23,6 +27,7 @@ const testimonials: Testimonial[] = [
   {
     name: "DIEGO RAMALLO",
     role: "Trader",
+    roleEs: "Trader",
     rating: 5,
     content:
       "The unusual volume strategy and the trade entries shared in the Discord have already paid for an entire year of membership. The edge comes from understanding positioning, not reacting to price.",
@@ -33,141 +38,137 @@ const testimonials: Testimonial[] = [
 
 const TestimonialsSection = () => {
   const { language } = useLanguage();
-  const [active, setActive] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [direction, setDirection] = useState<"left" | "right">("right");
-  const [isAnimating, setIsAnimating] = useState(false);
+  const { ref, isVisible } = useScrollAnimation(0.2);
 
   const goTo = useCallback(
     (index: number) => {
-      if (isAnimating || index === active) return;
-      setDirection(index > active ? "right" : "left");
-      setIsAnimating(true);
-      setTimeout(() => {
-        setActive(index);
-        setTimeout(() => setIsAnimating(false), 50);
-      }, 400);
+      if (index === activeIndex) return;
+      setActiveIndex(index);
     },
-    [active, isAnimating]
+    [activeIndex]
   );
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || testimonials.length <= 1) return;
     const interval = setInterval(() => {
-      goTo((active + 1) % testimonials.length);
+      setActiveIndex((c) => (c + 1) % testimonials.length);
     }, 6000);
     return () => clearInterval(interval);
-  }, [active, isPaused, goTo]);
+  }, [isPaused]);
 
-  const current = testimonials[active];
+  const current = testimonials[activeIndex];
 
   return (
-    <section
-      id="testimonials"
-      className="py-20 md:py-28"
-      style={{ backgroundColor: "#0A0A0A" }}
-    >
-      <div className="max-w-3xl mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2
-            className="text-3xl md:text-4xl font-semibold tracking-[0.08em] mb-3"
-            style={{ color: "#B39257", fontFamily: "'Times New Roman', Georgia, serif" }}
-          >
-            {language === "es" ? "Perspectivas de Clientes" : "Client Perspectives"}
-          </h2>
-          <p
-            className="text-sm md:text-base tracking-[0.12em] uppercase"
-            style={{ color: "rgba(255,255,255,0.45)", fontFamily: "'Times New Roman', Georgia, serif" }}
-          >
-            {language === "es"
-              ? "Resultados reales desde la ejecución disciplinada"
-              : "Real outcomes from disciplined execution"}
-          </p>
-        </div>
+    <section id="testimonials" className="py-16 md:py-24 bg-background">
+      <div
+        ref={ref}
+        className={`max-w-6xl mx-auto px-6 transition-all duration-700 ease-out ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}
+      >
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
+          {/* Left side — heading + dots */}
+          <div className="flex flex-col gap-6">
+            <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5 w-fit">
+              <Star className="h-3.5 w-3.5 text-primary" />
+              <span className="text-xs tracking-[0.15em] uppercase font-sans text-primary font-medium">
+                {language === "es" ? "Testimonios" : "Testimonials"}
+              </span>
+            </div>
 
-        {/* Testimonial Card */}
-        <div
-          className="relative min-h-[280px] md:min-h-[240px]"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <div
-            className={`transition-all duration-[600ms] ease-in-out ${
-              isAnimating
-                ? `opacity-0 ${direction === "right" ? "translate-x-8" : "-translate-x-8"}`
-                : "opacity-100 translate-x-0"
-            }`}
-          >
-            {/* Stars */}
-            <div className="flex justify-center gap-1 mb-8">
-              {Array.from({ length: current.rating }).map((_, i) => (
-                <Star
-                  key={i}
-                  className="h-4 w-4"
-                  style={{ color: "#B39257", fill: "#B39257" }}
+            <h2 className="text-2xl md:text-4xl font-display font-semibold text-foreground tracking-[0.04em]">
+              {language === "es" ? "Perspectivas de Clientes" : "Client Perspectives"}
+            </h2>
+
+            <p className="text-sm md:text-base text-muted-foreground font-sans font-light leading-relaxed max-w-md">
+              {language === "es"
+                ? "Resultados reales desde la ejecución disciplinada y el análisis institucional."
+                : "Real outcomes from disciplined execution and institutional-grade analysis."}
+            </p>
+
+            {/* Navigation dots */}
+            <div className="flex items-center gap-2 mt-4">
+              {testimonials.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => goTo(index)}
+                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                    activeIndex === index
+                      ? "w-10 bg-primary"
+                      : "w-2.5 bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                  }`}
+                  aria-label={`Testimonial ${index + 1}`}
                 />
               ))}
             </div>
-
-            {/* Quote */}
-            <blockquote
-              className="text-center text-base md:text-lg leading-relaxed mb-4"
-              style={{
-                color: "rgba(255,255,255,0.85)",
-                fontFamily: "'Times New Roman', Georgia, serif",
-              }}
-            >
-              "{language === "es" ? current.spanish : current.content}"
-            </blockquote>
-
-            {/* Spanish subtitle when in English */}
-            {language !== "es" && (
-              <p
-                className="text-center text-sm leading-relaxed mb-8 italic"
-                style={{
-                  color: "rgba(255,255,255,0.35)",
-                  fontFamily: "'Times New Roman', Georgia, serif",
-                }}
-              >
-                "{current.spanish}"
-              </p>
-            )}
-
-            {/* Attribution */}
-            <div className="text-center mt-8">
-              <p
-                className="text-sm tracking-[0.2em] font-medium mb-1"
-                style={{ color: "#B39257" }}
-              >
-                {current.name}
-              </p>
-              <p
-                className="text-xs tracking-[0.15em] uppercase"
-                style={{ color: "rgba(255,255,255,0.4)" }}
-              >
-                {current.role}
-              </p>
-            </div>
           </div>
-        </div>
 
-        {/* Dots */}
-        <div className="flex justify-center gap-3 mt-12">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              className="transition-all duration-500"
-              style={{
-                width: i === active ? 24 : 6,
-                height: 6,
-                borderRadius: 3,
-                backgroundColor: i === active ? "#B39257" : "rgba(179,146,87,0.25)",
-              }}
-              aria-label={`Testimonial ${i + 1}`}
-            />
-          ))}
+          {/* Right side — testimonial cards */}
+          <div
+            className="relative"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {testimonials.map((testimonial, index) => {
+              const isActive = index === activeIndex;
+              const offset = index - activeIndex;
+
+              return (
+                <div
+                  key={index}
+                  className={`transition-all duration-500 ease-in-out ${
+                    isActive
+                      ? "relative opacity-100 translate-y-0 scale-100 z-10"
+                      : "absolute inset-0 opacity-0 translate-y-4 scale-[0.97] z-0 pointer-events-none"
+                  }`}
+                >
+                  <div className="bg-card border border-border/50 rounded-2xl p-8 md:p-10 shadow-lg">
+                    {/* Stars */}
+                    <div className="flex items-center gap-1 mb-6">
+                      {Array.from({ length: testimonial.rating }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className="h-4 w-4 text-primary fill-primary"
+                        />
+                      ))}
+                    </div>
+
+                    {/* Quote */}
+                    <div className="flex gap-3 mb-6">
+                      <Quote className="h-5 w-5 text-primary/40 flex-shrink-0 mt-1" />
+                      <p className="text-sm md:text-base text-foreground/90 font-sans font-light leading-relaxed">
+                        {language === "es" ? testimonial.spanish : testimonial.content}
+                      </p>
+                    </div>
+
+                    <Separator className="mb-6 bg-border/30" />
+
+                    {/* Attribution */}
+                    <div className="flex items-center gap-4">
+                      <div className="w-10 h-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
+                        <span className="text-sm font-semibold text-primary">
+                          {testimonial.name.charAt(0)}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-foreground tracking-[0.1em]">
+                          {testimonial.name}
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                          {language === "es" ? testimonial.roleEs : testimonial.role}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Decorative glow */}
+            <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
+          </div>
         </div>
       </div>
     </section>
