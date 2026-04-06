@@ -92,10 +92,10 @@ const Academy = () => {
       <MockupCarousel slides={slides} />
 
       <div className="flex flex-col gap-3 justify-center items-center pb-14 md:pb-20">
-        <MetalButton variant="primary" onClick={() => navigate('/services')}>
+        <Button variant="cool" size="lg" onClick={() => navigate('/services')} className="px-8 py-4 tracking-wider uppercase font-sans">
           {language === 'es' ? 'Únete Ya' : 'Join Now'}
           <ArrowRight className="ml-2" />
-        </MetalButton>
+        </Button>
         <Button
           onClick={() => {
             const element = document.querySelector("#our-work");
