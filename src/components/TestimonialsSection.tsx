@@ -124,7 +124,7 @@ const TestimonialsSection = () => {
                       : "absolute inset-0 opacity-0 translate-y-4 scale-[0.97] z-0 pointer-events-none"
                   }`}
                 >
-                  <div className="bg-secondary border border-border rounded-2xl p-8 md:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
+                  <div className="bg-muted border border-border rounded-2xl p-8 md:p-10 shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
                     {/* Stars */}
                     <div className="flex items-center gap-1 mb-6">
                       {Array.from({ length: testimonial.rating }).map((_, i) => (
