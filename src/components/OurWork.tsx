@@ -235,10 +235,10 @@ const OurWork = () => {
             {isEs && (
               <div className="flex justify-center mt-6 pt-5 border-t border-primary/10">
                 <Link to="/video-analisis">
-                  <Button className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm font-semibold flex items-center gap-2">
+                  <LiquidButton className="rounded-lg px-6 py-3 text-sm font-semibold flex items-center gap-2">
                     <Play className="h-4 w-4" />
                     {t('ourwork.videoButton')}
-                  </Button>
+                  </LiquidButton>
                 </Link>
               </div>
             )}
