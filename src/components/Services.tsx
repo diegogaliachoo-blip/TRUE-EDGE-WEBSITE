@@ -1,8 +1,8 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { MetalButton } from "@/components/ui/button";
 import { MessageCircle, UserCheck, Sparkles } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
-import SectionWithMockup from "./SectionWithMockup";
+import { Link } from "react-router-dom";
+import MockupCarousel from "./MockupCarousel";
 
 import discordPrimary from "@/assets/mockup-discord-primary.jpg";
 import discordSecondary from "@/assets/mockup-discord-secondary.jpg";
@@ -13,11 +13,66 @@ import appSecondary from "@/assets/mockup-app-secondary.jpg";
 
 const Services = () => {
   const { t, language } = useLanguage();
-  const navigate = useNavigate();
+
+  const slides = [
+    {
+      title: (
+        <span className="flex items-center gap-3">
+          <MessageCircle className="w-8 h-8 text-primary" />
+          Discord
+        </span>
+      ),
+      description: (
+        <div>
+          <p>{t('services.discord.description')}</p>
+          <div className="mt-4">
+            <span className="text-sm font-semibold text-primary">
+              {language === 'es' ? '¡Gratis temporalmente!' : 'Temporarily Free!'}
+            </span>
+            <p className="text-xs text-muted-foreground mt-1">
+              {language === 'es'
+                ? 'Únete ya y recibe un descuento vitalicio cuando el plan sea de pago'
+                : 'Join now and get a lifetime discount when paid'}
+            </p>
+          </div>
+        </div>
+      ),
+      primaryImageSrc: discordPrimary,
+      secondaryImageSrc: discordSecondary,
+    },
+    {
+      title: (
+        <span className="flex items-center gap-3">
+          <UserCheck className="w-8 h-8 text-primary" />
+          {t('services.mentorship.title')}
+        </span>
+      ),
+      description: t('services.mentorship.description'),
+      primaryImageSrc: mentorshipPrimary,
+      secondaryImageSrc: mentorshipSecondary,
+      reverseLayout: true,
+    },
+    {
+      title: (
+        <span className="flex items-center gap-3">
+          <Sparkles className="w-8 h-8 text-primary" />
+          {t('services.app.title')}
+        </span>
+      ),
+      description: (
+        <div>
+          <p className="text-base md:text-lg text-primary mb-2">{t('services.app.subtitle')}</p>
+          <p>{t('services.app.description')}</p>
+        </div>
+      ),
+      primaryImageSrc: appPrimary,
+      secondaryImageSrc: appSecondary,
+    },
+  ];
 
   return (
     <section id="services" className="bg-background">
-      <div className="text-center pt-14 md:pt-20 pb-4">
+      <div className="text-center pt-14 md:pt-20 pb-2">
         <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-3 md:mb-4">
           {t('services.title')}
         </h2>
@@ -26,66 +81,8 @@ const Services = () => {
         </p>
       </div>
 
-      {/* Discord */}
-      <SectionWithMockup
-        title={
-          <span className="flex items-center gap-3">
-            <MessageCircle className="w-8 h-8 text-primary" />
-            Discord
-          </span>
-        }
-        description={
-          <div>
-            <p>{t('services.discord.description')}</p>
-            <div className="mt-4">
-              <span className="text-sm font-semibold text-primary">
-                {language === 'es' ? '¡Gratis temporalmente!' : 'Temporarily Free!'}
-              </span>
-              <p className="text-xs text-muted-foreground mt-1">
-                {language === 'es'
-                  ? 'Únete ya y recibe un descuento vitalicio cuando el plan sea de pago'
-                  : 'Join now and get a lifetime discount when paid'}
-              </p>
-            </div>
-          </div>
-        }
-        primaryImageSrc={discordPrimary}
-        secondaryImageSrc={discordSecondary}
-      />
+      <MockupCarousel slides={slides} />
 
-      {/* Mentorship */}
-      <SectionWithMockup
-        title={
-          <span className="flex items-center gap-3">
-            <UserCheck className="w-8 h-8 text-primary" />
-            {t('services.mentorship.title')}
-          </span>
-        }
-        description={t('services.mentorship.description')}
-        primaryImageSrc={mentorshipPrimary}
-        secondaryImageSrc={mentorshipSecondary}
-        reverseLayout
-      />
-
-      {/* The True Edge App */}
-      <SectionWithMockup
-        title={
-          <span className="flex items-center gap-3">
-            <Sparkles className="w-8 h-8 text-primary" />
-            {t('services.app.title')}
-          </span>
-        }
-        description={
-          <div>
-            <p className="text-base md:text-lg text-primary mb-2">{t('services.app.subtitle')}</p>
-            <p>{t('services.app.description')}</p>
-          </div>
-        }
-        primaryImageSrc={appPrimary}
-        secondaryImageSrc={appSecondary}
-      />
-
-      {/* CTA */}
       <div className="pb-14 md:pb-20 text-center">
         <Link to="/services">
           <MetalButton variant="primary">
