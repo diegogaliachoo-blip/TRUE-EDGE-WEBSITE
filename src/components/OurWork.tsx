@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, Play, X, Target, TrendingUp, Shield, Zap, BarChart3, Layers } from "lucide-react";
-import { Button } from "./ui/button";
+import { Button, LiquidButton } from "./ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
 
@@ -162,9 +162,9 @@ const OurWork = () => {
             </p>
 
             <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer">
-              <Button className="w-full bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm font-semibold">
+              <LiquidButton className="w-full rounded-lg px-6 py-3 text-sm font-semibold">
                 {isEs ? "Únete al Discord" : "Join Discord"}
-              </Button>
+              </LiquidButton>
             </a>
           </div>
 
@@ -235,10 +235,10 @@ const OurWork = () => {
             {isEs && (
               <div className="flex justify-center mt-6 pt-5 border-t border-primary/10">
                 <Link to="/video-analisis">
-                  <Button className="bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm font-semibold flex items-center gap-2">
+                  <LiquidButton className="rounded-lg px-6 py-3 text-sm font-semibold flex items-center gap-2">
                     <Play className="h-4 w-4" />
                     {t('ourwork.videoButton')}
-                  </Button>
+                  </LiquidButton>
                 </Link>
               </div>
             )}
