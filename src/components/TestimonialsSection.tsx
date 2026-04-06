@@ -61,7 +61,7 @@ const TestimonialsSection = () => {
   const current = testimonials[activeIndex];
 
   return (
-    <section id="testimonials" className="py-16 md:py-24 bg-background">
+    <section id="testimonials" className="py-16 md:py-24 bg-gradient-to-b from-card/30 to-background">
       <div
         ref={ref}
         className={`max-w-6xl mx-auto px-6 transition-all duration-700 ease-out ${
