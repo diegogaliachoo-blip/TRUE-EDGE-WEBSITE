@@ -170,7 +170,8 @@ const Contact = () => {
 
                 <Button
                   type="button"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 md:py-6 text-sm md:text-lg mt-2 md:mt-4 shadow-glow"
+                  variant="cool"
+                  className="w-full py-4 md:py-6 text-sm md:text-lg mt-2 md:mt-4"
                   asChild
                 >
                   <a
