@@ -162,9 +162,9 @@ const OurWork = () => {
             </p>
 
             <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer">
-              <Button className="w-full bg-[#1e9bf0] hover:bg-[#1a8ad8] text-white rounded-lg px-6 py-3 text-sm font-semibold">
+              <LiquidButton className="w-full rounded-lg px-6 py-3 text-sm font-semibold">
                 {isEs ? "Únete al Discord" : "Join Discord"}
-              </Button>
+              </LiquidButton>
             </a>
           </div>
 
