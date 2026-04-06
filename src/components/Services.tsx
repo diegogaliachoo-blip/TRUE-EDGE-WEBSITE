@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { LiquidButton } from "@/components/ui/button";
+import { MetalButton } from "@/components/ui/button";
 import { MessageCircle, UserCheck, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
