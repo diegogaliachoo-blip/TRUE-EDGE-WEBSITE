@@ -52,10 +52,10 @@ const Hero = () => {
 
           {/* Buttons — solid primary + outline secondary */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button onClick={goToServices} size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-4 text-sm group shadow-glow animate-glow tracking-[0.15em] uppercase font-sans font-medium">
+            <LiquidButton onClick={goToServices} size="lg" className="px-10 py-4 text-sm group shadow-glow tracking-[0.15em] uppercase font-sans font-medium">
               {t('hero.cta')}
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </Button>
+            </LiquidButton>
             {language === 'es' && (
               <Button onClick={() => {
                 const element = document.querySelector("#our-work");
