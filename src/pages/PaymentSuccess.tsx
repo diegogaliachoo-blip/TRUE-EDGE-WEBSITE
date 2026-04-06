@@ -29,7 +29,7 @@ const PaymentSuccess = () => {
           </p>
           
           <Link to="/services">
-            <Button className="bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white" size="lg">
+            <Button variant="cool" size="lg">
               {language === 'es' ? 'Volver' : 'Back'}
             </Button>
           </Link>

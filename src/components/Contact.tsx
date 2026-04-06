@@ -161,7 +161,8 @@ const Contact = () => {
 
                 <Button
                   type="submit"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 md:py-6 text-sm md:text-lg group shadow-glow"
+                  variant="cool"
+                  className="w-full py-4 md:py-6 text-sm md:text-lg group"
                 >
                   {t('contact.send')}
                   <Send className="ml-2 h-4 w-4 md:h-5 md:w-5 group-hover:translate-x-1 transition-transform" />
@@ -169,7 +170,8 @@ const Contact = () => {
 
                 <Button
                   type="button"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 md:py-6 text-sm md:text-lg mt-2 md:mt-4 shadow-glow"
+                  variant="cool"
+                  className="w-full py-4 md:py-6 text-sm md:text-lg mt-2 md:mt-4"
                   asChild
                 >
                   <a
@@ -301,7 +303,8 @@ const Contact = () => {
 
                 <Button
                   type="submit"
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-4 md:py-6 text-sm md:text-lg group shadow-glow"
+                  variant="cool"
+                  className="w-full py-4 md:py-6 text-sm md:text-lg group"
                 >
                   {t('contact.newsletter.subscribe')}
                   <Mail className="ml-2 h-4 w-4 md:h-5 md:w-5 group-hover:scale-110 transition-transform" />

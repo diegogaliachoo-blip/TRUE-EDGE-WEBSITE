@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Button, MetalButton } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
@@ -88,9 +88,9 @@ const Hero = () => {
 
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <MetalButton variant="primary" onClick={goToServices}>
+            <Button variant="cool" size="lg" onClick={goToServices} className="px-10 py-4 text-sm tracking-[0.15em] uppercase font-sans font-medium">
               {t("hero.cta")} <ArrowRight className="ml-2" />
-            </MetalButton>
+            </Button>
             {language === "es" && (
               <Button
                 onClick={() => {
@@ -103,8 +103,8 @@ const Hero = () => {
                   }
                 }}
                 size="lg"
-                variant="outline"
-                className="border-white/25 hover:border-white/40 text-white/80 hover:text-white bg-transparent hover:bg-white/5 px-10 py-4 text-sm group transition-all duration-300 tracking-[0.15em] uppercase font-sans font-medium"
+                variant="cool"
+                className="px-10 py-4 text-sm tracking-[0.15em] uppercase font-sans font-medium opacity-80"
               >
                 Mira Cómo Operamos
                 <Play className="ml-2 group-hover:translate-x-1 transition-transform" />

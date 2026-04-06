@@ -1,5 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { MetalButton } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { MessageCircle, UserCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import MockupCarousel from "./MockupCarousel";
@@ -85,9 +85,9 @@ const Services = () => {
 
       <div className="pb-14 md:pb-20 text-center">
         <Link to="/services">
-          <MetalButton variant="primary">
+          <Button variant="cool" size="lg" className="px-8 py-4 tracking-wider uppercase font-sans">
             {language === 'es' ? 'Únete Ya - Elige Tu Servicio' : 'Join Now - Choose Your Service'}
-          </MetalButton>
+          </Button>
         </Link>
       </div>
     </section>

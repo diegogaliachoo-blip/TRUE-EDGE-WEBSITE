@@ -1,5 +1,4 @@
 import { Mail } from "lucide-react";
-import { MetalButton } from "@/components/ui/button";
 import { Button } from "@/components/ui/button";
 import { TrendingUp, Target, BookOpen, Users, ArrowRight, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -93,19 +92,20 @@ const Academy = () => {
       <MockupCarousel slides={slides} />
 
       <div className="flex flex-col gap-3 justify-center items-center pb-14 md:pb-20">
-        <MetalButton variant="primary" onClick={() => navigate('/services')}>
+        <Button variant="cool" size="lg" onClick={() => navigate('/services')} className="px-8 py-4 tracking-wider uppercase font-sans">
           {language === 'es' ? 'Únete Ya' : 'Join Now'}
           <ArrowRight className="ml-2" />
-        </MetalButton>
+        </Button>
         <Button
+          variant="cool"
+          size="lg"
           onClick={() => {
             const element = document.querySelector("#our-work");
             if (element) {
               element.scrollIntoView({ behavior: "smooth", block: "start" });
             }
           }}
-          size="lg"
-          className="bg-primary/20 hover:bg-primary/30 text-white border border-primary/30 px-6 py-4 text-base group shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg tracking-wider uppercase font-sans"
+          className="px-6 py-4 tracking-wider uppercase font-sans opacity-80"
         >
           {language === 'es' ? 'Mira Cómo Operamos' : 'See How We Trade'}
           <Play className="ml-2 group-hover:translate-x-1 transition-transform" />
