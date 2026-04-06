@@ -100,7 +100,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-8 md:py-12 bg-gradient-to-b from-card/30 to-background">
+    <section id="contact" className="py-8 md:py-12 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-6 md:mb-8 animate-fade-in">
           <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground mb-2 md:mb-3">

@@ -77,7 +77,7 @@ const Services = () => {
   );
 
   return (
-    <section id="services" className="py-14 md:py-20 bg-card/30">
+    <section id="services" className="py-14 md:py-20 bg-background">
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         <div className="text-center mb-10 md:mb-16">
           <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-3 md:mb-4">
