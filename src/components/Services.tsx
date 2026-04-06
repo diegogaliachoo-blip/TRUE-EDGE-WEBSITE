@@ -144,12 +144,9 @@ const Services = () => {
         {/* CTA */}
         <div className="mt-8 md:mt-12 text-center">
           <Link to="/services">
-            <LiquidButton
-              className="px-8 md:px-10 py-4 text-base md:text-lg font-medium rounded-lg shadow-glow hover:shadow-xl transition-all duration-300 tracking-wider uppercase font-sans"
-              size="lg"
-            >
+            <MetalButton variant="primary">
               {language === 'es' ? 'Únete Ya - Elige Tu Servicio' : 'Join Now - Choose Your Service'}
-            </LiquidButton>
+            </MetalButton>
           </Link>
         </div>
       </div>
