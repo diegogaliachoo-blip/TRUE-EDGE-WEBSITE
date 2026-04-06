@@ -162,7 +162,8 @@ const ServicesPage = () => {
 {service.isContact ? (
                   <Button
                     onClick={() => window.open('https://calendly.com/truedgeacademy/30min', '_blank')}
-                    className="w-full bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white"
+                    variant="cool"
+                    className="w-full"
                     size="lg"
                   >
                     {language === 'es' ? 'Contactar' : 'Contact'}
