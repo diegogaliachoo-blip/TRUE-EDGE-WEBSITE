@@ -1,5 +1,4 @@
 import { Mail } from "lucide-react";
-import { MetalButton } from "@/components/ui/button";
 import { Button } from "@/components/ui/button";
 import { TrendingUp, Target, BookOpen, Users, ArrowRight, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
