@@ -97,14 +97,15 @@ const Academy = () => {
           <ArrowRight className="ml-2" />
         </Button>
         <Button
+          variant="cool"
+          size="lg"
           onClick={() => {
             const element = document.querySelector("#our-work");
             if (element) {
               element.scrollIntoView({ behavior: "smooth", block: "start" });
             }
           }}
-          size="lg"
-          className="bg-primary/20 hover:bg-primary/30 text-white border border-primary/30 px-6 py-4 text-base group shadow-lg hover:shadow-xl transition-all duration-300 rounded-lg tracking-wider uppercase font-sans"
+          className="px-6 py-4 tracking-wider uppercase font-sans opacity-80"
         >
           {language === 'es' ? 'Mira Cómo Operamos' : 'See How We Trade'}
           <Play className="ml-2 group-hover:translate-x-1 transition-transform" />

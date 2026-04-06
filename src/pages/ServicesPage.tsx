@@ -193,7 +193,8 @@ const ServicesPage = () => {
                   <Button
                     onClick={() => handleCheckout(service.priceId!)}
                     disabled={loading}
-                    className="w-full bg-[#1e9bf0] hover:bg-[#3aa8f3] text-white"
+                    variant="cool"
+                    className="w-full"
                     size="lg"
                   >
                     {loading && selectedService === service.priceId
