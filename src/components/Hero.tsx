@@ -1,4 +1,4 @@
-import { Button } from "@/components/ui/button";
+import { Button, LiquidButton } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
