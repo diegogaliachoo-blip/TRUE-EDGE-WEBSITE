@@ -88,9 +88,9 @@ const Hero = () => {
 
           {/* Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <MetalButton variant="primary" onClick={goToServices}>
+            <Button variant="cool" size="lg" onClick={goToServices} className="px-10 py-4 text-sm tracking-[0.15em] uppercase font-sans font-medium">
               {t("hero.cta")} <ArrowRight className="ml-2" />
-            </MetalButton>
+            </Button>
             {language === "es" && (
               <Button
                 onClick={() => {
