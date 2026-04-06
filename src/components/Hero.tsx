@@ -1,4 +1,4 @@
-import { Button, LiquidButton } from "@/components/ui/button";
+import { Button, MetalButton } from "@/components/ui/button";
 import { ArrowRight, Play } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
@@ -52,10 +52,9 @@ const Hero = () => {
 
           {/* Buttons — solid primary + outline secondary */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <LiquidButton onClick={goToServices} size="lg" className="px-10 py-4 text-sm group shadow-glow tracking-[0.15em] uppercase font-sans font-medium">
-              {t('hero.cta')}
-              <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-            </LiquidButton>
+            <MetalButton variant="primary" onClick={goToServices}>
+              {t('hero.cta')} <ArrowRight className="ml-2" />
+            </MetalButton>
             {language === 'es' && (
               <Button onClick={() => {
                 const element = document.querySelector("#our-work");

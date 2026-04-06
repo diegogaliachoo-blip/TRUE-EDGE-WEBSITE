@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { LiquidButton } from "@/components/ui/button";
+import { MetalButton } from "@/components/ui/button";
 import { MessageCircle, UserCheck, Sparkles, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import useEmblaCarousel from "embla-carousel-react";
@@ -144,12 +144,9 @@ const Services = () => {
         {/* CTA */}
         <div className="mt-8 md:mt-12 text-center">
           <Link to="/services">
-            <LiquidButton
-              className="px-8 md:px-10 py-4 text-base md:text-lg font-medium rounded-lg shadow-glow hover:shadow-xl transition-all duration-300 tracking-wider uppercase font-sans"
-              size="lg"
-            >
+            <MetalButton variant="primary">
               {language === 'es' ? 'Únete Ya - Elige Tu Servicio' : 'Join Now - Choose Your Service'}
-            </LiquidButton>
+            </MetalButton>
           </Link>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, Play, X, Target, TrendingUp, Shield, Zap, BarChart3, Layers } from "lucide-react";
-import { Button, LiquidButton } from "./ui/button";
+import { Button, MetalButton } from "./ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Link } from "react-router-dom";
 
@@ -162,9 +162,9 @@ const OurWork = () => {
             </p>
 
             <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer">
-              <LiquidButton className="w-full rounded-lg px-6 py-3 text-sm font-semibold">
+              <MetalButton variant="primary">
                 {isEs ? "Únete al Discord" : "Join Discord"}
-              </LiquidButton>
+              </MetalButton>
             </a>
           </div>
 
@@ -235,10 +235,10 @@ const OurWork = () => {
             {isEs && (
               <div className="flex justify-center mt-6 pt-5 border-t border-primary/10">
                 <Link to="/video-analisis">
-                  <LiquidButton className="rounded-lg px-6 py-3 text-sm font-semibold flex items-center gap-2">
+                  <MetalButton variant="primary">
                     <Play className="h-4 w-4" />
                     {t('ourwork.videoButton')}
-                  </LiquidButton>
+                  </MetalButton>
                 </Link>
               </div>
             )}
