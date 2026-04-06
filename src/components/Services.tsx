@@ -1,5 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
-import { MetalButton } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { MessageCircle, UserCheck, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import MockupCarousel from "./MockupCarousel";
