@@ -2,32 +2,30 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Institutional Luxury Design System — Black & Gold */
 
 @layer base {
   :root {
-    --background: 215 45% 11%;
-    --foreground: 0 0% 98%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
 
-    --card: 215 35% 16%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 96%;
 
-    --popover: 215 35% 14%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 96%;
 
-    --primary: 210 100% 56%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 36 35% 53%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 215 35% 14%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 96%;
 
-    --muted: 215 30% 18%;
-    --muted-foreground: 210 15% 65%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 210 5% 55%;
 
-    --accent: 210 100% 56%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 36 35% 53%;
+    --accent-foreground: 0 0% 4%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
@@ -35,40 +33,43 @@ All colors MUST be HSL.
     --success: 142 71% 45%;
     --success-foreground: 0 0% 98%;
 
-    --border: 215 30% 20%;
-    --input: 215 30% 20%;
-    --ring: 210 100% 56%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 36 35% 53%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    --gradient-hero: linear-gradient(135deg, hsl(215, 45%, 11%) 0%, hsl(215, 35%, 16%) 100%);
-    --gradient-card: linear-gradient(180deg, hsl(215, 35%, 16%) 0%, hsl(215, 35%, 14%) 100%);
-    --shadow-glow: 0 0 40px hsl(210 100% 56% / 0.25);
-    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.4);
+    --gold: 36 35% 53%;
+    --gold-muted: 36 20% 40%;
+
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 2%) 0%, hsl(0 0% 6%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 7%) 0%, hsl(0 0% 5%) 100%);
+    --shadow-glow: 0 0 40px hsl(36 35% 53% / 0.15);
+    --shadow-card: 0 10px 30px -10px hsl(0 0% 0% / 0.5);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .dark {
-    --background: 215 45% 11%;
-    --foreground: 0 0% 98%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
 
-    --card: 215 35% 16%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 96%;
 
-    --popover: 215 35% 14%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 6%;
+    --popover-foreground: 0 0% 96%;
 
-    --primary: 210 100% 56%;
-    --primary-foreground: 0 0% 98%;
+    --primary: 36 35% 53%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 215 35% 14%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 96%;
 
-    --muted: 215 30% 18%;
-    --muted-foreground: 210 15% 65%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 210 5% 55%;
 
-    --accent: 210 100% 56%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 36 35% 53%;
+    --accent-foreground: 0 0% 4%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
@@ -76,9 +77,9 @@ All colors MUST be HSL.
     --success: 142 71% 45%;
     --success-foreground: 0 0% 98%;
 
-    --border: 215 30% 20%;
-    --input: 215 30% 20%;
-    --ring: 210 100% 56%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 36 35% 53%;
   }
 }
 
@@ -111,4 +112,19 @@ All colors MUST be HSL.
   h4 {
     @apply text-lg md:text-xl;
   }
+}
+
+/* Gold rule utility */
+.gold-rule {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+  margin: 1rem auto;
+}
+
+/* Section label */
+.section-label {
+  @apply text-xs tracking-[0.25em] uppercase font-sans;
+  color: hsl(var(--primary) / 0.7);
+  letter-spacing: 0.25em;
 }

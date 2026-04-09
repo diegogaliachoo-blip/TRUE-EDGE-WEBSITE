@@ -1,6 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Button } from "@/components/ui/button";
-import { MessageCircle, UserCheck, Sparkles } from "lucide-react";
+import { MessageCircle, UserCheck, Sparkles, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import MockupCarousel from "./MockupCarousel";
 
@@ -18,7 +18,7 @@ const Services = () => {
     {
       title: (
         <span className="flex items-center gap-3">
-          <MessageCircle className="w-8 h-8 text-primary" />
+          <MessageCircle className="w-7 h-7 text-primary" />
           Discord
         </span>
       ),
@@ -43,7 +43,7 @@ const Services = () => {
     {
       title: (
         <span className="flex items-center gap-3">
-          <UserCheck className="w-8 h-8 text-primary" />
+          <UserCheck className="w-7 h-7 text-primary" />
           {t('services.mentorship.title')}
         </span>
       ),
@@ -55,13 +55,13 @@ const Services = () => {
     {
       title: (
         <span className="flex items-center gap-3">
-          <Sparkles className="w-8 h-8 text-primary" />
+          <Sparkles className="w-7 h-7 text-primary" />
           {t('services.app.title')}
         </span>
       ),
       description: (
         <div>
-          <p className="text-base md:text-lg text-primary mb-2">{t('services.app.subtitle')}</p>
+          <p className="text-sm md:text-base text-primary mb-2">{t('services.app.subtitle')}</p>
           <p>{t('services.app.description')}</p>
         </div>
       ),
@@ -72,21 +72,27 @@ const Services = () => {
 
   return (
     <section id="services" className="bg-background">
-      <div className="text-center pt-14 md:pt-20 pb-2">
-        <h2 className="text-3xl md:text-5xl font-serif font-bold text-foreground mb-3 md:mb-4">
+      {/* Section header */}
+      <div className="text-center pt-16 md:pt-24 pb-4">
+        <span className="section-label">
+          {language === 'es' ? 'Nuestros Servicios' : 'Our Services'}
+        </span>
+        <h2 className="text-3xl md:text-4xl font-display font-semibold text-foreground mt-3 mb-2">
           {t('services.title')}
         </h2>
-        <p className="text-base md:text-xl text-muted-foreground max-w-2xl mx-auto px-4">
+        <div className="gold-rule" />
+        <p className="text-sm text-muted-foreground max-w-2xl mx-auto px-4 mt-4">
           {t('services.subtitle')}
         </p>
       </div>
 
       <MockupCarousel slides={slides} />
 
-      <div className="pb-14 md:pb-20 text-center">
+      <div className="pb-16 md:pb-24 text-center">
         <Link to="/services">
-          <Button variant="cool" size="lg" className="px-8 py-4 tracking-wider uppercase font-sans">
+          <Button variant="cool" size="lg" className="px-8 py-4 tracking-[0.15em] uppercase font-sans text-sm">
             {language === 'es' ? 'Únete Ya - Elige Tu Servicio' : 'Join Now - Choose Your Service'}
+            <ArrowRight className="ml-2" />
           </Button>
         </Link>
       </div>

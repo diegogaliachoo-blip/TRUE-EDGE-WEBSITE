@@ -2,7 +2,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const PortfolioPerformance = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const data = [
     { week: 'Oct 2', value: 10000 },
     { week: 'Oct 7', value: 11200 },
@@ -14,11 +14,10 @@ const PortfolioPerformance = () => {
 
   const CustomTooltip = ({ active, payload }: any) => {
     if (active && payload && payload.length) {
-      const value = payload[0].value;
       return (
-        <div className="bg-card/90 backdrop-blur-sm border border-primary/20 rounded-lg p-4 shadow-xl">
-          <p className="text-foreground font-semibold mb-2">{payload[0].payload.week}</p>
-          <p className="text-primary font-semibold">Portfolio Value: ${value.toLocaleString()}</p>
+        <div className="bg-card border border-border rounded-lg p-3 shadow-xl">
+          <p className="text-foreground font-semibold text-sm mb-1">{payload[0].payload.week}</p>
+          <p className="text-primary font-semibold text-sm">Portfolio Value: ${payload[0].value.toLocaleString()}</p>
         </div>
       );
     }
@@ -26,57 +25,38 @@ const PortfolioPerformance = () => {
   };
 
   return (
-    <section className="py-16 bg-background hidden md:block">
+    <section className="py-16 md:py-24 bg-background hidden md:block">
       <div className="container mx-auto px-4">
         <div className="max-w-7xl mx-auto">
-          {/* Header */}
+          {/* Section header */}
           <div className="text-center mb-10">
-            <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            <span className="section-label">
+              {language === 'es' ? 'Rendimiento' : 'Performance'}
+            </span>
+            <h2 className="text-3xl md:text-4xl font-display font-semibold text-foreground mt-3 mb-2">
               {t('portfolio.title')}
             </h2>
-            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+            <div className="gold-rule" />
+            <p className="text-sm text-muted-foreground max-w-3xl mx-auto mt-4">
               {t('portfolio.subtitle')}
             </p>
           </div>
 
-          {/* Chart Section */}
-          <div className="bg-card/50 backdrop-blur-sm rounded-xl p-8 border border-primary/10 shadow-xl">
-            <h3 className="text-2xl font-bold text-foreground mb-6 text-center">
+          {/* Chart */}
+          <div className="bg-card border border-border/50 rounded-lg p-8">
+            <h3 className="text-lg font-display font-semibold text-foreground mb-6 text-center">
               {t('portfolio.chartTitle')}
             </h3>
-            
             <ResponsiveContainer width="100%" height={400}>
-              <LineChart
-                data={data}
-                margin={{ top: 20, right: 30, left: 80, bottom: 20 }}
-              >
+              <LineChart data={data} margin={{ top: 20, right: 30, left: 80, bottom: 20 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" opacity={0.3} />
-                <XAxis 
-                  dataKey="week" 
-                  stroke="hsl(var(--muted-foreground))"
-                  tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                />
-                <YAxis 
-                  stroke="hsl(var(--muted-foreground))"
-                  tick={{ fill: 'hsl(var(--muted-foreground))' }}
-                  label={{ value: 'Portfolio Value ($)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--foreground))', dx: -30 }}
-                  domain={[10000, 17080]}
-                  ticks={[10000, 17080]}
-                />
+                <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" tick={{ fill: 'hsl(var(--muted-foreground))' }} />
+                <YAxis stroke="hsl(var(--muted-foreground))" tick={{ fill: 'hsl(var(--muted-foreground))' }} label={{ value: 'Portfolio Value ($)', angle: -90, position: 'insideLeft', fill: 'hsl(var(--foreground))', dx: -30 }} domain={[10000, 17080]} ticks={[10000, 17080]} />
                 <Tooltip content={<CustomTooltip />} />
-                <Line 
-                  type="monotone"
-                  dataKey="value" 
-                  stroke="hsl(var(--primary))" 
-                  strokeWidth={3}
-                  dot={false}
-                  activeDot={{ r: 7 }}
-                  fill="hsl(var(--primary) / 0.1)"
-                />
+                <Line type="monotone" dataKey="value" stroke="hsl(var(--primary))" strokeWidth={2} dot={false} activeDot={{ r: 5 }} />
               </LineChart>
             </ResponsiveContainer>
-
-            <p className="text-muted-foreground text-sm text-center mt-8 italic">
+            <p className="text-muted-foreground text-xs text-center mt-6 italic">
               *{t('portfolio.riskNote')}
             </p>
           </div>

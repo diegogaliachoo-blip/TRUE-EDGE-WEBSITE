@@ -24,6 +24,10 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        gold: {
+          DEFAULT: "hsl(var(--gold))",
+          muted: "hsl(var(--gold-muted))",
+        },
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
@@ -107,8 +111,8 @@ export default {
           "100%": { opacity: "1", transform: "translateX(0)" },
         },
         "glow": {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(210 100% 56% / 0.3)" },
-          "50%": { boxShadow: "0 0 40px hsl(210 100% 56% / 0.6)" },
+          "0%, 100%": { boxShadow: "0 0 20px hsl(36 35% 53% / 0.2)" },
+          "50%": { boxShadow: "0 0 40px hsl(36 35% 53% / 0.4)" },
         },
         "float": {
           "0%, 100%": { transform: "translateY(0)" },
