@@ -81,21 +81,21 @@ const CandlestickBackground = () => {
         ctx.lineTo(chartPoints[i].x, chartPoints[i].y);
       }
       
-      ctx.strokeStyle = 'rgba(30, 144, 255, 0.35)';
+      ctx.strokeStyle = 'rgba(179, 146, 87, 0.25)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
       candlesticks.forEach((candle) => {
         // Draw candlestick body
         ctx.fillStyle = candle.isGreen
-          ? `rgba(16, 185, 129, ${candle.opacity})`
-          : `rgba(239, 68, 68, ${candle.opacity})`;
+          ? `rgba(179, 146, 87, ${candle.opacity * 0.6})`
+          : `rgba(120, 100, 60, ${candle.opacity * 0.4})`;
         ctx.fillRect(candle.x, candle.y, candlestickWidth, candle.height);
 
         // Draw wick (thin line above and below)
         ctx.strokeStyle = candle.isGreen
-          ? `rgba(16, 185, 129, ${candle.opacity * 0.7})`
-          : `rgba(239, 68, 68, ${candle.opacity * 0.7})`;
+          ? `rgba(179, 146, 87, ${candle.opacity * 0.4})`
+          : `rgba(120, 100, 60, ${candle.opacity * 0.3})`;
         ctx.lineWidth = 2;
         
         // Upper wick
