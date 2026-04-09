@@ -11,303 +11,131 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const Contact = () => {
   const { toast } = useToast();
-  const { t } = useLanguage();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const { t, language } = useLanguage();
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [newsletterEmail, setNewsletterEmail] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Basic validation
     if (!formData.name || !formData.email) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in your name and email.",
-        variant: "destructive",
-      });
+      toast({ title: "Missing Information", description: "Please fill in your name and email.", variant: "destructive" });
       return;
     }
-
     try {
-      // Call the edge function to send email
       const { error } = await supabase.functions.invoke('send-contact-email', {
-        body: {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        },
+        body: { name: formData.name, email: formData.email, message: formData.message },
       });
-
       if (error) throw error;
-
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for your interest. We'll be in touch soon.",
-      });
-      
+      toast({ title: "Message Sent!", description: "Thank you for your interest. We'll be in touch soon." });
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       console.error('Error sending message:', error);
-      toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
-        variant: "destructive",
-      });
+      toast({ title: "Error", description: "Failed to send message. Please try again.", variant: "destructive" });
     }
   };
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
     if (!newsletterEmail) {
-      toast({
-        title: "Missing Email",
-        description: "Please enter your email address.",
-        variant: "destructive",
-      });
+      toast({ title: "Missing Email", description: "Please enter your email address.", variant: "destructive" });
       return;
     }
-
     try {
-      // Call the edge function to send newsletter subscription email
       const { error } = await supabase.functions.invoke('send-newsletter-subscription', {
-        body: {
-          email: newsletterEmail,
-        },
+        body: { email: newsletterEmail },
       });
-
       if (error) throw error;
-
-      toast({
-        title: "Subscribed!",
-        description: "You've been added to our weekly newsletter.",
-      });
-      
+      toast({ title: "Subscribed!", description: "You've been added to our weekly newsletter." });
       setNewsletterEmail("");
     } catch (error) {
       console.error('Error subscribing to newsletter:', error);
-      toast({
-        title: "Error",
-        description: "Failed to subscribe. Please try again.",
-        variant: "destructive",
-      });
+      toast({ title: "Error", description: "Failed to subscribe. Please try again.", variant: "destructive" });
     }
   };
 
   return (
-    <section id="contact" className="py-8 md:py-12 bg-background">
+    <section id="contact" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-6 md:mb-8 animate-fade-in">
-          <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground mb-2 md:mb-3">
+        {/* Section header */}
+        <div className="text-center mb-10">
+          <span className="section-label">
+            {language === 'es' ? 'Contacto' : 'Get in Touch'}
+          </span>
+          <h2 className="text-2xl md:text-4xl font-display font-semibold text-foreground mt-3 mb-2">
             {t('contact.title')}
           </h2>
-          <p className="text-sm md:text-base text-muted-foreground">
+          <div className="gold-rule" />
+          <p className="text-sm text-muted-foreground mt-4">
             {t('contact.subtitle')}
           </p>
         </div>
 
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-4 md:gap-6">
-          <Card className="bg-gradient-card border-primary/30 shadow-glow">
-            <CardContent className="p-5 md:p-12">
-              <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6">
-                {/* Name field — hidden on mobile */}
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-6">
+          {/* Contact form */}
+          <Card className="bg-card border-border/50">
+            <CardContent className="p-5 md:p-10">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="hidden md:block space-y-2">
-                  <Label htmlFor="name" className="text-foreground">
-                    {t('contact.name')} *
-                  </Label>
-                  <Input
-                    id="name"
-                    type="text"
-                    placeholder={t('contact.name')}
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="bg-background border-border focus:border-primary"
-                  />
+                  <Label htmlFor="name" className="text-foreground text-xs tracking-[0.1em] uppercase">{t('contact.name')} *</Label>
+                  <Input id="name" type="text" placeholder={t('contact.name')} value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} className="bg-background border-border focus:border-primary" />
                 </div>
-
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-foreground text-sm">
-                    {t('contact.email')} *
-                  </Label>
-                  <Input
-                    id="email"
-                    type="email"
-                    placeholder={t('contact.email')}
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="bg-background border-border focus:border-primary h-10"
-                    required
-                  />
+                  <Label htmlFor="email" className="text-foreground text-xs tracking-[0.1em] uppercase">{t('contact.email')} *</Label>
+                  <Input id="email" type="email" placeholder={t('contact.email')} value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} className="bg-background border-border focus:border-primary h-10" required />
                 </div>
-
                 <div className="space-y-2">
-                  <Label htmlFor="message" className="text-foreground text-sm">
-                    {t('contact.message')}
-                  </Label>
-                  <Textarea
-                    id="message"
-                    placeholder={t('contact.messagePlaceholder')}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="bg-background border-border focus:border-primary min-h-[80px] md:min-h-[120px]"
-                    rows={3}
-                  />
+                  <Label htmlFor="message" className="text-foreground text-xs tracking-[0.1em] uppercase">{t('contact.message')}</Label>
+                  <Textarea id="message" placeholder={t('contact.messagePlaceholder')} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} className="bg-background border-border focus:border-primary min-h-[100px]" rows={4} />
                 </div>
-
-                <Button
-                  type="submit"
-                  variant="cool"
-                  className="w-full py-4 md:py-6 text-sm md:text-lg group"
-                >
+                <Button type="submit" variant="cool" className="w-full py-5 text-sm tracking-[0.1em] uppercase group">
                   {t('contact.send')}
-                  <Send className="ml-2 h-4 w-4 md:h-5 md:w-5 group-hover:translate-x-1 transition-transform" />
+                  <Send className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Button>
-
-                <Button
-                  type="button"
-                  variant="cool"
-                  className="w-full py-4 md:py-6 text-sm md:text-lg mt-2 md:mt-4"
-                  asChild
-                >
-                  <a
-                    href="https://calendly.com/truedgeacademy/30min"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
+                <Button type="button" variant="cool" className="w-full py-5 text-sm tracking-[0.1em] uppercase" asChild>
+                  <a href="https://calendly.com/truedgeacademy/30min" target="_blank" rel="noopener noreferrer">
                     {t('contact.bookCall')}
                   </a>
                 </Button>
               </form>
 
-              <div className="mt-8 md:mt-12 pt-6 md:pt-8 border-t border-border">
-                <p className="text-center text-muted-foreground text-sm mb-4 md:mb-6">
-                  {t('contact.social')}
-                </p>
-                
+              <div className="mt-8 pt-6 border-t border-border/30">
+                <p className="text-center text-muted-foreground text-xs mb-4">{t('contact.social')}</p>
                 <div className="flex justify-center gap-4">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
-                    asChild
-                  >
-                    <a
-                      href="https://www.linkedin.com/in/diego-l%C3%B3pez-galiacho-9a850526b/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="LinkedIn"
-                    >
-                      <Linkedin className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
+                  {[
+                    { href: "https://www.linkedin.com/in/diego-l%C3%B3pez-galiacho-9a850526b/", icon: Linkedin, label: "LinkedIn" },
+                    { href: "https://www.instagram.com/tradingthedge?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr", icon: Instagram, label: "Instagram" },
+                    { href: "https://x.com/Diegofx_10", icon: Twitter, label: "X" },
+                    { href: "https://www.youtube.com/@TrueEdgeInsights", icon: Youtube, label: "YouTube" },
+                    { href: "https://t.me/+Jw_qsew2qfBkZjQ0", icon: Send, label: "Telegram" },
+                  ].map(({ href, icon: Icon, label }) => (
+                    <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="text-muted-foreground/40 hover:text-primary transition-colors p-2" aria-label={label}>
+                      <Icon className="h-4 w-4" />
                     </a>
-                  </Button>
-                  
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
-                    asChild
-                  >
-                    <a
-                      href="https://www.instagram.com/tradingthedge?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Instagram"
-                    >
-                      <Instagram className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
-                    </a>
-                  </Button>
-                  
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
-                    asChild
-                  >
-                    <a
-                      href="https://x.com/Diegofx_10"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="X (Twitter)"
-                    >
-                      <Twitter className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
-                    </a>
-                  </Button>
-                  
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
-                    asChild
-                  >
-                    <a
-                      href="https://www.youtube.com/@TrueEdgeInsights"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="YouTube"
-                    >
-                      <Youtube className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
-                    </a>
-                  </Button>
-                  
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    className="border-primary/50 hover:bg-primary/10 hover:border-primary w-12 h-12"
-                    asChild
-                  >
-                    <a
-                      href="https://t.me/+Jw_qsew2qfBkZjQ0"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Telegram"
-                    >
-                      <Send className="h-5 w-5 text-foreground hover:text-primary transition-colors" />
-                    </a>
-                  </Button>
+                  ))}
                 </div>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="bg-gradient-card border-primary/30 shadow-glow">
-            <CardContent className="p-5 md:p-12">
-              <div className="text-center mb-4 md:mb-6">
-                <h3 className="text-xl md:text-3xl font-display font-bold text-foreground mb-2 md:mb-3">
+          {/* Newsletter */}
+          <Card className="bg-card border-border/50">
+            <CardContent className="p-5 md:p-10">
+              <div className="text-center mb-6">
+                <h3 className="text-lg md:text-2xl font-display font-semibold text-foreground mb-2">
                   {t('contact.newsletter.title')}
                 </h3>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {t('contact.newsletter.description')}
                 </p>
               </div>
-
-              <form onSubmit={handleNewsletterSubmit} className="space-y-4 md:space-y-6">
+              <form onSubmit={handleNewsletterSubmit} className="space-y-5">
                 <div className="space-y-2">
-                  <Label htmlFor="newsletter-email" className="text-foreground text-sm">
-                    {t('contact.newsletter.email')} *
-                  </Label>
-                  <Input
-                    id="newsletter-email"
-                    type="email"
-                    placeholder={t('contact.newsletter.email')}
-                    value={newsletterEmail}
-                    onChange={(e) => setNewsletterEmail(e.target.value)}
-                    className="bg-background border-border focus:border-primary h-10"
-                    required
-                  />
+                  <Label htmlFor="newsletter-email" className="text-foreground text-xs tracking-[0.1em] uppercase">{t('contact.newsletter.email')} *</Label>
+                  <Input id="newsletter-email" type="email" placeholder={t('contact.newsletter.email')} value={newsletterEmail} onChange={(e) => setNewsletterEmail(e.target.value)} className="bg-background border-border focus:border-primary h-10" required />
                 </div>
-
-                <Button
-                  type="submit"
-                  variant="cool"
-                  className="w-full py-4 md:py-6 text-sm md:text-lg group"
-                >
+                <Button type="submit" variant="cool" className="w-full py-5 text-sm tracking-[0.1em] uppercase group">
                   {t('contact.newsletter.subscribe')}
-                  <Mail className="ml-2 h-4 w-4 md:h-5 md:w-5 group-hover:scale-110 transition-transform" />
+                  <Mail className="ml-2 h-4 w-4 group-hover:scale-110 transition-transform" />
                 </Button>
               </form>
             </CardContent>

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
 import CandlestickBackground from "./CandlestickBackground";
+import logo from "@/assets/te-logo-white.png";
 
 const Hero = () => {
   const { t, language } = useLanguage();
@@ -26,47 +27,51 @@ const Hero = () => {
     return () => clearTimeout(timeoutId);
   }, [titleNumber, titles]);
 
-  const goToServices = () => {
-    navigate("/services");
-  };
-
-  const descriptionEs =
-    "True Edge Academy se centra en el análisis del volumen inusual en opciones, la lectura del posicionamiento institucional dentro de las cadenas y la construcción de estrategias adaptables a distintos regímenes de mercado, con un enfoque profesional y basado en probabilidad.";
-  const descriptionEn =
-    "Specialize in options trading with True Edge Academy. Learn to profit in bullish, bearish, and stagnant markets through advanced strategies. Understand how to read unusual options flow, detect institutional volume, and trade with data-driven confidence.";
-
   return (
     <section
       id="home"
-      className="relative h-screen flex items-center justify-center overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
       <CandlestickBackground />
 
-      {/* Navy/blue institutional overlay */}
+      {/* Dark overlay */}
       <div
         className="absolute inset-0 z-[1]"
         style={{
           background:
-            "linear-gradient(180deg, hsla(210, 50%, 10%, 0.55) 0%, hsla(215, 45%, 14%, 0.65) 50%, hsla(210, 50%, 12%, 0.8) 100%)",
+            "linear-gradient(180deg, hsla(0, 0%, 2%, 0.7) 0%, hsla(0, 0%, 4%, 0.8) 50%, hsla(0, 0%, 4%, 0.95) 100%)",
         }}
       />
 
       <div className="relative z-10 container mx-auto px-6 text-center">
-        <div className="max-w-5xl mx-auto animate-hero-scale-in">
-          {/* Title with rotating word */}
-          <h1 className="text-3xl md:text-6xl lg:text-[4.75rem] font-display font-semibold text-white leading-none mb-5 md:mb-7 tracking-[0.14em] uppercase">
-            TRUE EDGE ACADEMY
+        <div className="max-w-4xl mx-auto animate-hero-scale-in">
+          {/* Logo */}
+          <img
+            src={logo}
+            alt="True Edge Academy"
+            className="h-20 md:h-28 w-auto mx-auto mb-6 brightness-0 invert opacity-90"
+          />
+
+          {/* Gold divider */}
+          <div className="gold-rule mb-6" />
+
+          {/* Wordmark */}
+          <h1 className="text-2xl md:text-5xl lg:text-6xl font-display font-semibold text-foreground leading-none mb-4 tracking-[0.18em] uppercase">
+            True Edge Academy
           </h1>
 
-          {/* Gradient separator */}
-          <div className="flex items-center justify-center gap-3 mb-5 md:mb-7">
-            <div className="w-14 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-            <div className="w-1 h-1 rounded-full bg-primary/40" />
-            <div className="w-14 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-          </div>
+          {/* Tagline */}
+          <p className="text-sm md:text-base text-muted-foreground font-sans font-light max-w-2xl mx-auto leading-relaxed mb-6">
+            {language === "es"
+              ? "Especialízate en opciones, futuros y derivados con disciplina institucional. Aprende a generar rentabilidad en cualquier condición de mercado — con estructura, no especulación."
+              : "Specialize in options, futures, and derivatives with institutional discipline. Learn to profit in any market condition — with structure, not speculation."}
+          </p>
+
+          {/* Gold rule */}
+          <div className="gold-rule mb-4" />
 
           {/* Rotating subtitle */}
-          <div className="text-xs md:text-base lg:text-lg text-white/75 tracking-[0.25em] uppercase font-sans font-light max-w-3xl mx-auto leading-relaxed mb-8 md:mb-10 h-8 md:h-10 relative flex items-center justify-center overflow-hidden">
+          <div className="h-8 md:h-10 relative flex items-center justify-center overflow-hidden mb-8">
             <AnimatePresence mode="wait">
               <motion.span
                 key={titleNumber}
@@ -74,47 +79,57 @@ const Hero = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.4, ease: "easeInOut" }}
-                className="absolute"
+                className="absolute text-xs md:text-sm tracking-[0.3em] uppercase font-sans text-primary/70"
               >
                 {titles[titleNumber]}
               </motion.span>
             </AnimatePresence>
           </div>
 
-          {/* Long description */}
-          <p className="text-xs md:text-sm text-white/45 font-sans font-light max-w-3xl mx-auto leading-relaxed mb-10 md:mb-14">
-            {language === "es" ? descriptionEs : descriptionEn}
+          {/* Established */}
+          <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground/50 font-sans mb-10">
+            Established MMXXIV
           </p>
 
-          {/* Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button variant="cool" size="lg" onClick={goToServices} className="px-10 py-4 text-sm tracking-[0.15em] uppercase font-sans font-medium">
-              {t("hero.cta")} <ArrowRight className="ml-2" />
-            </Button>
-            {language === "es" && (
-              <Button
-                onClick={() => {
-                  const element = document.querySelector("#our-work");
-                  if (element) {
-                    element.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
-                  }
-                }}
-                size="lg"
-                variant="cool"
-                className="px-10 py-4 text-sm tracking-[0.15em] uppercase font-sans font-medium opacity-80"
-              >
-                Mira Cómo Operamos
-                <Play className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-            )}
+          {/* Stats */}
+          <div className="flex items-center justify-center gap-6 md:gap-10 mb-12">
+            <div className="text-center">
+              <span className="block text-lg md:text-2xl font-display font-semibold text-foreground">12+</span>
+              <span className="text-[10px] md:text-xs text-muted-foreground tracking-[0.1em] uppercase">
+                {language === "es" ? "Años de Investigación" : "Years of Research"}
+              </span>
+            </div>
+            <div className="w-px h-8 bg-primary/20" />
+            <div className="text-center">
+              <span className="block text-lg md:text-2xl font-display font-semibold text-foreground">
+                {language === "es" ? "Opciones" : "Options"}
+              </span>
+              <span className="text-[10px] md:text-xs text-muted-foreground tracking-[0.1em] uppercase">
+                {language === "es" ? "& Futuros" : "& Futures Focus"}
+              </span>
+            </div>
+            <div className="w-px h-8 bg-primary/20" />
+            <div className="text-center">
+              <span className="block text-lg md:text-2xl font-display font-semibold text-foreground">5,000+</span>
+              <span className="text-[10px] md:text-xs text-muted-foreground tracking-[0.1em] uppercase">
+                {language === "es" ? "Miembros Activos" : "Active Members"}
+              </span>
+            </div>
           </div>
+
+          {/* CTA */}
+          <Button
+            variant="cool"
+            size="lg"
+            onClick={() => navigate("/services")}
+            className="px-10 py-5 text-sm tracking-[0.15em] uppercase font-sans font-medium"
+          >
+            {t("hero.cta")} <ArrowRight className="ml-2" />
+          </Button>
         </div>
       </div>
 
-      {/* Bottom gradient fade */}
+      {/* Bottom fade */}
       <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent z-10" />
     </section>
   );

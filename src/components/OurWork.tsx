@@ -75,39 +75,39 @@ const OurWork = () => {
     { tickerImg: crmlTicker, tickerAlt: "CRML Critical Metals", titleKey: 'ourwork.trade2.title', subtitleKey: 'ourwork.trade2.subtitle', flowKey: 'ourwork.trade2.flow', outcomeKey: 'ourwork.trade2.outcome', lessonKey: 'ourwork.trade2.lesson' },
   ];
 
-  const cardClass = "bg-card/50 backdrop-blur-sm rounded-xl border border-primary/10 shadow-xl";
-
   return (
-    <section id="our-work" className="py-10 md:py-12 bg-background">
+    <section id="our-work" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-6 md:mb-8">
-          <h2 className="text-2xl md:text-4xl font-bold text-foreground mb-2 md:mb-3">{t('ourwork.title')}</h2>
-          <p className="text-muted-foreground text-sm md:text-base max-w-3xl mx-auto">{t('ourwork.subtitle')}</p>
+        {/* Section header */}
+        <div className="text-center mb-10">
+          <span className="section-label">
+            {isEs ? 'Resultados Reales' : 'Real Results'}
+          </span>
+          <h2 className="text-2xl md:text-4xl font-display font-semibold text-foreground mt-3 mb-2">
+            {t('ourwork.title')}
+          </h2>
+          <div className="gold-rule" />
+          <p className="text-sm text-muted-foreground max-w-3xl mx-auto mt-4">
+            {t('ourwork.subtitle')}
+          </p>
         </div>
 
-        {/* Two equal cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-7xl mx-auto">
-
-          {/* LEFT: Nuestra Comunidad — carousel + strategies + CTA */}
-          <div className={`${cardClass} p-5 md:p-6`}>
-            <h3 className="text-xl md:text-2xl font-bold text-foreground mb-4">
+          {/* LEFT: Community */}
+          <div className="bg-card border border-border/50 rounded-lg p-5 md:p-6">
+            <h3 className="text-lg md:text-xl font-display font-semibold text-foreground mb-4">
               {isEs ? "Nuestra Comunidad" : "Our Community"}
             </h3>
 
-            {/* Carousel */}
             <div className="relative mb-4">
               <div className="overflow-hidden rounded-lg" ref={emblaRef}>
                 <div className="flex">
                   {discordImages.map((img) => (
                     <div key={img.id} className="flex-[0_0_100%] min-w-0">
-                      <div
-                        className="relative group overflow-hidden rounded-lg border border-primary/5 cursor-pointer flex items-center justify-center bg-card/30"
-                        onClick={() => setLightboxSrc(img.src)}
-                      >
-                        <img src={img.src} alt={img.alt} className="w-full h-[240px] md:h-[300px] object-contain transition-all duration-500 group-hover:scale-105 group-hover:brightness-110" />
+                      <div className="relative group overflow-hidden rounded-lg border border-border/30 cursor-pointer flex items-center justify-center bg-background/30" onClick={() => setLightboxSrc(img.src)}>
+                        <img src={img.src} alt={img.alt} className="w-full h-[240px] md:h-[300px] object-contain transition-all duration-500 group-hover:scale-105" />
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                          <span className="text-xs text-foreground/70 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full">
+                          <span className="text-[10px] text-foreground/60 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full">
                             {isEs ? "Click para ampliar" : "Click to enlarge"}
                           </span>
                         </div>
@@ -116,84 +116,73 @@ const OurWork = () => {
                   ))}
                 </div>
               </div>
-              <Button variant="outline" size="icon" onClick={scrollPrev} className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8">
+              <Button variant="outline" size="icon" onClick={scrollPrev} className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm border-border h-8 w-8">
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <Button variant="outline" size="icon" onClick={scrollNext} className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8">
+              <Button variant="outline" size="icon" onClick={scrollNext} className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm border-border h-8 w-8">
                 <ChevronRight className="h-4 w-4" />
               </Button>
             </div>
 
-            {/* Dots */}
             <div className="flex justify-center gap-1.5 mb-4">
               {discordImages.map((_, i) => (
-                <button key={i} onClick={() => emblaApi?.scrollTo(i)} className={`h-1.5 rounded-full transition-all ${i === selectedIndex ? 'w-5 bg-primary' : 'w-1.5 bg-muted-foreground/30'}`} />
+                <button key={i} onClick={() => emblaApi?.scrollTo(i)} className={`h-1.5 rounded-full transition-all ${i === selectedIndex ? 'w-5 bg-primary' : 'w-1.5 bg-muted-foreground/20'}`} />
               ))}
             </div>
 
-            {/* Intro text */}
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+            <p className="text-muted-foreground text-xs leading-relaxed mb-4">
               {isEs
                 ? "En True Edge operamos en tiempo real junto a nuestra comunidad, compartiendo estrategias profesionales y setups con enfoque institucional."
                 : "At True Edge we trade in real time alongside our community, sharing professional strategies and setups with an institutional approach."}
             </p>
 
-            {/* Strategy list */}
-            <ul className="space-y-2.5 mb-4">
+            <ul className="space-y-2 mb-4">
               {strategies.map((s, i) => {
                 const Icon = s.icon;
                 return (
-                  <li key={i} className="flex items-start gap-2.5 text-sm text-muted-foreground">
-                    <Icon className="h-4 w-4 mt-0.5 text-primary shrink-0" />
+                  <li key={i} className="flex items-start gap-2.5 text-xs text-muted-foreground">
+                    <Icon className="h-3.5 w-3.5 mt-0.5 text-primary shrink-0" />
                     <span>{isEs ? s.labelEs : s.labelEn}</span>
                   </li>
                 );
               })}
             </ul>
 
-            <p className="text-muted-foreground text-xs leading-relaxed mb-3">
-              {isEs
-                ? "Todas estas estrategias pueden verse y seguirse dentro de nuestro canal de Discord, donde compartimos análisis en tiempo real y educación práctica."
-                : "All these strategies can be followed inside our Discord channel, where we share real-time analysis and practical education."}
-            </p>
-
-            <p className="text-primary font-semibold text-sm mb-4">
+            <p className="text-primary font-semibold text-xs mb-4">
               {isEs ? "Acceso gratuito por tiempo limitado." : "Free access for a limited time."}
             </p>
 
             <a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer">
-              <Button variant="cool" size="lg" className="px-8 py-4 tracking-wider uppercase font-sans">
+              <Button variant="cool" size="lg" className="px-8 py-4 tracking-[0.15em] uppercase font-sans text-sm">
                 {isEs ? "Únete al Discord" : "Join Discord"}
               </Button>
             </a>
           </div>
 
-          {/* RIGHT: Trades Destacados */}
-          <div className={`${cardClass} p-5 md:p-6`}>
-            <h3 className="text-xl md:text-2xl font-bold text-foreground mb-6">{t('ourwork.tradeBreakdown')}</h3>
+          {/* RIGHT: Trades */}
+          <div className="bg-card border border-border/50 rounded-lg p-5 md:p-6">
+            <h3 className="text-lg md:text-xl font-display font-semibold text-foreground mb-6">{t('ourwork.tradeBreakdown')}</h3>
 
-            {/* Desktop: stacked */}
             <div className="hidden md:block space-y-6">
               {trades.map((trade, index) => (
-                <div key={index} className={`space-y-3 ${index > 0 ? 'pt-5 border-t border-primary/10' : ''}`}>
+                <div key={index} className={`space-y-3 ${index > 0 ? 'pt-5 border-t border-border/30' : ''}`}>
                   <div className="bg-background/50 rounded-lg p-3 w-full">
                     <img src={trade.tickerImg} alt={trade.tickerAlt} className="w-full h-auto object-cover rounded" />
                   </div>
-                  <h4 className="text-base font-semibold text-foreground flex items-start gap-2">
-                    <span className="text-yellow-500 shrink-0">💥</span>
-                    <span className="font-mono text-sm">{t(trade.titleKey)}</span>
+                  <h4 className="text-sm font-semibold text-foreground flex items-start gap-2">
+                    <span className="text-primary shrink-0">💥</span>
+                    <span className="font-mono text-xs">{t(trade.titleKey)}</span>
                   </h4>
-                  <p className="text-primary font-semibold text-sm">{t(trade.subtitleKey)}</p>
-                  <div className="text-muted-foreground space-y-1.5 leading-relaxed text-xs">
+                  <p className="text-primary font-semibold text-xs">{t(trade.subtitleKey)}</p>
+                  <div className="text-muted-foreground space-y-1.5 leading-relaxed text-[11px]">
                     <p>{t(trade.flowKey)}</p>
                     <p>{t(trade.outcomeKey)}</p>
-                    <p className="italic text-foreground">{t(trade.lessonKey)}</p>
+                    <p className="italic text-foreground/70">{t(trade.lessonKey)}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            {/* Mobile: carousel */}
             <div className="md:hidden relative">
               <div className="overflow-hidden rounded-lg" ref={tradeEmblaRef}>
                 <div className="flex">
@@ -203,39 +192,38 @@ const OurWork = () => {
                         <div className="bg-background/50 rounded-lg p-3 w-full">
                           <img src={trade.tickerImg} alt={trade.tickerAlt} className="w-full h-auto object-cover rounded" />
                         </div>
-                        <h4 className="text-base font-semibold text-foreground flex items-start gap-2">
-                          <span className="text-yellow-500 shrink-0">💥</span>
-                          <span className="font-mono text-sm">{t(trade.titleKey)}</span>
+                        <h4 className="text-sm font-semibold text-foreground flex items-start gap-2">
+                          <span className="text-primary shrink-0">💥</span>
+                          <span className="font-mono text-xs">{t(trade.titleKey)}</span>
                         </h4>
-                        <p className="text-primary font-semibold text-sm">{t(trade.subtitleKey)}</p>
-                        <div className="text-muted-foreground space-y-1.5 leading-relaxed text-xs">
+                        <p className="text-primary font-semibold text-xs">{t(trade.subtitleKey)}</p>
+                        <div className="text-muted-foreground space-y-1.5 leading-relaxed text-[11px]">
                           <p>{t(trade.flowKey)}</p>
                           <p>{t(trade.outcomeKey)}</p>
-                          <p className="italic text-foreground">{t(trade.lessonKey)}</p>
+                          <p className="italic text-foreground/70">{t(trade.lessonKey)}</p>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
-              <Button variant="outline" size="icon" onClick={tradeScrollPrev} className="absolute left-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8">
+              <Button variant="outline" size="icon" onClick={tradeScrollPrev} className="absolute left-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm border-border h-8 w-8">
                 <ChevronLeft className="h-4 w-4" />
               </Button>
-              <Button variant="outline" size="icon" onClick={tradeScrollNext} className="absolute right-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm hover:bg-background/90 border-primary/20 h-8 w-8">
+              <Button variant="outline" size="icon" onClick={tradeScrollNext} className="absolute right-1 top-1/2 -translate-y-1/2 bg-background/80 backdrop-blur-sm border-border h-8 w-8">
                 <ChevronRight className="h-4 w-4" />
               </Button>
               <div className="flex justify-center gap-1.5 mt-3">
                 {trades.map((_, i) => (
-                  <button key={i} onClick={() => tradeEmblaApi?.scrollTo(i)} className={`h-1.5 rounded-full transition-all ${i === tradeIndex ? 'w-5 bg-primary' : 'w-1.5 bg-muted-foreground/30'}`} />
+                  <button key={i} onClick={() => tradeEmblaApi?.scrollTo(i)} className={`h-1.5 rounded-full transition-all ${i === tradeIndex ? 'w-5 bg-primary' : 'w-1.5 bg-muted-foreground/20'}`} />
                 ))}
               </div>
             </div>
 
-            {/* Video Button inside trades card */}
             {isEs && (
-              <div className="flex justify-center mt-6 pt-5 border-t border-primary/10">
+              <div className="flex justify-center mt-6 pt-5 border-t border-border/30">
                 <Link to="/video-analisis">
-                  <Button variant="cool" size="lg" className="px-6 py-3 tracking-wider uppercase font-sans">
+                  <Button variant="cool" size="lg" className="px-6 py-3 tracking-[0.15em] uppercase font-sans text-sm">
                     <Play className="h-4 w-4" />
                     {t('ourwork.videoButton')}
                   </Button>
@@ -246,7 +234,6 @@ const OurWork = () => {
         </div>
       </div>
 
-      {/* Lightbox */}
       {lightboxSrc && (
         <div className="fixed inset-0 z-50 bg-background/90 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setLightboxSrc(null)}>
           <button className="absolute top-4 right-4 text-foreground/70 hover:text-foreground transition-colors" onClick={() => setLightboxSrc(null)}>

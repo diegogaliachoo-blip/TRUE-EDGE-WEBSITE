@@ -22,7 +22,7 @@ const Academy = () => {
     {
       title: (
         <span className="flex items-center gap-3">
-          <TrendingUp className="w-8 h-8 text-primary" />
+          <TrendingUp className="w-7 h-7 text-primary" />
           {t('academy.feature1.title')}
         </span>
       ),
@@ -33,7 +33,7 @@ const Academy = () => {
     {
       title: (
         <span className="flex items-center gap-3">
-          <Target className="w-8 h-8 text-primary" />
+          <Target className="w-7 h-7 text-primary" />
           {t('academy.feature2.title')}
         </span>
       ),
@@ -45,7 +45,7 @@ const Academy = () => {
     {
       title: (
         <span className="flex items-center gap-3">
-          <BookOpen className="w-8 h-8 text-primary" />
+          <BookOpen className="w-7 h-7 text-primary" />
           {t('academy.feature3.title')}
         </span>
       ),
@@ -56,7 +56,7 @@ const Academy = () => {
     {
       title: (
         <span className="flex items-center gap-3">
-          <Users className="w-8 h-8 text-primary" />
+          <Users className="w-7 h-7 text-primary" />
           {t('academy.feature4.title')}
         </span>
       ),
@@ -80,19 +80,24 @@ const Academy = () => {
         </span>
       </a>
 
-      <div className="text-center pt-14 md:pt-20 pb-2">
-        <h2 className="text-2xl md:text-4xl font-display font-bold text-foreground mb-2 md:mb-3">
+      {/* Section header */}
+      <div className="text-center pt-16 md:pt-24 pb-4">
+        <span className="section-label">
+          {language === 'es' ? 'La Diferencia de la Academia' : 'The Academy Difference'}
+        </span>
+        <h2 className="text-2xl md:text-4xl font-display font-semibold text-foreground mt-3 mb-2">
           {t('academy.section.title')}
         </h2>
-        <p className="text-sm md:text-base text-muted-foreground max-w-2xl leading-relaxed mx-auto px-4">
+        <div className="gold-rule" />
+        <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed mx-auto px-4 mt-4">
           {t('academy.section.subtitle')}
         </p>
       </div>
 
       <MockupCarousel slides={slides} />
 
-      <div className="flex flex-col gap-3 justify-center items-center pb-14 md:pb-20">
-        <Button variant="cool" size="lg" onClick={() => navigate('/services')} className="px-8 py-4 tracking-wider uppercase font-sans">
+      <div className="flex flex-col gap-3 justify-center items-center pb-16 md:pb-24">
+        <Button variant="cool" size="lg" onClick={() => navigate('/services')} className="px-8 py-4 tracking-[0.15em] uppercase font-sans text-sm">
           {language === 'es' ? 'Únete Ya' : 'Join Now'}
           <ArrowRight className="ml-2" />
         </Button>
@@ -101,14 +106,12 @@ const Academy = () => {
           size="lg"
           onClick={() => {
             const element = document.querySelector("#our-work");
-            if (element) {
-              element.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
+            if (element) element.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
-          className="px-6 py-4 tracking-wider uppercase font-sans opacity-80"
+          className="px-6 py-4 tracking-[0.15em] uppercase font-sans text-sm opacity-70"
         >
           {language === 'es' ? 'Mira Cómo Operamos' : 'See How We Trade'}
-          <Play className="ml-2 group-hover:translate-x-1 transition-transform" />
+          <Play className="ml-2" />
         </Button>
       </div>
     </section>
