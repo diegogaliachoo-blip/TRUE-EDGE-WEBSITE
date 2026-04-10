@@ -1,17 +1,13 @@
 import { useEffect, useRef } from "react";
 
-interface Candlestick {
-  x: number;
-  y: number;
-  height: number;
-  isGreen: boolean;
+interface GoldLine {
+  points: { x: number; y: number }[];
   speed: number;
   opacity: number;
-}
-
-interface ChartPoint {
-  x: number;
-  y: number;
+  phase: number;
+  amplitude: number;
+  frequency: number;
+  yBase: number;
 }
 
 const CandlestickBackground = () => {
@@ -20,7 +16,6 @@ const CandlestickBackground = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -31,96 +26,69 @@ const CandlestickBackground = () => {
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
 
-    const candlesticks: Candlestick[] = [];
-    const candlestickCount = 15;
-    const candlestickWidth = 8;
+    // Create flowing gold lines
+    const lineCount = 12;
+    const lines: GoldLine[] = [];
 
-    // Initialize candlesticks
-    for (let i = 0; i < candlestickCount; i++) {
-      candlesticks.push({
-        x: (canvas.width / candlestickCount) * i + Math.random() * 50,
-        y: Math.random() * canvas.height,
-        height: 30 + Math.random() * 80,
-        isGreen: Math.random() > 0.5,
-        speed: 0.2 + Math.random() * 0.5,
-        opacity: 0.25 + Math.random() * 0.35,
+    for (let i = 0; i < lineCount; i++) {
+      lines.push({
+        points: [],
+        speed: 0.3 + Math.random() * 0.6,
+        opacity: 0.08 + Math.random() * 0.18,
+        phase: Math.random() * Math.PI * 2,
+        amplitude: 30 + Math.random() * 80,
+        frequency: 0.002 + Math.random() * 0.004,
+        yBase: (canvas.height / (lineCount + 1)) * (i + 1) + (Math.random() - 0.5) * 60,
       });
     }
 
-    // Initialize line chart
-    const chartPoints: ChartPoint[] = [];
-    const pointCount = 60;
     let time = 0;
-
-    for (let i = 0; i < pointCount; i++) {
-      chartPoints.push({
-        x: (canvas.width / (pointCount - 1)) * i,
-        y: canvas.height / 2 + Math.sin(i * 0.1) * 100,
-      });
-    }
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      time += 0.008;
 
-      // Draw line chart
-      time += 0.02;
-      
-      // Update chart points with smooth wave motion
-      for (let i = 0; i < chartPoints.length; i++) {
-        chartPoints[i].y = 
-          canvas.height / 2 + 
-          Math.sin(i * 0.05 + time) * 80 + 
-          Math.sin(i * 0.03 - time * 0.5) * 40;
-      }
+      lines.forEach((line) => {
+        // Update yBase on resize
+        const segmentCount = 120;
 
-      // Draw the line chart
-      ctx.beginPath();
-      ctx.moveTo(chartPoints[0].x, chartPoints[0].y);
-      
-      for (let i = 1; i < chartPoints.length; i++) {
-        ctx.lineTo(chartPoints[i].x, chartPoints[i].y);
-      }
-      
-      ctx.strokeStyle = 'rgba(179, 146, 87, 0.25)';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-
-      candlesticks.forEach((candle) => {
-        // Draw candlestick body
-        ctx.fillStyle = candle.isGreen
-          ? `rgba(179, 146, 87, ${candle.opacity * 0.6})`
-          : `rgba(120, 100, 60, ${candle.opacity * 0.4})`;
-        ctx.fillRect(candle.x, candle.y, candlestickWidth, candle.height);
-
-        // Draw wick (thin line above and below)
-        ctx.strokeStyle = candle.isGreen
-          ? `rgba(179, 146, 87, ${candle.opacity * 0.4})`
-          : `rgba(120, 100, 60, ${candle.opacity * 0.3})`;
-        ctx.lineWidth = 2;
-        
-        // Upper wick
         ctx.beginPath();
-        ctx.moveTo(candle.x + candlestickWidth / 2, candle.y);
-        ctx.lineTo(candle.x + candlestickWidth / 2, candle.y - 15);
-        ctx.stroke();
-        
-        // Lower wick
-        ctx.beginPath();
-        ctx.moveTo(candle.x + candlestickWidth / 2, candle.y + candle.height);
-        ctx.lineTo(candle.x + candlestickWidth / 2, candle.y + candle.height + 15);
-        ctx.stroke();
+        for (let i = 0; i <= segmentCount; i++) {
+          const x = (canvas.width / segmentCount) * i;
+          const y =
+            line.yBase +
+            Math.sin(x * line.frequency + time * line.speed + line.phase) * line.amplitude +
+            Math.sin(x * line.frequency * 2.3 + time * line.speed * 0.7) * (line.amplitude * 0.3);
 
-        // Move candlestick
-        candle.x += candle.speed;
-
-        // Reset position when off screen
-        if (candle.x > canvas.width + 50) {
-          candle.x = -50;
-          candle.y = Math.random() * canvas.height;
-          candle.height = 30 + Math.random() * 80;
-          candle.isGreen = Math.random() > 0.5;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
+
+        // Gold gradient along the line
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+        grad.addColorStop(0, `rgba(179, 146, 87, 0)`);
+        grad.addColorStop(0.2, `rgba(179, 146, 87, ${line.opacity})`);
+        grad.addColorStop(0.5, `rgba(200, 170, 110, ${line.opacity * 1.2})`);
+        grad.addColorStop(0.8, `rgba(179, 146, 87, ${line.opacity})`);
+        grad.addColorStop(1, `rgba(179, 146, 87, 0)`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1;
+        ctx.stroke();
       });
+
+      // Add a few floating gold particles
+      for (let i = 0; i < 20; i++) {
+        const px = (Math.sin(time * 0.5 + i * 1.7) * 0.5 + 0.5) * canvas.width;
+        const py = (Math.cos(time * 0.3 + i * 2.1) * 0.5 + 0.5) * canvas.height;
+        const size = 1 + Math.sin(time + i) * 0.5;
+        const alpha = 0.1 + Math.sin(time * 2 + i * 0.8) * 0.08;
+
+        ctx.beginPath();
+        ctx.arc(px, py, size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(179, 146, 87, ${alpha})`;
+        ctx.fill();
+      }
 
       requestAnimationFrame(animate);
     };
@@ -135,7 +103,7 @@ const CandlestickBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full opacity-50"
+      className="absolute inset-0 w-full h-full opacity-70"
     />
   );
 };

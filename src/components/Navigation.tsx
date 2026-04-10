@@ -58,7 +58,7 @@ const Navigation = () => {
           <Link to="/" className="flex items-center gap-3">
             <img src={logo} alt="TE" className="h-10 w-auto brightness-0 invert opacity-80" />
             <span className="text-sm font-display font-semibold text-foreground tracking-[0.12em] uppercase">
-              True Edge Academy
+              True Edge
             </span>
           </Link>
 
