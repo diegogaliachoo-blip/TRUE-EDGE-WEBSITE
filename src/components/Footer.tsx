@@ -23,7 +23,7 @@ const Footer = () => {
           <div className="flex items-center gap-3">
             <img src={logo} alt="TE" className="h-8 w-auto brightness-0 invert opacity-70" />
             <span className="text-sm font-display font-semibold text-foreground tracking-[0.1em] uppercase">
-              True Edge Academy
+              True Edge
             </span>
           </div>
 
