@@ -23,7 +23,7 @@ const Footer = () => {
           <div className="flex items-center gap-3">
             <img src={logo} alt="TE" className="h-8 w-auto brightness-0 invert opacity-70" />
             <span className="text-sm font-display font-semibold text-foreground tracking-[0.1em] uppercase">
-              True Edge Academy
+              True Edge
             </span>
           </div>
 
@@ -62,7 +62,7 @@ const Footer = () => {
         </div>
 
         <p className="text-center text-[10px] md:text-xs text-muted-foreground/50 max-w-3xl mx-auto leading-relaxed">
-          © {currentYear} True Edge Academy. {language === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'} | {language === 'es'
+          © {currentYear} True Edge. {language === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'} | {language === 'es'
             ? 'Este sitio web tiene fines educativos e informativos y no constituye asesoramiento financiero o de inversión. El trading implica un riesgo sustancial de pérdida. Los resultados pasados no son indicativos de resultados futuros. El capital está en riesgo.'
             : 'This website is for educational and informational purposes only and does not constitute financial or investment advice. Trading involves substantial risk of loss. Past performance is not indicative of future results. Capital is at risk.'}
         </p>

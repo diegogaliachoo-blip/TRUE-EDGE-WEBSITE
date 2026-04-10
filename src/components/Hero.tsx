@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useNavigate } from "react-router-dom";
 import CandlestickBackground from "./CandlestickBackground";
-import logo from "@/assets/te-logo-white.png";
+import WireframeGlobe from "./WireframeGlobe";
 
 const Hero = () => {
   const { t, language } = useLanguage();
@@ -45,19 +45,17 @@ const Hero = () => {
 
       <div className="relative z-10 container mx-auto px-6 text-center">
         <div className="max-w-4xl mx-auto animate-hero-scale-in">
-          {/* Logo */}
-          <img
-            src={logo}
-            alt="True Edge Academy"
-            className="h-20 md:h-28 w-auto mx-auto mb-6 brightness-0 invert opacity-90"
-          />
+          {/* Rotating Globe */}
+          <div className="mb-6">
+            <WireframeGlobe size={160} />
+          </div>
 
           {/* Gold divider */}
           <div className="gold-rule mb-6" />
 
           {/* Wordmark */}
           <h1 className="text-2xl md:text-5xl lg:text-6xl font-display font-semibold text-foreground leading-none mb-4 tracking-[0.18em] uppercase">
-            True Edge Academy
+            True Edge
           </h1>
 
           {/* Tagline */}
