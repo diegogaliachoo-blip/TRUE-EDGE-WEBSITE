@@ -23,34 +23,31 @@ const WireframeGlobe = ({ size = 180 }: { size?: number }) => {
       const cy = size / 2;
       const r = size * 0.42;
 
-      // Subtle glow
-      const glow = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * 1.1);
-      glow.addColorStop(0, "rgba(80, 70, 120, 0.12)");
-      glow.addColorStop(0.5, "rgba(60, 50, 100, 0.06)");
+      // Gold-tinted glow
+      const glow = ctx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r * 1.3);
+      glow.addColorStop(0, "rgba(180, 155, 80, 0.12)");
+      glow.addColorStop(0.5, "rgba(140, 120, 60, 0.06)");
       glow.addColorStop(1, "transparent");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, size, size);
 
-      ctx.strokeStyle = "rgba(140, 130, 170, 0.25)";
-      ctx.lineWidth = 0.8;
-
       // Latitude lines
-      const latCount = 7;
+      const latCount = 8;
       for (let i = 0; i < latCount; i++) {
         const lat = ((i / (latCount - 1)) * Math.PI) - Math.PI / 2;
         const ry = r * Math.cos(lat);
         const yOff = r * Math.sin(lat);
-
         ctx.beginPath();
         ctx.ellipse(cx, cy - yOff, ry, ry * 0.3, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(190, 175, 130, 0.30)";
+        ctx.lineWidth = 0.7;
         ctx.stroke();
       }
 
       // Longitude lines (rotating)
-      const lonCount = 8;
+      const lonCount = 10;
       for (let i = 0; i < lonCount; i++) {
         const lon = (i / lonCount) * Math.PI + angle;
-
         ctx.beginPath();
         const segments = 60;
         for (let j = 0; j <= segments; j++) {
@@ -58,11 +55,9 @@ const WireframeGlobe = ({ size = 180 }: { size?: number }) => {
           const x = cx + r * Math.cos(lat) * Math.sin(lon);
           const y = cy - r * Math.sin(lat);
           const z = Math.cos(lat) * Math.cos(lon);
-
-          // Only draw front-facing parts with fading
-          const alpha = z > -0.1 ? 0.25 + z * 0.15 : 0.05;
-          ctx.strokeStyle = `rgba(140, 130, 170, ${alpha})`;
-
+          const alpha = z > -0.1 ? 0.28 + z * 0.20 : 0.04;
+          ctx.strokeStyle = `rgba(190, 175, 130, ${alpha})`;
+          ctx.lineWidth = 0.7;
           if (j === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -72,11 +67,11 @@ const WireframeGlobe = ({ size = 180 }: { size?: number }) => {
       // Outer circle
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(140, 130, 170, 0.3)";
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(190, 175, 130, 0.38)";
+      ctx.lineWidth = 0.9;
       ctx.stroke();
 
-      angle += 0.005;
+      angle += 0.004;
       animId = requestAnimationFrame(draw);
     };
 

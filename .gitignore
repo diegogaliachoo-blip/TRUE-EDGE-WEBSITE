@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Env / secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Unrelated docs in public/
+public/igaming_b2b_engine_business_doc.pdf
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

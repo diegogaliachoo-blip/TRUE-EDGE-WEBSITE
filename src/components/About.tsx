@@ -8,6 +8,8 @@ import edhecLogo from "@/assets/edhec-logo.png";
 import bloombergLogo from "@/assets/bloomberg-logo.png";
 import smbLogo from "@/assets/smb-logo.png";
 import cfaLogo from "@/assets/cfa-logo.png";
+import diegoPhoto from "@/assets/diego-profile.png";
+import enriquePhoto from "@/assets/enrique-profile.png";
 
 const About = () => {
   const { t, language } = useLanguage();
@@ -28,9 +30,29 @@ const About = () => {
   const diegoCard = (
     <Card className="bg-card border-border/50 overflow-hidden h-full">
       <CardContent className="p-6 md:p-8">
-        <h3 className="text-xl md:text-2xl font-display font-semibold text-foreground mb-4">
-          {t('about.name')}
-        </h3>
+        <div className="flex items-center gap-4 mb-5">
+          <div
+            className="shrink-0 rounded-full overflow-hidden"
+            style={{
+              width: "72px",
+              height: "72px",
+              border: "1px solid hsl(var(--primary) / 0.5)",
+              boxShadow: "0 0 24px -8px hsl(var(--primary) / 0.45)",
+              padding: "2px",
+              background: "hsl(var(--background))",
+            }}
+          >
+            <img
+              src={diegoPhoto}
+              alt={t('about.name')}
+              className="w-full h-full object-cover rounded-full"
+              loading="lazy"
+            />
+          </div>
+          <h3 className="text-xl md:text-2xl font-display font-semibold text-foreground leading-tight">
+            {t('about.name')}
+          </h3>
+        </div>
         <div className="space-y-3 text-muted-foreground leading-relaxed text-xs md:text-sm">
           <p>{t('about.p1')}</p>
           <p>{t('about.p2')}</p>
@@ -56,9 +78,29 @@ const About = () => {
   const enriqueCard = (
     <Card className="bg-card border-border/50 overflow-hidden h-full">
       <CardContent className="p-6 md:p-8">
-        <h3 className="text-xl md:text-2xl font-display font-semibold text-foreground mb-4">
-          Enrique Montánchez
-        </h3>
+        <div className="flex items-center gap-4 mb-5">
+          <div
+            className="shrink-0 rounded-full overflow-hidden"
+            style={{
+              width: "72px",
+              height: "72px",
+              border: "1px solid hsl(var(--primary) / 0.5)",
+              boxShadow: "0 0 24px -8px hsl(var(--primary) / 0.45)",
+              padding: "2px",
+              background: "hsl(var(--background))",
+            }}
+          >
+            <img
+              src={enriquePhoto}
+              alt="Enrique Montánchez"
+              className="w-full h-full object-cover rounded-full"
+              loading="lazy"
+            />
+          </div>
+          <h3 className="text-xl md:text-2xl font-display font-semibold text-foreground leading-tight">
+            Enrique Montánchez
+          </h3>
+        </div>
         <div className="space-y-3 text-muted-foreground leading-relaxed text-xs md:text-sm">
           <p>{t('about.enrique.p1')}</p>
           <p>{t('about.enrique.p2')}</p>
@@ -81,7 +123,7 @@ const About = () => {
   const cards = [diegoCard, enriqueCard];
 
   return (
-    <section id="about" className="py-16 md:py-24 bg-background">
+    <section id="quienes-somos" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-6">
         {/* Section header */}
         <div className="text-center mb-10">
@@ -89,7 +131,7 @@ const About = () => {
             {language === 'es' ? 'El Equipo' : 'The Team'}
           </span>
           <h2 className="text-2xl md:text-4xl font-display font-semibold text-foreground mt-3 mb-2">
-            {t('about.title')}
+            {language === 'es' ? 'Quiénes Somos' : 'Who We Are'}
           </h2>
           <div className="gold-rule" />
         </div>
@@ -124,29 +166,76 @@ const About = () => {
           </div>
         </div>
 
-        {/* Certifications */}
+        {/* Certifications — marquee */}
         <div className="hidden md:block max-w-7xl mx-auto mt-10">
           <h3 className="text-xl font-display font-semibold text-foreground mb-8 text-center">
             {t('about.certifications')}
           </h3>
-          <div className="flex flex-wrap justify-center gap-8 md:gap-12">
-            {[
+
+          <style>{`
+            @keyframes te-cert-marquee {
+              from { transform: translate3d(0, 0, 0); }
+              to { transform: translate3d(-50%, 0, 0); }
+            }
+            .te-cert-track {
+              animation: te-cert-marquee 42s linear infinite;
+              will-change: transform;
+            }
+            .te-cert-mask:hover .te-cert-track {
+              animation-play-state: paused;
+            }
+            @media (prefers-reduced-motion: reduce) {
+              .te-cert-track { animation: none; }
+            }
+          `}</style>
+
+          {(() => {
+            const certs = [
               { logo: edhecLogo, alt: "EDHEC Business School", title: "Introduction to Portfolio Construction and Analysis with Python", sub: "EDHEC Business School" },
               { logo: bloombergLogo, alt: "Bloomberg", title: "Bloomberg Market Concepts (BMC) Certification", sub: "Bloomberg" },
               { logo: smbLogo, alt: "SMB Capital", title: "Options Trading Intensive", sub: "SMB Capital" },
+              { logo: "/bme-logo.jpg", alt: "Bolsas y Mercados Españoles", title: "Especialización en Futuros y Opciones de Renta Variable", sub: "Bolsas y Mercados Españoles" },
               { logo: cfaLogo, alt: "CFA Institute", title: language === 'es' ? 'Candidato a Nivel 1' : 'CFA Level 1 Candidate', sub: "CFA Institute" },
-            ].map((cert, i) => (
-              <div key={i} className="flex flex-col items-center group w-44">
-                <div className="w-28 h-28 rounded-full bg-card border border-border/50 p-4 flex items-center justify-center mb-3 transition-all duration-300 group-hover:border-primary/30">
-                  <img src={cert.logo} alt={cert.alt} className="w-full h-full object-contain" />
-                </div>
-                <div className="min-h-[70px] flex flex-col items-center justify-center text-center">
-                  <p className="text-xs font-medium text-foreground/80 leading-snug mb-1">{cert.title}</p>
-                  <p className="text-[10px] text-muted-foreground">{cert.sub}</p>
+            ];
+            const reel = [...certs, ...certs];
+            return (
+              <div
+                className="te-cert-mask relative overflow-hidden"
+                style={{
+                  WebkitMaskImage:
+                    "linear-gradient(90deg, transparent 0, black 6%, black 94%, transparent 100%)",
+                  maskImage:
+                    "linear-gradient(90deg, transparent 0, black 6%, black 94%, transparent 100%)",
+                }}
+              >
+                <div
+                  className="te-cert-track flex gap-12 md:gap-16"
+                  style={{ width: "max-content" }}
+                >
+                  {reel.map((cert, i) => (
+                    <div key={i} className="flex flex-col items-center w-48 shrink-0">
+                      <div className="w-28 h-20 flex items-center justify-center mb-4">
+                        <img
+                          src={cert.logo}
+                          alt={cert.alt}
+                          className="max-w-full max-h-full object-contain"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div className="min-h-[70px] flex flex-col items-center justify-center text-center px-1">
+                        <p className="text-xs font-medium text-foreground/80 leading-snug mb-1">
+                          {cert.title}
+                        </p>
+                        <p className="text-[10px] text-muted-foreground">
+                          {cert.sub}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })()}
         </div>
       </div>
     </section>

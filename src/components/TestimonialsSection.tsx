@@ -1,148 +1,219 @@
-import { useState, useEffect, useCallback } from "react";
-import { Star, Quote } from "lucide-react";
-import { useLanguage } from "@/contexts/LanguageContext";
-import { useScrollAnimation } from "@/hooks/useScrollAnimation";
-import { Separator } from "@/components/ui/separator";
+import { ArrowRight, Quote, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-interface Testimonial {
+type Testimonial = {
+  id: string;
   name: string;
   role: string;
-  roleEs: string;
-  rating: number;
-  content: string;
-  spanish: string;
-}
+  rating: number; // 1–5
+  text: string;
+};
 
 const testimonials: Testimonial[] = [
   {
-    name: "TOM",
-    role: "Private Investor",
-    roleEs: "Inversor Privado",
+    id: "diego-ramallo",
+    name: "Diego Ramallo",
+    role: "Trader",
     rating: 5,
-    content: "Thanks to True Edge Academy, I finally understood financial derivatives, especially options. More importantly, I discovered the unusual volume strategy, which allows me to anticipate institutional positioning before the market reacts.",
-    spanish: "Gracias a True Edge Academy entendí los derivados financieros, en concreto las opciones. Además descubrí la estrategia de volúmenes inusuales que me permite anticiparme al posicionamiento institucional antes de que el mercado reaccione.",
+    text: "La estrategia de volúmenes inusuales y las entradas compartidas en Discord ya me han rentabilizado un año completo de membresía. La ventaja está en entender el posicionamiento, no en reaccionar al precio.",
   },
   {
-    name: "DIEGO RAMALLO",
-    role: "Trader",
-    roleEs: "Trader",
+    id: "alvaro",
+    name: "Álvaro",
+    role: "Miembro de True Edge",
     rating: 5,
-    content: "The unusual volume strategy and the trade entries shared in the Discord have already paid for an entire year of membership. The edge comes from understanding positioning, not reacting to price.",
-    spanish: "La estrategia de volúmenes inusuales y las entradas compartidas en Discord ya me han rentabilizado un año completo de membresía. La ventaja está en entender el posicionamiento, no en reaccionar al precio.",
+    text: "Gracias a las opciones y a las estrategias de volúmenes que aprendí con True Edge, he podido hacer más en un mes que en seis meses. Es una gran manera de aportar ese riesgo que le faltaba a mi cartera.",
+  },
+  {
+    id: "tom",
+    name: "Tom",
+    role: "Inversor Privado",
+    rating: 5,
+    text: "Gracias a True Edge entendí los derivados financieros, en concreto las opciones. Además descubrí la estrategia de volúmenes inusuales, que me permite anticiparme al posicionamiento institucional antes de que el mercado reaccione.",
   },
 ];
 
+const scrollToTarget = (id: string) =>
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+const TestimonialCard = ({ t }: { t: Testimonial }) => (
+  <article
+    className="relative shrink-0 bg-card border border-border/50 rounded-sm p-7 md:p-9 flex flex-col"
+    style={{
+      width: "min(420px, 86vw)",
+      minHeight: "380px",
+      boxShadow: "0 0 60px -28px hsl(var(--primary) / 0.25)",
+    }}
+  >
+    <span
+      aria-hidden
+      className="absolute inset-x-0 top-0 h-px"
+      style={{
+        background:
+          "linear-gradient(90deg, transparent, hsl(var(--primary) / 0.55), transparent)",
+      }}
+    />
+
+    {/* Stars */}
+    <div className="flex items-center gap-1 mb-5">
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star
+          key={i}
+          className="w-3.5 h-3.5"
+          style={{
+            color:
+              i < t.rating
+                ? "hsl(var(--primary))"
+                : "hsl(var(--muted-foreground) / 0.3)",
+            fill:
+              i < t.rating ? "hsl(var(--primary))" : "transparent",
+          }}
+        />
+      ))}
+    </div>
+
+    {/* Quote */}
+    <div className="flex gap-3 flex-1">
+      <Quote
+        className="shrink-0 mt-1 w-4 h-4"
+        style={{ color: "hsl(var(--primary) / 0.45)" }}
+      />
+      <p
+        className="font-sans font-light text-foreground/90"
+        style={{ fontSize: "0.92rem", lineHeight: 1.85 }}
+      >
+        {t.text}
+      </p>
+    </div>
+
+    {/* Divider */}
+    <span
+      aria-hidden
+      className="block my-6"
+      style={{
+        height: "1px",
+        background:
+          "linear-gradient(90deg, hsl(var(--primary) / 0.4), transparent)",
+      }}
+    />
+
+    {/* Author */}
+    <div className="flex items-center gap-3">
+      <div
+        className="w-10 h-10 rounded-full flex items-center justify-center font-display font-semibold"
+        style={{
+          background: "hsl(var(--primary) / 0.12)",
+          border: "1px solid hsl(var(--primary) / 0.4)",
+          color: "hsl(var(--primary))",
+          fontSize: "0.85rem",
+          letterSpacing: "0.04em",
+        }}
+      >
+        {t.name.charAt(0)}
+      </div>
+      <div className="flex flex-col">
+        <span
+          className="font-display font-semibold text-foreground"
+          style={{
+            fontSize: "0.95rem",
+            letterSpacing: "0.005em",
+            lineHeight: 1.2,
+          }}
+        >
+          {t.name}
+        </span>
+        <span
+          className="font-sans uppercase text-muted-foreground mt-0.5"
+          style={{ fontSize: "0.6rem", letterSpacing: "0.22em" }}
+        >
+          {t.role}
+        </span>
+      </div>
+    </div>
+  </article>
+);
+
 const TestimonialsSection = () => {
-  const { language } = useLanguage();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const { ref, isVisible } = useScrollAnimation(0.2);
-
-  const goTo = useCallback(
-    (index: number) => {
-      if (index === activeIndex) return;
-      setActiveIndex(index);
-    },
-    [activeIndex]
-  );
-
-  useEffect(() => {
-    if (isPaused || testimonials.length <= 1) return;
-    const interval = setInterval(() => {
-      setActiveIndex((c) => (c + 1) % testimonials.length);
-    }, 6000);
-    return () => clearInterval(interval);
-  }, [isPaused]);
-
-  const current = testimonials[activeIndex];
+  // Duplicate so the marquee can translate -50% and loop seamlessly
+  const reel = [...testimonials, ...testimonials];
 
   return (
-    <section id="testimonials" className="py-16 md:py-24 bg-background">
-      <div
-        ref={ref}
-        className={`max-w-6xl mx-auto px-6 transition-all duration-700 ease-out ${
-          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
-      >
+    <section id="clientes" className="py-16 md:py-24 bg-background">
+      <style>{`
+        @keyframes te-marquee {
+          from { transform: translate3d(0, 0, 0); }
+          to { transform: translate3d(-50%, 0, 0); }
+        }
+        .te-marquee-track {
+          animation: te-marquee 38s linear infinite;
+          will-change: transform;
+        }
+        .te-marquee-mask:hover .te-marquee-track {
+          animation-play-state: paused;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .te-marquee-track { animation: none; }
+        }
+      `}</style>
+
+      <div className="container mx-auto px-6 max-w-7xl">
         {/* Section header */}
         <div className="text-center mb-12">
-          <span className="section-label">
-            {language === "es" ? "Testimonios" : "Testimonials"}
-          </span>
-          <h2 className="text-2xl md:text-4xl font-display font-semibold text-foreground mt-3 mb-2">
-            {language === "es" ? "Perspectivas de Clientes" : "Client Perspectives"}
+          <span className="section-label">Testimonios</span>
+          <h2
+            className="font-display font-semibold text-foreground mt-3 mb-2"
+            style={{
+              fontSize: "clamp(1.7rem, 3vw, 2.4rem)",
+              letterSpacing: "0.01em",
+            }}
+          >
+            Nuestros Clientes
           </h2>
           <div className="gold-rule" />
+          <p
+            className="font-sans font-light text-muted-foreground mx-auto mt-5"
+            style={{
+              maxWidth: "640px",
+              fontSize: "0.9rem",
+              lineHeight: 1.8,
+            }}
+          >
+            Resultados reales de alumnos que aplican estructura, análisis y
+            gestión del riesgo dentro de True Edge.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
-          {/* Left side — description + dots */}
-          <div className="flex flex-col gap-5">
-            <p className="text-sm text-muted-foreground font-sans font-light leading-relaxed max-w-md">
-              {language === "es"
-                ? "Resultados reales desde la ejecución disciplinada y el análisis institucional."
-                : "Real outcomes from disciplined execution and institutional-grade analysis."}
-            </p>
-            <div className="flex items-center gap-2">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => goTo(index)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    activeIndex === index
-                      ? "w-8 bg-primary"
-                      : "w-2 bg-muted-foreground/20 hover:bg-muted-foreground/40"
-                  }`}
-                  aria-label={`Testimonial ${index + 1}`}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Right side — testimonial card */}
+        {/* Marquee — infinite smooth scroll */}
+        <div
+          className="te-marquee-mask relative overflow-hidden"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(90deg, transparent 0, black 8%, black 92%, transparent 100%)",
+            maskImage:
+              "linear-gradient(90deg, transparent 0, black 8%, black 92%, transparent 100%)",
+          }}
+        >
           <div
-            className="relative"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+            className="te-marquee-track flex gap-6 md:gap-8"
+            style={{ width: "max-content" }}
           >
-            {testimonials.map((testimonial, index) => {
-              const isActive = index === activeIndex;
-              return (
-                <div
-                  key={index}
-                  className={`transition-all duration-500 ease-in-out ${
-                    isActive
-                      ? "relative opacity-100 translate-y-0 scale-100 z-10"
-                      : "absolute inset-0 opacity-0 translate-y-4 scale-[0.97] z-0 pointer-events-none"
-                  }`}
-                >
-                  <div className="bg-card border border-border/50 rounded-lg p-8 md:p-10">
-                    <div className="flex items-center gap-1 mb-5">
-                      {Array.from({ length: testimonial.rating }).map((_, i) => (
-                        <Star key={i} className="h-3.5 w-3.5 text-primary fill-primary" />
-                      ))}
-                    </div>
-                    <div className="flex gap-3 mb-5">
-                      <Quote className="h-4 w-4 text-primary/30 flex-shrink-0 mt-1" />
-                      <p className="text-sm text-foreground/85 font-sans font-light leading-relaxed">
-                        {language === "es" ? testimonial.spanish : testimonial.content}
-                      </p>
-                    </div>
-                    <Separator className="mb-5 bg-border/20" />
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center">
-                        <span className="text-xs font-semibold text-primary">{testimonial.name.charAt(0)}</span>
-                      </div>
-                      <div>
-                        <p className="text-xs font-medium text-foreground tracking-[0.1em] uppercase">{testimonial.name}</p>
-                        <p className="text-[10px] text-muted-foreground">{language === "es" ? testimonial.roleEs : testimonial.role}</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {reel.map((t, i) => (
+              <TestimonialCard key={`${t.id}-${i}`} t={t} />
+            ))}
           </div>
+        </div>
+
+        {/* CTA */}
+        <div className="mt-12 md:mt-14 text-center">
+          <Button
+            variant="cool"
+            size="lg"
+            onClick={() => scrollToTarget("services")}
+            className="px-9 py-4 tracking-[0.22em] uppercase font-sans text-xs"
+          >
+            Unirme a True Edge
+            <ArrowRight className="ml-2 w-4 h-4" />
+          </Button>
         </div>
       </div>
     </section>

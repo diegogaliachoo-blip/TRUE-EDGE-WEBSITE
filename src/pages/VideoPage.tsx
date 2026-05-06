@@ -55,11 +55,30 @@ const VideoPage = () => {
             </Button>
           </Link>
           
-          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-6 text-center">
-            {language === 'es' 
-              ? 'Análisis Clásico de True Edge' 
+          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3 text-center font-display">
+            {language === 'es'
+              ? 'Análisis Clásico de True Edge'
               : 'True Edge Classic Analysis'}
           </h1>
+          <div className="gold-rule mb-8" />
+
+          {/* Title tabs — all videos visible at top */}
+          <div className="flex flex-wrap justify-center gap-2 md:gap-3 mb-8">
+            {videos.map((video, index) => (
+              <button
+                key={video.id}
+                onClick={() => setCurrentIndex(index)}
+                className={[
+                  "text-[10px] md:text-xs tracking-[0.18em] uppercase font-sans px-4 py-2.5 rounded-sm border transition-colors duration-200",
+                  index === currentIndex
+                    ? "border-primary/70 text-primary bg-primary/10"
+                    : "border-border/60 text-muted-foreground hover:text-foreground hover:border-primary/40",
+                ].join(" ")}
+              >
+                {video.title}
+              </button>
+            ))}
+          </div>
 
           {/* Video Carousel */}
           <div className="relative mb-6">

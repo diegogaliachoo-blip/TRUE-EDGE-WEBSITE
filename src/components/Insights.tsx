@@ -1,128 +1,131 @@
-import { useState, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { ArrowRight } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
-import article2Image from "@/assets/article-2-greeks.png";
-import article3Image from "@/assets/article-3-strategies.png";
+
+import callPutDiagram from "@/assets/call-put-options-diagram.png";
+import strategiesImg from "@/assets/article-3-strategies.png";
+import discordImg from "@/assets/mockup-discord-primary.jpg";
+
+type InsightArticle = {
+  id: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  image: string;
+  href?: string;
+};
+
+const articles: InsightArticle[] = [
+  {
+    id: "fundamentos",
+    category: "Fundamentos",
+    title: "Qué es lo que vas a aprender con True Edge",
+    excerpt:
+      "Una visión clara de las habilidades, estructuras y mentalidad que desarrollas dentro de True Edge para operar opciones y futuros con criterio.",
+    image: callPutDiagram,
+  },
+  {
+    id: "ejecucion",
+    category: "Ejecución",
+    title: "Cómo vas a poder empezar a generar alpha con lo que te enseñamos",
+    excerpt:
+      "Cómo pasas de entender conceptos a aplicarlos en mercado real, con gestión de riesgo, contexto y estructura profesional.",
+    image: strategiesImg,
+  },
+  {
+    id: "vision",
+    category: "Visión",
+    title: "Por qué he creado True Edge y en qué nos queremos convertir",
+    excerpt:
+      "La motivación detrás del proyecto y la visión de construir una comunidad seria basada en datos, disciplina y ejecución real.",
+    image: discordImg,
+  },
+];
 
 const Insights = () => {
-  const navigate = useNavigate();
-  const { t, language } = useLanguage();
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
-    align: 'start',
+    align: "start",
     slidesToScroll: 1,
+    containScroll: "trimSnaps",
   });
 
-  const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  const scrollTo = useCallback(
+    (i: number) => emblaApi?.scrollTo(i),
+    [emblaApi],
+  );
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const onSelect = () => setSelectedIndex(emblaApi.selectedScrollSnap());
+    setScrollSnaps(emblaApi.scrollSnapList());
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+    };
   }, [emblaApi]);
 
-  const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
-  }, [emblaApi]);
-
-  const insights = [
-    {
-      id: 1,
-      category: language === 'es' ? 'Fundamentos' : 'Foundations',
-      title: t('insights.article1.title'),
-      excerpt: t('insights.article1.description'),
-      image: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=400&fit=crop",
-    },
-    {
-      id: 2,
-      category: language === 'es' ? 'Greeks' : 'Greeks',
-      title: t('insights.article2.title'),
-      excerpt: t('insights.article2.description'),
-      image: article2Image,
-    },
-    {
-      id: 3,
-      category: language === 'es' ? 'Estrategias' : 'Strategies',
-      title: t('insights.article3.title'),
-      excerpt: t('insights.article3.description'),
-      image: article3Image,
-    },
-    {
-      id: 4,
-      category: language === 'es' ? 'Plataforma' : 'Platform',
-      title: t('insights.article4.title'),
-      excerpt: t('insights.article4.description'),
-      image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=800&h=400&fit=crop",
-    },
-  ];
+  const handleArticleClick = (article: InsightArticle) => {
+    if (!article.href) return;
+    window.location.href = article.href;
+  };
 
   return (
-    <section id="insights" className="py-16 md:py-24 bg-background hidden md:block">
+    <section id="insights" className="py-16 md:py-24 bg-background">
       <div className="container mx-auto px-6">
         {/* Section header */}
         <div className="text-center mb-12">
-          <span className="section-label">
-            {language === 'es' ? 'Investigación & Análisis' : 'Research & Analysis'}
-          </span>
+          <span className="section-label">Investigación &amp; Análisis</span>
           <h2 className="text-3xl md:text-4xl font-display font-semibold text-foreground mt-3 mb-2">
-            {t('insights.title')}
+            True Edge Insights
           </h2>
           <div className="gold-rule" />
-          <p className="text-sm text-muted-foreground max-w-2xl mx-auto mt-4">
-            {t('insights.subtitle')}
+          <p className="text-sm text-muted-foreground max-w-2xl mx-auto mt-4 leading-relaxed">
+            Cómo pensamos, cómo operamos y cómo construimos ventaja en opciones y futuros.
           </p>
         </div>
 
         {/* Carousel */}
         <div className="relative">
-          <button
-            onClick={scrollPrev}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-20 bg-card border border-border hover:border-primary/30 rounded-full p-2.5 transition-all hidden md:flex"
-            aria-label="Previous"
-          >
-            <ChevronLeft className="h-5 w-5 text-foreground" />
-          </button>
-
-          <button
-            onClick={scrollNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-20 bg-card border border-border hover:border-primary/30 rounded-full p-2.5 transition-all hidden md:flex"
-            aria-label="Next"
-          >
-            <ChevronRight className="h-5 w-5 text-foreground" />
-          </button>
-
           <div className="overflow-hidden" ref={emblaRef}>
             <div className="flex gap-6">
-              {insights.map((insight, index) => (
+              {articles.map((article) => (
                 <div
-                  key={insight.id}
+                  key={article.id}
                   className="flex-[0_0_100%] md:flex-[0_0_calc(33.333%-16px)] min-w-0"
                 >
                   <Card
-                    onClick={() => navigate(`/article/${insight.id}`)}
-                    className="bg-card border-border/50 hover:border-primary/30 transition-all duration-300 group overflow-hidden cursor-pointer h-full"
+                    onClick={() => handleArticleClick(article)}
+                    className="bg-card border-border/50 hover:border-primary/30 transition-colors duration-300 group overflow-hidden cursor-pointer h-full flex flex-col"
                   >
                     <CardHeader className="p-0">
                       <div className="relative overflow-hidden h-48">
                         <img
-                          src={insight.image}
-                          alt={insight.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          src={article.image}
+                          alt={article.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                           loading="lazy"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent opacity-60" />
-                        <span className="absolute top-3 left-3 text-[10px] tracking-[0.15em] uppercase font-sans text-primary bg-background/80 px-2.5 py-1 rounded">
-                          {insight.category}
+                        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent opacity-80" />
+                        <span className="absolute top-3 left-3 text-[10px] tracking-[0.18em] uppercase font-sans text-primary bg-background/80 px-2.5 py-1 rounded">
+                          {article.category}
                         </span>
                       </div>
                     </CardHeader>
 
-                    <CardContent className="p-5">
+                    <CardContent className="p-5 flex-1">
                       <h3 className="text-base font-display font-semibold text-foreground mb-2 group-hover:text-primary transition-colors leading-snug">
-                        {insight.title}
+                        {article.title}
                       </h3>
-                      <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3">
-                        {insight.excerpt}
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {article.excerpt}
                       </p>
                     </CardContent>
 
@@ -130,11 +133,11 @@ const Insights = () => {
                       <button
                         onClick={(e) => {
                           e.stopPropagation();
-                          navigate(`/article/${insight.id}`);
+                          handleArticleClick(article);
                         }}
-                        className="text-xs text-primary hover:text-primary/80 tracking-[0.1em] uppercase font-sans flex items-center gap-1.5 group/btn"
+                        className="text-[10px] text-primary hover:text-primary/80 tracking-[0.22em] uppercase font-sans flex items-center gap-1.5 group/btn"
                       >
-                        {t('insights.readMore')}
+                        Leer artículo
                         <ArrowRight className="h-3 w-3 group-hover/btn:translate-x-1 transition-transform" />
                       </button>
                     </CardFooter>
@@ -143,6 +146,24 @@ const Insights = () => {
               ))}
             </div>
           </div>
+
+          {/* Dots */}
+          {scrollSnaps.length > 1 && (
+            <div className="flex items-center justify-center gap-2 mt-8">
+              {scrollSnaps.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => scrollTo(i)}
+                  aria-label={`Ir al slide ${i + 1}`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === selectedIndex
+                      ? "w-6 bg-primary"
+                      : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/60"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>

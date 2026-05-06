@@ -9,6 +9,7 @@ import ArticlePage from "./pages/ArticlePage";
 import ServicesPage from "./pages/ServicesPage";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import VideoPage from "./pages/VideoPage";
+import Waitlist from "./pages/Waitlist";
 import ScrollToTop from "./components/ScrollToTop";
 import NotFound from "./pages/NotFound";
 
@@ -28,6 +29,7 @@ const App = () => (
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="/video-analisis" element={<VideoPage />} />
+            <Route path="/waitlist" element={<Waitlist />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
